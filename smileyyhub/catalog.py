@@ -57,6 +57,7 @@ class Module:
     mac_universal: bool = False
     settings_args: tuple[str, ...] = ("--settings",)
     icon: str = ""
+    contract_since: str = ""  # first module version that understands --settings / --language ("" = none yet)
 
     @property
     def icon_path(self) -> Path:
@@ -85,6 +86,11 @@ class Module:
         machine = (machine or platform.machine()).lower()
         arch = "AppleSilicon" if machine in ("arm64", "aarch64") else "Intel"
         return f"{self.asset}-macOS-{arch}.zip"
+
+    def supports_contract(self, version: str) -> bool:
+        """Whether an installed version accepts --settings and --language."""
+        from .modules import is_newer
+        return bool(self.contract_since) and not is_newer(self.contract_since, version)
 
     def matches(self, query: str) -> bool:
         query = query.strip().lower()
@@ -127,7 +133,8 @@ def _parse_module(raw: dict) -> Module:
         internet=raw.get("internet"), extra=raw.get("extra"), macos=raw.get("macos"),
         mac_universal=bool(raw.get("mac_universal")),
         settings_args=tuple(raw.get("settings_args") or ("--settings",)),
-        icon=str(raw.get("icon") or f"{raw['id']}.svg"))
+        icon=str(raw.get("icon") or f"{raw['id']}.svg"),
+        contract_since=str(raw.get("contract_since") or ""))
 
 
 def parse(data: dict) -> list[Module]:
