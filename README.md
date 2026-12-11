@@ -165,6 +165,7 @@ or `%LOCALAPPDATA%\SmileyyHub\Modules`.
   `github.com` for each module's newest version number (the `/releases/latest` redirect), `api.github.com` for
   file details only when a version changes and for hub updates, and GitHub's download servers for the files.
   That keeps frequent checks far below GitHub's limit of 60 API requests an hour.
+  When that limit is used up anyway, **Check for updates** reads the hub's own newest version from github.com too.
   The requests carry no data about you; the User-Agent is just `SmileyyHub`.
 - **Checksums.** Downloads are verified against the SHA-256 digest GitHub publishes for each release file.
 - **Only my own repositories.** The catalog can only point at `github.com/SmileyyPK/...`, and a module from a newer
