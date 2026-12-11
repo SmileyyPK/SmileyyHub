@@ -99,6 +99,7 @@ class DetailPage(QWidget):
             text, primary = t("action.open"), True
         self._action.setText(text)
         self._action.setStyleSheet(theme.primary_style(size=14) if primary else theme.ghost_style(size=14))
+        self._action.setMinimumWidth(max(130, self._action.sizeHint().width()))  # never clip "Install · 39 MB"
         self._action.setEnabled(view.available or view.is_installed)
         self._settings_button.setVisible(view.is_installed and not busy)
         self._meta.setText(view.meta())
@@ -137,6 +138,7 @@ class DetailPage(QWidget):
         github.setStyleSheet(theme.ghost_style())
         github.clicked.connect(lambda *_: QDesktopServices.openUrl(QUrl(module.github_url)))
         self._meta = label("", 12, theme.DIM, mono=True)
+        self._meta.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)  # the first thing to give way
         buttons.addWidget(self._action)
         buttons.addWidget(self._settings_button)
         buttons.addWidget(github)
@@ -158,7 +160,8 @@ class DetailPage(QWidget):
         card.setAttribute(Qt.WA_StyledBackground)
         card.setStyleSheet("#shortcutCard { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.08);"
                            " border-radius: 16px; }")
-        card.setFixedWidth(340)
+        card.setMinimumWidth(270)
+        card.setMaximumWidth(340)
         column = QVBoxLayout(card)
         column.setContentsMargins(18, 18, 18, 18)
         column.setSpacing(12)
