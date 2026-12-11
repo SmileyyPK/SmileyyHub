@@ -1,6 +1,8 @@
 """Sprawdzanie aktualizacji: pyta GitHuba o najnowsze wydanie i porównuje je z wersją aplikacji.
 
-Wysyła jedno zapytanie do api.github.com (bez żadnych danych o użytkowniku). Gdy nie ma
+Wysyła jedno zapytanie do api.github.com (bez żadnych danych o użytkowniku). Gdy GitHub ogranicza
+zapytania do API (60 na godzinę bez logowania), numer wersji czytamy z przekierowania strony
+github.com/<repo>/releases/latest, które do tego limitu się nie liczy. Gdy nie ma
 internetu albo GitHub nie odpowiada, aplikacja działa dalej, jakby nic się nie stało.
 Automatyczne sprawdzanie przy starcie wyłącza zmienna środowiskowa SMILEYY_NO_UPDATE_CHECK=1.
 """
@@ -87,7 +89,38 @@ def _open(request, timeout):
     return urllib.request.urlopen(request, timeout=timeout, context=_ssl_context())
 
 
-def fetch_latest(repo: str, app: str, opener: Callable = _open, timeout: float = 8) -> Release:
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def latest_tag_from_page(repo: str, timeout: float = 8) -> str:
+    """Najnowszy tag z przekierowania github.com/SmileyyPK/<repo>/releases/latest ("" gdy nieznany)."""
+    opener = urllib.request.build_opener(_NoRedirect, urllib.request.HTTPSHandler(context=_ssl_context()))
+    request = urllib.request.Request(f"https://github.com/{OWNER}/{repo}/releases/latest", method="HEAD",
+                                     headers={"User-Agent": "SmileyyHub-update-check"})
+    try:
+        with opener.open(request, timeout=timeout):
+            return ""
+    except urllib.error.HTTPError as error:
+        location = error.headers.get("Location") or ""
+        return location.rsplit("/releases/tag/", 1)[1].split("?")[0] if "/releases/tag/" in location else ""
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return ""
+
+
+def _release_from_page(repo: str, app: str, tag_lookup: Callable[[str], str]) -> Optional[Release]:
+    """Wydanie bez API: tag ze strony i bezpośredni link do pliku dla tego komputera."""
+    tag = tag_lookup(repo)
+    if not parse_version(tag):
+        return None
+    page = f"https://github.com/{OWNER}/{repo}/releases/tag/{tag}"
+    download = f"https://github.com/{OWNER}/{repo}/releases/download/{tag}/{asset_name(app)}"
+    return Release(version=tag.lstrip("vV"), page_url=page, download_url=download)
+
+
+def fetch_latest(repo: str, app: str, opener: Callable = _open, timeout: float = 8,
+                 tag_lookup: Callable[[str], str] = latest_tag_from_page) -> Release:
     """Najnowsze wydanie repozytorium SmileyyPK/<repo>."""
     request = urllib.request.Request(API.format(owner=OWNER, repo=repo), headers={
         "Accept": "application/vnd.github+json",
@@ -101,6 +134,9 @@ def fetch_latest(repo: str, app: str, opener: Callable = _open, timeout: float =
         if error.code == 404:
             raise UpdateError(t("update.err.none")) from error
         if error.code in (403, 429):
+            release = _release_from_page(repo, app, tag_lookup)  # limit API wyczerpany: strona github.com
+            if release:
+                return release
             raise UpdateError(t("update.err.rate")) from error
         raise UpdateError(t("update.err.http", code=error.code)) from error
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
@@ -117,9 +153,10 @@ def fetch_latest(repo: str, app: str, opener: Callable = _open, timeout: float =
                    notes=str(data.get("body") or "").strip())
 
 
-def check(repo: str, app: str, current: str, opener: Callable = _open) -> Optional[Release]:
+def check(repo: str, app: str, current: str, opener: Callable = _open,
+          tag_lookup: Callable[[str], str] = latest_tag_from_page) -> Optional[Release]:
     """Nowsze wydanie albo None, gdy masz najnowszą wersję. Błędy sieci rzuca jako UpdateError."""
-    release = fetch_latest(repo, app, opener=opener)
+    release = fetch_latest(repo, app, opener=opener, tag_lookup=tag_lookup)
     return release if is_newer(release.version, current) else None
 
 

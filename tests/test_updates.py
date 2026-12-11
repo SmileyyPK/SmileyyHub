@@ -64,9 +64,17 @@ class CheckTest(unittest.TestCase):
             for language, error, text in cases:
                 i18n.set_language(language)
                 with self.subTest(text=text), self.assertRaisesRegex(updates.UpdateError, text):
-                    updates.check("X", "App", "1.0.0", opener=fake_opener(error=error))
+                    updates.check("X", "App", "1.0.0", opener=fake_opener(error=error), tag_lookup=lambda repo: "")
         finally:
             i18n.set_language("en")
+
+    def test_rate_limit_reads_version_from_release_page(self):
+        limited = fake_opener(error=urllib.error.HTTPError("u", 403, "rl", {}, None))
+        found = updates.check("Hub", "App", "1.0.0", opener=limited, tag_lookup=lambda repo: "v1.1.1")
+        self.assertEqual(found.version, "1.1.1")
+        self.assertEqual(found.download_url, "https://github.com/SmileyyPK/Hub/releases/download/v1.1.1/"
+                         + updates.asset_name("App"))
+        self.assertIsNone(updates.check("Hub", "App", "1.1.1", opener=limited, tag_lookup=lambda repo: "v1.1.1"))
 
     def test_background_check_reports_result_and_never_raises(self):
         results, done = [], threading.Event()
