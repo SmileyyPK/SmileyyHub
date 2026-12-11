@@ -1,0 +1,701 @@
+{
+ "format": 1,
+ "modules": [
+  {
+   "id": "downloadly",
+   "name": "Downloadly",
+   "repo": "Downloadly",
+   "asset": "Downloadly",
+   "hue": "#ff2a3d",
+   "tagline": {
+    "en": "Videos and music from YouTube as MP3, MP4, OGG or WAV. Paste a link or search by name, pick a format, done.",
+    "pl": "Filmy i muzyka z YouTube jako MP3, MP4, OGG albo WAV. Wklejasz link albo szukasz po nazwie, wybierasz format i gotowe."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌘V",
+     "win": "Ctrl+V",
+     "what": {
+      "en": "Paste a link",
+      "pl": "Wklej link"
+     }
+    },
+    {
+     "mac": "↵",
+     "win": "Enter",
+     "what": {
+      "en": "Download, or search when the field holds text",
+      "pl": "Pobierz albo szukaj, gdy w polu jest tekst"
+     }
+    },
+    {
+     "mac": "⌘1–4",
+     "win": "Ctrl+1–4",
+     "what": {
+      "en": "Pick MP3 / MP4 / OGG / WAV",
+      "pl": "Wybierz MP3 / MP4 / OGG / WAV"
+     }
+    },
+    {
+     "mac": "⌘O",
+     "win": "Ctrl+O",
+     "what": {
+      "en": "Change the folder",
+      "pl": "Zmień folder"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Copy the video link from the address bar, or Share → Copy link in the YouTube app. No link? Type what you are looking for.",
+     "Go back to Downloadly. The link pastes itself; if not, press ⌘V / Ctrl+V.",
+     "A moment later the preview appears: thumbnail, title, channel and length.",
+     "Choose the format and quality. Both are remembered for next time.",
+     "Click Download or press Enter. The file appears in the Downloads list."
+    ],
+    "pl": [
+     "Skopiuj link do filmu z paska adresu albo przez Udostępnij → Kopiuj link w aplikacji YouTube. Nie masz linku? Wpisz, czego szukasz.",
+     "Wróć do Downloadly. Link wkleja się sam, a jeśli nie, wciśnij ⌘V / Ctrl+V.",
+     "Po chwili pojawia się podgląd: miniatura, tytuł, kanał i długość.",
+     "Wybierz format i jakość. Oba wybory zostaną zapamiętane.",
+     "Kliknij Pobierz albo wciśnij Enter. Plik pojawi się na liście pobranych."
+    ]
+   },
+   "internet": {
+    "en": "Required: YouTube",
+    "pl": "Wymagany: YouTube"
+   },
+   "extra": {
+    "label": {
+     "en": "Built in",
+     "pl": "W środku"
+    },
+    "value": {
+     "en": "ffmpeg and deno, nothing else to install",
+     "pl": "ffmpeg i deno, nic więcej do instalowania"
+    }
+   },
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "downloadly.svg"
+  },
+  {
+   "id": "seethemusic",
+   "name": "See The Music",
+   "repo": "SeeTheMusic",
+   "asset": "SeeTheMusic",
+   "hue": "#a855f7",
+   "tagline": {
+    "en": "A song as a printable poster: tempo, key and energy turned into a landscape.",
+    "pl": "Utwór muzyczny jako plakat do druku: tempo, tonacja i energia zamienione w krajobraz."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌘O",
+     "win": "Ctrl+O",
+     "what": {
+      "en": "Choose a track",
+      "pl": "Wybierz utwór"
+     }
+    },
+    {
+     "mac": "⌘S",
+     "win": "Ctrl+S",
+     "what": {
+      "en": "Save PNG 300 dpi",
+      "pl": "Zapisz PNG 300 dpi"
+     }
+    }
+   ],
+   "screenshots": [
+    {
+     "file": "seethemusic-1.jpg",
+     "alt": {
+      "en": "The See The Music window with a poster preview",
+      "pl": "Okno See The Music z podglądem plakatu"
+     }
+    },
+    {
+     "file": "seethemusic-2.jpg",
+     "alt": {
+      "en": "Four poster styles: Auto, Night, Paper, Neon",
+      "pl": "Cztery style plakatu: Auto, Noc, Papier, Neon"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Drop a track (MP3, WAV, FLAC, OGG, AIFF) onto the window. Title and artist come from the tags.",
+     "In a few seconds it works out the tempo, key, energy, brightness, dynamics and mood, and shows the poster.",
+     "Pick a style (Auto, Night, Paper, Neon), a format (A4–A2, 50×70 cm) and a variant.",
+     "Save a 300 dpi PNG or PDF for the print shop, or an SVG that scales to any size."
+    ],
+    "pl": [
+     "Przeciągnij utwór (MP3, WAV, FLAC, OGG, AIFF) na okno. Tytuł i wykonawca są brane z tagów.",
+     "W kilka sekund aplikacja wylicza tempo, tonację, energię, jasność, dynamikę i nastrój, a potem pokazuje plakat.",
+     "Wybierz styl (Auto, Noc, Papier, Neon), format (A4–A2, 50×70 cm) i wariant.",
+     "Zapisz PNG albo PDF w 300 dpi do drukarni albo SVG, które skaluje się do dowolnego rozmiaru."
+    ]
+   },
+   "internet": {
+    "en": "Not needed",
+    "pl": "Niepotrzebny"
+   },
+   "extra": {
+    "label": {
+     "en": "Audio",
+     "pl": "Dźwięk"
+    },
+    "value": {
+     "en": "MP3, WAV, FLAC, OGG, AIFF",
+     "pl": "MP3, WAV, FLAC, OGG, AIFF"
+    }
+   },
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "seethemusic.svg"
+  },
+  {
+   "id": "kodopolis",
+   "name": "Kodopolis",
+   "repo": "Kodopolis",
+   "asset": "Kodopolis",
+   "hue": "#22d3ee",
+   "tagline": {
+    "en": "Your GitHub code as a 3D city wallpaper. Files are buildings, height is lines, colour is how often they change.",
+    "pl": "Kod z GitHuba jako miasto 3D na tapecie. Pliki to budynki, wysokość to linie, kolor to liczba zmian."
+   },
+   "no_shortcut": {
+    "en": "Kodopolis has no window. Every setting lives in its menu bar icon (Mac) or tray icon (Windows).",
+    "pl": "Kodopolis nie ma okna. Wszystkie ustawienia są w ikonie na pasku menu (Mac) albo w zasobniku (Windows)."
+   },
+   "screenshots": [
+    {
+     "file": "kodopolis-1.jpg",
+     "alt": {
+      "en": "A Kodopolis city built from GitHub repositories",
+      "pl": "Miasto Kodopolis zbudowane z repozytoriów GitHuba"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Launch Kodopolis. An icon with buildings appears in the menu bar (Mac) or in the tray (Windows).",
+     "Enter a GitHub login, e.g. torvalds. The app fetches the public repositories and counts the code.",
+     "A city grows on your desktop, under the icons. The camera slowly circles, and the most changed files glow red."
+    ],
+    "pl": [
+     "Uruchom Kodopolis. Na pasku menu (Mac) albo w zasobniku (Windows) pojawi się ikona z budynkami.",
+     "Wpisz login z GitHuba, np. torvalds. Aplikacja pobierze publiczne repozytoria i policzy kod.",
+     "Na pulpicie, pod ikonami, wyrasta miasto. Kamera powoli krąży, a najczęściej zmieniane pliki świecą na czerwono."
+    ]
+   },
+   "internet": {
+    "en": "Required: GitHub",
+    "pl": "Wymagany: GitHub"
+   },
+   "extra": {
+    "label": {
+     "en": "Wallpaper",
+     "pl": "Tapeta"
+    },
+    "value": {
+     "en": "every monitor, under the desktop icons",
+     "pl": "na każdym monitorze, pod ikonami"
+    }
+   },
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "kodopolis.svg"
+  },
+  {
+   "id": "macfriend",
+   "name": "MacFriend",
+   "repo": "MacFriend",
+   "asset": "MacFriend",
+   "hue": "#fb923c",
+   "mac_universal": true,
+   "macos": {
+    "en": "macOS 14 Sonoma or later",
+    "pl": "macOS 14 Sonoma albo nowszy"
+   },
+   "tagline": {
+    "en": "Iskra, a pixel-art dragon, lives above your Dock or taskbar, tells fun facts and reminds you to take breaks.",
+    "pl": "Pikselowy smoczek Iskra mieszka nad Dockiem albo paskiem zadań, opowiada ciekawostki i przypomina o przerwach."
+   },
+   "shortcuts": [
+    {
+     "mac": "Double-click",
+     "win": "Double-click",
+     "what": {
+      "en": "Happy hops with sparks",
+      "pl": "Radosne podskoki z iskrami"
+     }
+    },
+    {
+     "mac": "Drag",
+     "win": "Drag",
+     "what": {
+      "en": "Throw it: it bounces off the edges",
+      "pl": "Rzuć nim: odbija się od krawędzi"
+     }
+    },
+    {
+     "mac": "Hover",
+     "win": "Hover",
+     "what": {
+      "en": "Move slowly over it and it purrs",
+      "pl": "Powoli przesuń kursor, a zamruczy"
+     }
+    }
+   ],
+   "screenshots": [
+    {
+     "file": "macfriend-1.png",
+     "alt": {
+      "en": "Four dragon looks from the appearance editor",
+      "pl": "Cztery wyglądy smoczka z edytora"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Do nothing: Iskra strolls along the bottom of the screen and tells a fun fact every few minutes.",
+     "Move the cursor slowly over it to make it purr; double-click for happy hops.",
+     "Drag and let go while moving to throw it. It bounces off the edges and lands softly.",
+     "After an hour of work it walks up to your cursor with a water or screen-break reminder."
+    ],
+    "pl": [
+     "Nic nie rób: Iskra spaceruje po dole ekranu i co kilka minut opowiada ciekawostkę.",
+     "Powoli przesuń nad nim kursor, a zamruczy. Dwuklik to radosne podskoki.",
+     "Przeciągnij i puść w ruchu, żeby nim rzucić. Odbija się od krawędzi i miękko ląduje.",
+     "Po godzinie pracy podchodzi do kursora i przypomina o wodzie albo przerwie od ekranu."
+    ]
+   },
+   "internet": {
+    "en": "Not needed",
+    "pl": "Niepotrzebny"
+   },
+   "extra": {
+    "label": {
+     "en": "Lives in",
+     "pl": "Mieszka w"
+    },
+    "value": {
+     "en": "menu bar (Mac) · tray (Windows)",
+     "pl": "pasku menu (Mac) · zasobniku (Windows)"
+    }
+   },
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "macfriend.svg"
+  },
+  {
+   "id": "usefulbar",
+   "name": "UsefulBar",
+   "repo": "UsefulBar",
+   "asset": "UsefulBar",
+   "hue": "#3b82f6",
+   "tagline": {
+    "en": "A quick-action bar like Spotlight or Raycast. One shortcut, then type a command.",
+    "pl": "Pasek szybkich akcji jak Spotlight albo Raycast. Jeden skrót i wpisujesz polecenie."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌥Space",
+     "win": "Alt+Space",
+     "what": {
+      "en": "Show / hide the bar",
+      "pl": "Pokaż / ukryj pasek"
+     }
+    },
+    {
+     "mac": "Tab",
+     "win": "Tab",
+     "what": {
+      "en": "Complete the command",
+      "pl": "Dokończ polecenie"
+     }
+    },
+    {
+     "mac": "⌘1–9",
+     "win": "Ctrl+1–9",
+     "what": {
+      "en": "Pick a result quickly",
+      "pl": "Szybko wybierz wynik"
+     }
+    },
+    {
+     "mac": "Esc",
+     "win": "Esc",
+     "what": {
+      "en": "Clear the field, then hide",
+      "pl": "Wyczyść pole, potem ukryj"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Press ⌥ Option+Space on a Mac or Alt+Space on Windows.",
+     "Type a command, e.g. calc 15% of 240, fx eur, weather Kraków or timer 10m tea.",
+     "Pick a result with ↑ ↓ and press Enter to run or copy it. ↑ in an empty field brings back previous commands.",
+     "Esc clears the field; press it again to hide the bar."
+    ],
+    "pl": [
+     "Wciśnij ⌥ Option+Spację na Macu albo Alt+Spację na Windowsie.",
+     "Wpisz polecenie, np. calc 15% of 240, fx eur, weather Kraków albo timer 10m herbata.",
+     "Wybierz wynik strzałkami ↑ ↓ i wciśnij Enter, żeby go uruchomić albo skopiować. ↑ w pustym polu przywraca poprzednie polecenia.",
+     "Esc czyści pole, a drugie Esc chowa pasek."
+    ]
+   },
+   "internet": {
+    "en": "For weather, rates and translation",
+    "pl": "Do pogody, kursów i tłumaczeń"
+   },
+   "extra": {
+    "label": {
+     "en": "Plugins",
+     "pl": "Wtyczki"
+    },
+    "value": {
+     "en": "every command is a plugin",
+     "pl": "każde polecenie to wtyczka"
+    }
+   },
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "usefulbar.svg"
+  },
+  {
+   "id": "fastqr",
+   "name": "FastQR",
+   "repo": "FastQR",
+   "asset": "FastQR",
+   "hue": "#22c55e",
+   "mac_universal": true,
+   "macos": {
+    "en": "macOS 14 Sonoma or later",
+    "pl": "macOS 14 Sonoma albo nowszy"
+   },
+   "tagline": {
+    "en": "QR codes on a shortcut: a copied link instantly becomes a code, and a second shortcut scans a code on your screen.",
+    "pl": "Kody QR pod skrótem: link ze schowka od razu staje się kodem, a drugi skrót skanuje kod z ekranu."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌃⌥Q",
+     "win": "Ctrl+Alt+Q",
+     "what": {
+      "en": "Clipboard becomes a QR code",
+      "pl": "Schowek zamienia się w kod QR"
+     }
+    },
+    {
+     "mac": "⌃⌥S",
+     "win": "Ctrl+Alt+W",
+     "what": {
+      "en": "Scan a QR code on the screen",
+      "pl": "Zeskanuj kod QR z ekranu"
+     }
+    },
+    {
+     "mac": "Esc",
+     "win": "Esc",
+     "what": {
+      "en": "Close the code window",
+      "pl": "Zamknij okno z kodem"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Copy text or a link, e.g. a page address from the browser.",
+     "Press ⌃⌥Q (Ctrl+Alt+Q on Windows). A window with the code appears in the middle of the screen.",
+     "Copy Image, Save PNG…, or drag the code wherever you want the file. Editing the text updates the code live.",
+     "Press ⌃⌥S (Ctrl+Alt+W) to find a QR code on the screen: the text goes to the clipboard, and a link opens with one click."
+    ],
+    "pl": [
+     "Skopiuj tekst albo link, np. adres strony z przeglądarki.",
+     "Wciśnij ⌃⌥Q (Ctrl+Alt+Q na Windowsie). Na środku ekranu pojawi się okno z kodem.",
+     "Kopiuj obraz, Zapisz PNG… albo przeciągnij kod tam, gdzie ma być plik. Edycja tekstu od razu zmienia kod.",
+     "Wciśnij ⌃⌥S (Ctrl+Alt+W), żeby znaleźć kod QR na ekranie: tekst trafia do schowka, a link otwierasz jednym kliknięciem."
+    ]
+   },
+   "internet": {
+    "en": "Not needed",
+    "pl": "Niepotrzebny"
+   },
+   "extra": {
+    "label": {
+     "en": "Permission",
+     "pl": "Uprawnienie"
+    },
+    "value": {
+     "en": "Screen Recording, for scanning (Mac)",
+     "pl": "Nagrywanie ekranu, do skanowania (Mac)"
+    }
+   },
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "fastqr.svg"
+  },
+  {
+   "id": "schowek",
+   "name": "Schowek",
+   "repo": "schowek",
+   "asset": "Schowek",
+   "hue": "#facc15",
+   "tagline": {
+    "en": "A clipboard manager with history. Remembers the text and images you copy.",
+    "pl": "Menedżer schowka z historią. Pamięta tekst i obrazki, które skopiujesz."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌃⌘V",
+     "win": "Ctrl+Alt+V",
+     "what": {
+      "en": "Show / hide the history",
+      "pl": "Pokaż / ukryj historię"
+     }
+    },
+    {
+     "mac": "↵",
+     "win": "Enter",
+     "what": {
+      "en": "Copy the first result",
+      "pl": "Skopiuj pierwszy wynik"
+     }
+    },
+    {
+     "mac": "⌘F",
+     "win": "Ctrl+F",
+     "what": {
+      "en": "Jump to search",
+      "pl": "Przejdź do wyszukiwania"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Copy as usual. Schowek remembers text and images in the background; passwords from password managers are skipped.",
+     "Press ⌃⌘V (Ctrl+Alt+V on Windows) and type a few letters. The list filters as you type.",
+     "Press Enter: the first result is copied and the window hides. Paste straight away.",
+     "Pin an entry to keep it on top. The pills switch between All, Text, Images and Pinned."
+    ],
+    "pl": [
+     "Kopiuj jak zwykle. Schowek zapamiętuje tekst i obrazki w tle, a hasła z menedżerów haseł pomija.",
+     "Wciśnij ⌃⌘V (Ctrl+Alt+V na Windowsie) i wpisz kilka liter. Lista filtruje się w trakcie pisania.",
+     "Wciśnij Enter: pierwszy wynik trafia do schowka, a okno się chowa. Od razu wklejaj.",
+     "Przypnij wpis, żeby był zawsze na górze. Przyciski nad listą przełączają: Wszystko, Tekst, Obrazki, Przypięte."
+    ]
+   },
+   "internet": {
+    "en": "Not needed",
+    "pl": "Niepotrzebny"
+   },
+   "extra": {
+    "label": {
+     "en": "History",
+     "pl": "Historia"
+    },
+    "value": {
+     "en": "stays on your computer",
+     "pl": "zostaje na Twoim komputerze"
+    }
+   },
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "schowek.svg"
+  },
+  {
+   "id": "tlumacz",
+   "name": "Tłumacz",
+   "repo": "tlumacz",
+   "asset": "Tlumacz",
+   "hue": "#ec4899",
+   "tagline": {
+    "en": "Select text in any app, press a shortcut and get a translation next to your cursor.",
+    "pl": "Zaznacz tekst w dowolnym programie, wciśnij skrót i masz tłumaczenie przy kursorze."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌃⌘T",
+     "win": "Ctrl+Alt+T",
+     "what": {
+      "en": "Translate the selection",
+      "pl": "Przetłumacz zaznaczenie"
+     }
+    },
+    {
+     "mac": "Esc",
+     "win": "Esc",
+     "what": {
+      "en": "Close the bubble",
+      "pl": "Zamknij dymek"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Select text anywhere.",
+     "Press ⌃⌘T (Mac) or Ctrl+Alt+T (Windows).",
+     "Read the translation next to your cursor. Copy puts it on the clipboard; Esc closes the bubble and returns to your app."
+    ],
+    "pl": [
+     "Zaznacz tekst w dowolnym miejscu.",
+     "Wciśnij ⌃⌘T (Mac) albo Ctrl+Alt+T (Windows).",
+     "Przeczytaj tłumaczenie przy kursorze. Kopiuj wrzuca je do schowka, a Esc zamyka dymek i wraca do programu."
+    ]
+   },
+   "internet": {
+    "en": "Required: translation",
+    "pl": "Wymagany: tłumaczenie"
+   },
+   "extra": {
+    "label": {
+     "en": "Permission",
+     "pl": "Uprawnienie"
+    },
+    "value": {
+     "en": "Accessibility, to copy the selection (Mac)",
+     "pl": "Dostępność, do kopiowania zaznaczenia (Mac)"
+    }
+   },
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "tlumacz.svg"
+  },
+  {
+   "id": "zastepstwa",
+   "name": "Zastępstwa",
+   "repo": "zastepstwa",
+   "asset": "Zastepstwa",
+   "hue": "#818cf8",
+   "tagline": {
+    "en": "Substitutions and cancelled lessons from Librus, straight to your Discord.",
+    "pl": "Zastępstwa i odwołane lekcje z Librusa prosto na Twojego Discorda."
+   },
+   "no_shortcut": {
+    "en": "Zastępstwa works on its own. After Start it checks Librus on a schedule and posts to Discord.",
+    "pl": "Zastępstwa działają same. Po kliknięciu Start sprawdzają Librusa co jakiś czas i wysyłają wiadomości na Discorda."
+   },
+   "steps": {
+    "en": [
+     "Create a webhook in your Discord channel and paste its URL into the app.",
+     "Enter your Librus Synergia login and password and click Save. The password goes to the system keychain.",
+     "Pick how often to check (15 min – 2 h) and click Start.",
+     "Every substitution and cancelled lesson arrives on Discord as a coloured card, and only once."
+    ],
+    "pl": [
+     "Utwórz webhook na swoim kanale na Discordzie i wklej jego adres do aplikacji.",
+     "Wpisz login i hasło do Librus Synergia i kliknij Zapisz. Hasło trafia do systemowego pęku kluczy.",
+     "Wybierz, jak często sprawdzać (od 15 min do 2 h), i kliknij Start.",
+     "Każde zastępstwo i odwołana lekcja pojawia się na Discordzie jako kolorowa karta, tylko raz."
+    ]
+   },
+   "internet": {
+    "en": "Required: Librus, Discord",
+    "pl": "Wymagany: Librus, Discord"
+   },
+   "extra": {
+    "label": {
+     "en": "Accounts",
+     "pl": "Konta"
+    },
+    "value": {
+     "en": "Librus Synergia, a Discord webhook",
+     "pl": "Librus Synergia, webhook Discorda"
+    }
+   },
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "zastepstwa.svg"
+  },
+  {
+   "id": "sprzatacz",
+   "name": "Sprzątacz",
+   "repo": "sprzatacz",
+   "asset": "Sprzatacz",
+   "hue": "#2dd4bf",
+   "tagline": {
+    "en": "Tidies your Downloads and Desktop: sorts files by type and your own rules, and undoes a whole cleanup in one click.",
+    "pl": "Porządek w Pobranych i na Pulpicie: sortuje pliki według typu i Twoich reguł, a całe sprzątanie cofniesz jednym kliknięciem."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌘Z",
+     "win": "Ctrl+Z",
+     "what": {
+      "en": "Undo the last cleanup",
+      "pl": "Cofnij ostatnie sprzątanie"
+     }
+    },
+    {
+     "mac": "⌘R",
+     "win": "Ctrl+R",
+     "what": {
+      "en": "Refresh the preview",
+      "pl": "Odśwież podgląd"
+     }
+    },
+    {
+     "mac": "⌘O",
+     "win": "Ctrl+O",
+     "what": {
+      "en": "Add a folder",
+      "pl": "Dodaj folder"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "01 Folders: Downloads by default. Add folder… adds another one, e.g. your Desktop.",
+     "02 Rules: installers to the Trash after 7–90 days, duplicates to the Trash, photos in Year/Month and custom rules.",
+     "03 Preview: see exactly where each file goes and what goes to the Trash. Nothing changes yet.",
+     "Clean up does exactly what the preview showed. Undo moves every file back in one click."
+    ],
+    "pl": [
+     "01 Foldery: domyślnie Pobrane. Dodaj folder… dodaje kolejny, np. Pulpit.",
+     "02 Reguły: instalatory do kosza po 7–90 dniach, duplikaty do kosza, zdjęcia w Rok/Miesiąc i własne reguły.",
+     "03 Podgląd: widzisz dokładnie, gdzie trafi każdy plik i co pójdzie do kosza. Nic się jeszcze nie zmienia.",
+     "Posprzątaj robi dokładnie to, co pokazał podgląd. Cofnij przenosi wszystko z powrotem jednym kliknięciem."
+    ]
+   },
+   "internet": {
+    "en": "Not needed",
+    "pl": "Niepotrzebny"
+   },
+   "extra": {
+    "label": {
+     "en": "Safety",
+     "pl": "Bezpieczeństwo"
+    },
+    "value": {
+     "en": "removed files go to the Trash",
+     "pl": "usunięte pliki trafiają do kosza"
+    }
+   },
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "sprzatacz.svg"
+  }
+ ]
+}

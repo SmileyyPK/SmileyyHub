@@ -1,0 +1,261 @@
+"""Writes smileyyhub/assets/catalog.json: the module list shipped with the app and served from GitHub.
+
+Edit the data below and run `python scripts/make_catalog.py`. The app downloads the newest catalog from the
+main branch at start and falls back to the copy it was built with when offline.
+"""
+import json
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent.parent / "smileyyhub" / "assets" / "catalog.json"
+
+
+def tx(en, pl):
+    return {"en": en, "pl": pl}
+
+
+def key(mac, win, en, pl):
+    return {"mac": mac, "win": win, "what": tx(en, pl)}
+
+
+NOT_NEEDED = tx("Not needed", "Niepotrzebny")
+
+MODULES = [
+    {
+        "id": "downloadly", "name": "Downloadly", "repo": "Downloadly", "asset": "Downloadly", "hue": "#ff2a3d",
+        "tagline": tx("Videos and music from YouTube as MP3, MP4, OGG or WAV. Paste a link or search by name, pick a format, done.",
+                      "Filmy i muzyka z YouTube jako MP3, MP4, OGG albo WAV. Wklejasz link albo szukasz po nazwie, wybierasz format i gotowe."),
+        "shortcuts": [
+            key("⌘V", "Ctrl+V", "Paste a link", "Wklej link"),
+            key("↵", "Enter", "Download, or search when the field holds text", "Pobierz albo szukaj, gdy w polu jest tekst"),
+            key("⌘1–4", "Ctrl+1–4", "Pick MP3 / MP4 / OGG / WAV", "Wybierz MP3 / MP4 / OGG / WAV"),
+            key("⌘O", "Ctrl+O", "Change the folder", "Zmień folder"),
+        ],
+        "steps": tx([
+            "Copy the video link from the address bar, or Share → Copy link in the YouTube app. No link? Type what you are looking for.",
+            "Go back to Downloadly. The link pastes itself; if not, press ⌘V / Ctrl+V.",
+            "A moment later the preview appears: thumbnail, title, channel and length.",
+            "Choose the format and quality. Both are remembered for next time.",
+            "Click Download or press Enter. The file appears in the Downloads list.",
+        ], [
+            "Skopiuj link do filmu z paska adresu albo przez Udostępnij → Kopiuj link w aplikacji YouTube. Nie masz linku? Wpisz, czego szukasz.",
+            "Wróć do Downloadly. Link wkleja się sam, a jeśli nie, wciśnij ⌘V / Ctrl+V.",
+            "Po chwili pojawia się podgląd: miniatura, tytuł, kanał i długość.",
+            "Wybierz format i jakość. Oba wybory zostaną zapamiętane.",
+            "Kliknij Pobierz albo wciśnij Enter. Plik pojawi się na liście pobranych.",
+        ]),
+        "internet": tx("Required: YouTube", "Wymagany: YouTube"),
+        "extra": {"label": tx("Built in", "W środku"), "value": tx("ffmpeg and deno, nothing else to install", "ffmpeg i deno, nic więcej do instalowania")},
+    },
+    {
+        "id": "seethemusic", "name": "See The Music", "repo": "SeeTheMusic", "asset": "SeeTheMusic", "hue": "#a855f7",
+        "tagline": tx("A song as a printable poster: tempo, key and energy turned into a landscape.",
+                      "Utwór muzyczny jako plakat do druku: tempo, tonacja i energia zamienione w krajobraz."),
+        "shortcuts": [
+            key("⌘O", "Ctrl+O", "Choose a track", "Wybierz utwór"),
+            key("⌘S", "Ctrl+S", "Save PNG 300 dpi", "Zapisz PNG 300 dpi"),
+        ],
+        "screenshots": [
+            {"file": "seethemusic-1.jpg", "alt": tx("The See The Music window with a poster preview", "Okno See The Music z podglądem plakatu")},
+            {"file": "seethemusic-2.jpg", "alt": tx("Four poster styles: Auto, Night, Paper, Neon", "Cztery style plakatu: Auto, Noc, Papier, Neon")},
+        ],
+        "steps": tx([
+            "Drop a track (MP3, WAV, FLAC, OGG, AIFF) onto the window. Title and artist come from the tags.",
+            "In a few seconds it works out the tempo, key, energy, brightness, dynamics and mood, and shows the poster.",
+            "Pick a style (Auto, Night, Paper, Neon), a format (A4–A2, 50×70 cm) and a variant.",
+            "Save a 300 dpi PNG or PDF for the print shop, or an SVG that scales to any size.",
+        ], [
+            "Przeciągnij utwór (MP3, WAV, FLAC, OGG, AIFF) na okno. Tytuł i wykonawca są brane z tagów.",
+            "W kilka sekund aplikacja wylicza tempo, tonację, energię, jasność, dynamikę i nastrój, a potem pokazuje plakat.",
+            "Wybierz styl (Auto, Noc, Papier, Neon), format (A4–A2, 50×70 cm) i wariant.",
+            "Zapisz PNG albo PDF w 300 dpi do drukarni albo SVG, które skaluje się do dowolnego rozmiaru.",
+        ]),
+        "internet": NOT_NEEDED,
+        "extra": {"label": tx("Audio", "Dźwięk"), "value": tx("MP3, WAV, FLAC, OGG, AIFF", "MP3, WAV, FLAC, OGG, AIFF")},
+    },
+    {
+        "id": "kodopolis", "name": "Kodopolis", "repo": "Kodopolis", "asset": "Kodopolis", "hue": "#22d3ee",
+        "tagline": tx("Your GitHub code as a 3D city wallpaper. Files are buildings, height is lines, colour is how often they change.",
+                      "Kod z GitHuba jako miasto 3D na tapecie. Pliki to budynki, wysokość to linie, kolor to liczba zmian."),
+        "no_shortcut": tx("Kodopolis has no window. Every setting lives in its menu bar icon (Mac) or tray icon (Windows).",
+                          "Kodopolis nie ma okna. Wszystkie ustawienia są w ikonie na pasku menu (Mac) albo w zasobniku (Windows)."),
+        "screenshots": [{"file": "kodopolis-1.jpg", "alt": tx("A Kodopolis city built from GitHub repositories", "Miasto Kodopolis zbudowane z repozytoriów GitHuba")}],
+        "steps": tx([
+            "Launch Kodopolis. An icon with buildings appears in the menu bar (Mac) or in the tray (Windows).",
+            "Enter a GitHub login, e.g. torvalds. The app fetches the public repositories and counts the code.",
+            "A city grows on your desktop, under the icons. The camera slowly circles, and the most changed files glow red.",
+        ], [
+            "Uruchom Kodopolis. Na pasku menu (Mac) albo w zasobniku (Windows) pojawi się ikona z budynkami.",
+            "Wpisz login z GitHuba, np. torvalds. Aplikacja pobierze publiczne repozytoria i policzy kod.",
+            "Na pulpicie, pod ikonami, wyrasta miasto. Kamera powoli krąży, a najczęściej zmieniane pliki świecą na czerwono.",
+        ]),
+        "internet": tx("Required: GitHub", "Wymagany: GitHub"),
+        "extra": {"label": tx("Wallpaper", "Tapeta"), "value": tx("every monitor, under the desktop icons", "na każdym monitorze, pod ikonami")},
+    },
+    {
+        "id": "macfriend", "name": "MacFriend", "repo": "MacFriend", "asset": "MacFriend", "hue": "#fb923c", "mac_universal": True,
+        "macos": tx("macOS 14 Sonoma or later", "macOS 14 Sonoma albo nowszy"),
+        "tagline": tx("Iskra, a pixel-art dragon, lives above your Dock or taskbar, tells fun facts and reminds you to take breaks.",
+                      "Pikselowy smoczek Iskra mieszka nad Dockiem albo paskiem zadań, opowiada ciekawostki i przypomina o przerwach."),
+        "shortcuts": [
+            key("Double-click", "Double-click", "Happy hops with sparks", "Radosne podskoki z iskrami"),
+            key("Drag", "Drag", "Throw it: it bounces off the edges", "Rzuć nim: odbija się od krawędzi"),
+            key("Hover", "Hover", "Move slowly over it and it purrs", "Powoli przesuń kursor, a zamruczy"),
+        ],
+        "screenshots": [{"file": "macfriend-1.png", "alt": tx("Four dragon looks from the appearance editor", "Cztery wyglądy smoczka z edytora")}],
+        "steps": tx([
+            "Do nothing: Iskra strolls along the bottom of the screen and tells a fun fact every few minutes.",
+            "Move the cursor slowly over it to make it purr; double-click for happy hops.",
+            "Drag and let go while moving to throw it. It bounces off the edges and lands softly.",
+            "After an hour of work it walks up to your cursor with a water or screen-break reminder.",
+        ], [
+            "Nic nie rób: Iskra spaceruje po dole ekranu i co kilka minut opowiada ciekawostkę.",
+            "Powoli przesuń nad nim kursor, a zamruczy. Dwuklik to radosne podskoki.",
+            "Przeciągnij i puść w ruchu, żeby nim rzucić. Odbija się od krawędzi i miękko ląduje.",
+            "Po godzinie pracy podchodzi do kursora i przypomina o wodzie albo przerwie od ekranu.",
+        ]),
+        "internet": NOT_NEEDED,
+        "extra": {"label": tx("Lives in", "Mieszka w"), "value": tx("menu bar (Mac) · tray (Windows)", "pasku menu (Mac) · zasobniku (Windows)")},
+    },
+    {
+        "id": "usefulbar", "name": "UsefulBar", "repo": "UsefulBar", "asset": "UsefulBar", "hue": "#3b82f6",
+        "tagline": tx("A quick-action bar like Spotlight or Raycast. One shortcut, then type a command.",
+                      "Pasek szybkich akcji jak Spotlight albo Raycast. Jeden skrót i wpisujesz polecenie."),
+        "shortcuts": [
+            key("⌥Space", "Alt+Space", "Show / hide the bar", "Pokaż / ukryj pasek"),
+            key("Tab", "Tab", "Complete the command", "Dokończ polecenie"),
+            key("⌘1–9", "Ctrl+1–9", "Pick a result quickly", "Szybko wybierz wynik"),
+            key("Esc", "Esc", "Clear the field, then hide", "Wyczyść pole, potem ukryj"),
+        ],
+        "steps": tx([
+            "Press ⌥ Option+Space on a Mac or Alt+Space on Windows.",
+            "Type a command, e.g. calc 15% of 240, fx eur, weather Kraków or timer 10m tea.",
+            "Pick a result with ↑ ↓ and press Enter to run or copy it. ↑ in an empty field brings back previous commands.",
+            "Esc clears the field; press it again to hide the bar.",
+        ], [
+            "Wciśnij ⌥ Option+Spację na Macu albo Alt+Spację na Windowsie.",
+            "Wpisz polecenie, np. calc 15% of 240, fx eur, weather Kraków albo timer 10m herbata.",
+            "Wybierz wynik strzałkami ↑ ↓ i wciśnij Enter, żeby go uruchomić albo skopiować. ↑ w pustym polu przywraca poprzednie polecenia.",
+            "Esc czyści pole, a drugie Esc chowa pasek.",
+        ]),
+        "internet": tx("For weather, rates and translation", "Do pogody, kursów i tłumaczeń"),
+        "extra": {"label": tx("Plugins", "Wtyczki"), "value": tx("every command is a plugin", "każde polecenie to wtyczka")},
+    },
+    {
+        "id": "fastqr", "name": "FastQR", "repo": "FastQR", "asset": "FastQR", "hue": "#22c55e", "mac_universal": True,
+        "macos": tx("macOS 14 Sonoma or later", "macOS 14 Sonoma albo nowszy"),
+        "tagline": tx("QR codes on a shortcut: a copied link instantly becomes a code, and a second shortcut scans a code on your screen.",
+                      "Kody QR pod skrótem: link ze schowka od razu staje się kodem, a drugi skrót skanuje kod z ekranu."),
+        "shortcuts": [
+            key("⌃⌥Q", "Ctrl+Alt+Q", "Clipboard becomes a QR code", "Schowek zamienia się w kod QR"),
+            key("⌃⌥S", "Ctrl+Alt+W", "Scan a QR code on the screen", "Zeskanuj kod QR z ekranu"),
+            key("Esc", "Esc", "Close the code window", "Zamknij okno z kodem"),
+        ],
+        "steps": tx([
+            "Copy text or a link, e.g. a page address from the browser.",
+            "Press ⌃⌥Q (Ctrl+Alt+Q on Windows). A window with the code appears in the middle of the screen.",
+            "Copy Image, Save PNG…, or drag the code wherever you want the file. Editing the text updates the code live.",
+            "Press ⌃⌥S (Ctrl+Alt+W) to find a QR code on the screen: the text goes to the clipboard, and a link opens with one click.",
+        ], [
+            "Skopiuj tekst albo link, np. adres strony z przeglądarki.",
+            "Wciśnij ⌃⌥Q (Ctrl+Alt+Q na Windowsie). Na środku ekranu pojawi się okno z kodem.",
+            "Kopiuj obraz, Zapisz PNG… albo przeciągnij kod tam, gdzie ma być plik. Edycja tekstu od razu zmienia kod.",
+            "Wciśnij ⌃⌥S (Ctrl+Alt+W), żeby znaleźć kod QR na ekranie: tekst trafia do schowka, a link otwierasz jednym kliknięciem.",
+        ]),
+        "internet": NOT_NEEDED,
+        "extra": {"label": tx("Permission", "Uprawnienie"), "value": tx("Screen Recording, for scanning (Mac)", "Nagrywanie ekranu, do skanowania (Mac)")},
+    },
+    {
+        "id": "schowek", "name": "Schowek", "repo": "schowek", "asset": "Schowek", "hue": "#facc15",
+        "tagline": tx("A clipboard manager with history. Remembers the text and images you copy.",
+                      "Menedżer schowka z historią. Pamięta tekst i obrazki, które skopiujesz."),
+        "shortcuts": [
+            key("⌃⌘V", "Ctrl+Alt+V", "Show / hide the history", "Pokaż / ukryj historię"),
+            key("↵", "Enter", "Copy the first result", "Skopiuj pierwszy wynik"),
+            key("⌘F", "Ctrl+F", "Jump to search", "Przejdź do wyszukiwania"),
+        ],
+        "steps": tx([
+            "Copy as usual. Schowek remembers text and images in the background; passwords from password managers are skipped.",
+            "Press ⌃⌘V (Ctrl+Alt+V on Windows) and type a few letters. The list filters as you type.",
+            "Press Enter: the first result is copied and the window hides. Paste straight away.",
+            "Pin an entry to keep it on top. The pills switch between All, Text, Images and Pinned.",
+        ], [
+            "Kopiuj jak zwykle. Schowek zapamiętuje tekst i obrazki w tle, a hasła z menedżerów haseł pomija.",
+            "Wciśnij ⌃⌘V (Ctrl+Alt+V na Windowsie) i wpisz kilka liter. Lista filtruje się w trakcie pisania.",
+            "Wciśnij Enter: pierwszy wynik trafia do schowka, a okno się chowa. Od razu wklejaj.",
+            "Przypnij wpis, żeby był zawsze na górze. Przyciski nad listą przełączają: Wszystko, Tekst, Obrazki, Przypięte.",
+        ]),
+        "internet": NOT_NEEDED,
+        "extra": {"label": tx("History", "Historia"), "value": tx("stays on your computer", "zostaje na Twoim komputerze")},
+    },
+    {
+        "id": "tlumacz", "name": "Tłumacz", "repo": "tlumacz", "asset": "Tlumacz", "hue": "#ec4899",
+        "tagline": tx("Select text in any app, press a shortcut and get a translation next to your cursor.",
+                      "Zaznacz tekst w dowolnym programie, wciśnij skrót i masz tłumaczenie przy kursorze."),
+        "shortcuts": [
+            key("⌃⌘T", "Ctrl+Alt+T", "Translate the selection", "Przetłumacz zaznaczenie"),
+            key("Esc", "Esc", "Close the bubble", "Zamknij dymek"),
+        ],
+        "steps": tx([
+            "Select text anywhere.",
+            "Press ⌃⌘T (Mac) or Ctrl+Alt+T (Windows).",
+            "Read the translation next to your cursor. Copy puts it on the clipboard; Esc closes the bubble and returns to your app.",
+        ], [
+            "Zaznacz tekst w dowolnym miejscu.",
+            "Wciśnij ⌃⌘T (Mac) albo Ctrl+Alt+T (Windows).",
+            "Przeczytaj tłumaczenie przy kursorze. Kopiuj wrzuca je do schowka, a Esc zamyka dymek i wraca do programu.",
+        ]),
+        "internet": tx("Required: translation", "Wymagany: tłumaczenie"),
+        "extra": {"label": tx("Permission", "Uprawnienie"), "value": tx("Accessibility, to copy the selection (Mac)", "Dostępność, do kopiowania zaznaczenia (Mac)")},
+    },
+    {
+        "id": "zastepstwa", "name": "Zastępstwa", "repo": "zastepstwa", "asset": "Zastepstwa", "hue": "#818cf8",
+        "tagline": tx("Substitutions and cancelled lessons from Librus, straight to your Discord.",
+                      "Zastępstwa i odwołane lekcje z Librusa prosto na Twojego Discorda."),
+        "no_shortcut": tx("Zastępstwa works on its own. After Start it checks Librus on a schedule and posts to Discord.",
+                          "Zastępstwa działają same. Po kliknięciu Start sprawdzają Librusa co jakiś czas i wysyłają wiadomości na Discorda."),
+        "steps": tx([
+            "Create a webhook in your Discord channel and paste its URL into the app.",
+            "Enter your Librus Synergia login and password and click Save. The password goes to the system keychain.",
+            "Pick how often to check (15 min – 2 h) and click Start.",
+            "Every substitution and cancelled lesson arrives on Discord as a coloured card, and only once.",
+        ], [
+            "Utwórz webhook na swoim kanale na Discordzie i wklej jego adres do aplikacji.",
+            "Wpisz login i hasło do Librus Synergia i kliknij Zapisz. Hasło trafia do systemowego pęku kluczy.",
+            "Wybierz, jak często sprawdzać (od 15 min do 2 h), i kliknij Start.",
+            "Każde zastępstwo i odwołana lekcja pojawia się na Discordzie jako kolorowa karta, tylko raz.",
+        ]),
+        "internet": tx("Required: Librus, Discord", "Wymagany: Librus, Discord"),
+        "extra": {"label": tx("Accounts", "Konta"), "value": tx("Librus Synergia, a Discord webhook", "Librus Synergia, webhook Discorda")},
+    },
+    {
+        "id": "sprzatacz", "name": "Sprzątacz", "repo": "sprzatacz", "asset": "Sprzatacz", "hue": "#2dd4bf",
+        "tagline": tx("Tidies your Downloads and Desktop: sorts files by type and your own rules, and undoes a whole cleanup in one click.",
+                      "Porządek w Pobranych i na Pulpicie: sortuje pliki według typu i Twoich reguł, a całe sprzątanie cofniesz jednym kliknięciem."),
+        "shortcuts": [
+            key("⌘Z", "Ctrl+Z", "Undo the last cleanup", "Cofnij ostatnie sprzątanie"),
+            key("⌘R", "Ctrl+R", "Refresh the preview", "Odśwież podgląd"),
+            key("⌘O", "Ctrl+O", "Add a folder", "Dodaj folder"),
+        ],
+        "steps": tx([
+            "01 Folders: Downloads by default. Add folder… adds another one, e.g. your Desktop.",
+            "02 Rules: installers to the Trash after 7–90 days, duplicates to the Trash, photos in Year/Month and custom rules.",
+            "03 Preview: see exactly where each file goes and what goes to the Trash. Nothing changes yet.",
+            "Clean up does exactly what the preview showed. Undo moves every file back in one click.",
+        ], [
+            "01 Foldery: domyślnie Pobrane. Dodaj folder… dodaje kolejny, np. Pulpit.",
+            "02 Reguły: instalatory do kosza po 7–90 dniach, duplikaty do kosza, zdjęcia w Rok/Miesiąc i własne reguły.",
+            "03 Podgląd: widzisz dokładnie, gdzie trafi każdy plik i co pójdzie do kosza. Nic się jeszcze nie zmienia.",
+            "Posprzątaj robi dokładnie to, co pokazał podgląd. Cofnij przenosi wszystko z powrotem jednym kliknięciem.",
+        ]),
+        "internet": NOT_NEEDED,
+        "extra": {"label": tx("Safety", "Bezpieczeństwo"), "value": tx("removed files go to the Trash", "usunięte pliki trafiają do kosza")},
+    },
+]
+
+for module in MODULES:
+    module.setdefault("mac_universal", False)
+    module.setdefault("settings_args", ["--settings"])
+    module["icon"] = f"{module['id']}.svg"
+
+OUT.write_text(json.dumps({"format": 1, "modules": MODULES}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+print(f"{OUT} ({len(MODULES)} modules)")
