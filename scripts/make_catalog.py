@@ -252,7 +252,15 @@ MODULES = [
     },
 ]
 
+# First version of each module that understands the hub contract (--settings, --language en|pl).
+CONTRACT_SINCE = {
+    "downloadly": "1.4.0", "seethemusic": "1.4.0", "kodopolis": "1.4.0", "macfriend": "1.6.0",
+    "usefulbar": "1.6.0", "fastqr": "1.4.0", "schowek": "1.5.0", "tlumacz": "1.5.0",
+    "zastepstwa": "1.4.0", "sprzatacz": "1.5.0",
+}
+
 for module in MODULES:
+    module["contract_since"] = CONTRACT_SINCE.get(module["id"], "")
     module.setdefault("mac_universal", False)
     module.setdefault("settings_args", ["--settings"])
     module["icon"] = f"{module['id']}.svg"

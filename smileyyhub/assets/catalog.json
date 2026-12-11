@@ -75,6 +75,7 @@
      "pl": "ffmpeg i deno, nic więcej do instalowania"
     }
    },
+   "contract_since": "1.4.0",
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -153,6 +154,7 @@
      "pl": "MP3, WAV, FLAC, OGG, AIFF"
     }
    },
+   "contract_since": "1.4.0",
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -208,6 +210,7 @@
      "pl": "na każdym monitorze, pod ikonami"
     }
    },
+   "contract_since": "1.4.0",
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -292,6 +295,7 @@
      "pl": "pasku menu (Mac) · zasobniku (Windows)"
     }
    },
+   "contract_since": "1.6.0",
    "settings_args": [
     "--settings"
    ],
@@ -369,6 +373,7 @@
      "pl": "każde polecenie to wtyczka"
     }
    },
+   "contract_since": "1.6.0",
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -444,6 +449,7 @@
      "pl": "Nagrywanie ekranu, do skanowania (Mac)"
     }
    },
+   "contract_since": "1.4.0",
    "settings_args": [
     "--settings"
    ],
@@ -513,6 +519,7 @@
      "pl": "zostaje na Twoim komputerze"
     }
    },
+   "contract_since": "1.5.0",
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -573,6 +580,7 @@
      "pl": "Dostępność, do kopiowania zaznaczenia (Mac)"
     }
    },
+   "contract_since": "1.5.0",
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -621,6 +629,7 @@
      "pl": "Librus Synergia, webhook Discorda"
     }
    },
+   "contract_since": "1.4.0",
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -691,6 +700,7 @@
      "pl": "usunięte pliki trafiają do kosza"
     }
    },
+   "contract_since": "1.5.0",
    "mac_universal": false,
    "settings_args": [
     "--settings"

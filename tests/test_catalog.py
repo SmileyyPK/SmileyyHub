@@ -59,12 +59,13 @@ def test_shortcut_keys_follow_the_system(modules):
 
 
 def test_contract_support():
-    module = catalog.load_bundled()[0]
-    assert not module.supports_contract("9.9.9")  # no contract_since yet
+    modules = catalog.load_bundled()
+    assert all(m.contract_since for m in modules)  # every module understands --settings / --language
     from dataclasses import replace
-    module = replace(module, contract_since="1.4.0")
+    module = replace(modules[0], contract_since="1.4.0")
     assert module.supports_contract("1.4.0") and module.supports_contract("1.10.0")
     assert not module.supports_contract("1.3.9")
+    assert not replace(module, contract_since="").supports_contract("9.9.9")  # no contract: no arguments
 
 
 def test_parse_rejects_bad_catalogs():
