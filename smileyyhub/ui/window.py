@@ -219,6 +219,14 @@ class MainWindow(QWidget):
                 self.list_page.set_empty(t("discover.all"))
             else:
                 self.list_page.set_empty(t("updates.none"))
+        waiting = [v.module for v in views if not v.is_installed and v.progress is None]
+        if self.section == "library" and matching and waiting and not self.query.strip():
+            names = [m.name for m in waiting]
+            listed = ", ".join(names[:3]) + (t("library.teaser.more", count=len(names) - 3) if len(names) > 3 else "")
+            self.list_page.set_teaser(waiting, t("library.teaser.title", count=len(waiting)), listed,
+                                      t("library.teaser.button"))
+        else:
+            self.list_page.set_teaser([])
         self.update_all.setVisible(self.section == "updates" and len(updates_ready) > 1)
         self.sidebar.set_badge("updates", str(len(updates_ready)) if updates_ready else "")
         total = sum(v.download_size for v in views) or 1

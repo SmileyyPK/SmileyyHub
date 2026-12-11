@@ -83,3 +83,32 @@ def test_language_switch_retranslates(window):
     window.show_section("discover")
     assert window.list_page.title.text() == "Odkrywaj"
     assert window.list_page.rows["schowek"].action.text() == "Zainstaluj · 20 MB"
+
+
+def fake_install(window, module_id):
+    from smileyyhub.modules import Installed
+    folder = window.manager.folder(window.module(module_id))
+    (folder / "App.app").mkdir(parents=True)
+    Installed("1.0.0", "App.app", "App.zip", "", 0).write(folder)
+
+
+def test_library_teaser_points_to_discover(window):
+    fake_install(window, "kodopolis")
+    window.show_section("library")
+    assert visible_rows(window) == ["kodopolis"]
+    page = window.list_page
+    assert page.teaser.isVisibleTo(page) and page.teaser_title.text().endswith(": 9")
+    assert page.teaser_icons.count() == 5
+    page.teaser_button.click()
+    assert window.section == "discover" and not page.teaser.isVisibleTo(page)
+
+
+def test_module_without_shortcut_shows_a_quiet_badge(window):
+    row = window.list_page.rows["kodopolis"]
+    assert row.key.text() == "no shortcut" and "menu bar" in row.key.toolTip()
+    i18n.set_language("pl")
+    try:
+        row.retranslate()
+        assert row.key.text() == "bez skrótu"
+    finally:
+        i18n.set_language("en")

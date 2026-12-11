@@ -79,11 +79,15 @@ class ModuleRow(GlassPanel):
         layout.addWidget(self.name_area, 1)
 
         first = module.shortcuts[0] if module.shortcuts else None
-        self.key = KeyCap(first.keys() if first else t("shortcut.menu"))
+        self.key = KeyCap(first.keys() if first else t("shortcut.none_badge"))
         self.key.setMinimumWidth(78)
         self.key.setFixedHeight(32)
         if not first:
-            self.key.setStyleSheet(self.key.styleSheet().replace("color: #f5f5f6", f"color: {theme.DIM}"))
+            # Not a key: a quiet dashed badge, and the tooltip says how the module is used instead.
+            self.key.setStyleSheet(f"QLabel {{ color: {theme.DIM}; background: transparent; border: 1px dashed rgba(255, 255, 255, 0.16);"
+                                   " border-radius: 8px; padding: 5px 10px; }")
+            self.key.setFont(theme.sans(11))
+            self.key.setToolTip(pick(module.no_shortcut))
         else:
             self.key.setToolTip(pick(first.what))
         layout.addWidget(self.key, 0, Qt.AlignVCenter)
@@ -136,6 +140,11 @@ class ModuleRow(GlassPanel):
     def retranslate(self) -> None:
         self.tagline.setText(self.module.text_tagline())
         self.gear.setToolTip(t("action.settings"))
+        if self.module.shortcuts:
+            self.key.setToolTip(pick(self.module.shortcuts[0].what))
+        else:
+            self.key.setText(t("shortcut.none_badge"))
+            self.key.setToolTip(pick(self.module.no_shortcut))
 
 
 class ListPage(QWidget):
@@ -193,6 +202,8 @@ class ListPage(QWidget):
         self.rows_layout.setSpacing(12)
         self.empty = self._empty_state()
         self.rows_layout.addWidget(self.empty)
+        self.teaser = self._teaser()
+        self.rows_layout.addWidget(self.teaser)
         self.rows_layout.addStretch(1)
         self.scroll.setWidget(body)
         layout.addWidget(self.scroll, 1)
@@ -216,6 +227,42 @@ class ListPage(QWidget):
         column.addWidget(self.empty_button, 0, Qt.AlignCenter)
         panel.hide()
         return panel
+
+    def _teaser(self) -> GlassPanel:
+        """Below a short Library: the modules still waiting in Discover, one click away."""
+        panel = GlassPanel(radius=18, glow=theme.RED, glow_at=(0.0, 0.5), glow_alpha=22)
+        row = QHBoxLayout(panel)
+        row.setContentsMargins(22, 18, 18, 18)
+        row.setSpacing(16)
+        self.teaser_icons = QHBoxLayout()
+        self.teaser_icons.setSpacing(8)
+        row.addLayout(self.teaser_icons)
+        text = QVBoxLayout()
+        text.setSpacing(3)
+        self.teaser_title = label("", 15, weight=QFont.DemiBold)
+        self.teaser_text = ElidedLabel("")
+        self.teaser_text.setFont(theme.sans(13))
+        self.teaser_text.setStyleSheet(f"color: {theme.MUTED};")
+        text.addWidget(self.teaser_title)
+        text.addWidget(self.teaser_text)
+        row.addLayout(text, 1)
+        self.teaser_button = button("", self.empty_action.emit, height=38, primary=False)
+        row.addWidget(self.teaser_button, 0, Qt.AlignVCenter)
+        panel.hide()
+        return panel
+
+    def set_teaser(self, modules: list[Module], title: str = "", text: str = "", action: str = "") -> None:
+        """Shows the Discover teaser for `modules`, or hides it when the list is empty."""
+        while self.teaser_icons.count():
+            item = self.teaser_icons.takeAt(0)
+            if item.widget():
+                item.widget().deleteLater()
+        for module in modules[:5]:
+            self.teaser_icons.addWidget(SvgIcon(module.icon_path, 36))
+        self.teaser_title.setText(title)
+        self.teaser_text.setText(text)
+        self.teaser_button.setText(action)
+        self.teaser.setVisible(bool(modules))
 
     def set_empty(self, title: str, text: str = "", action: str = "") -> None:
         self.empty_title.setText(title)
