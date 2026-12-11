@@ -29,7 +29,7 @@ ERROR_TEXT = "#fca5ad"
 # Glass: fill and border drawn over the colour blobs.
 GLASS_FILL = QColor(20, 20, 24, 140)
 GLASS_FILL_HOVER = QColor(30, 30, 36, 165)
-GLASS_STRONG = QColor(22, 22, 26, 215)
+GLASS_STRONG = QColor(18, 18, 22, 248)
 GLASS_BORDER = QColor(255, 255, 255, 18)
 GLASS_BORDER_HOVER = QColor(255, 255, 255, 40)
 
