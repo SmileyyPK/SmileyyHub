@@ -790,6 +790,105 @@
     "--settings"
    ],
    "icon": "sprzatacz.svg"
+  },
+  {
+   "id": "whatsrunning",
+   "name": "WhatsRunning",
+   "repo": "WhatsRunning",
+   "asset": "WhatsRunning",
+   "hue": "#84cc16",
+   "tagline": {
+    "en": "An activity monitor that remembers: live CPU, GPU, memory, disks and network, per-app history, spikes, alerts and a 24-hour timeline.",
+    "pl": "Monitor aktywności, który pamięta: CPU, GPU, pamięć, dyski i sieć na żywo, historia aplikacji, nagłe skoki, alerty i oś czasu z 24 godzin."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌘1–5",
+     "win": "Ctrl+1–5",
+     "what": {
+      "en": "Overview, Processes, Timeline, Alerts, Startup",
+      "pl": "Przegląd, Procesy, Oś czasu, Alerty, Autostart"
+     }
+    },
+    {
+     "mac": "⌘F",
+     "win": "Ctrl+F",
+     "what": {
+      "en": "Search processes by name or PID",
+      "pl": "Szukaj procesów po nazwie albo PID"
+     }
+    },
+    {
+     "mac": "⌘E",
+     "win": "Ctrl+E",
+     "what": {
+      "en": "Export the timeline as JSON",
+      "pl": "Eksportuj oś czasu do JSON"
+     }
+    },
+    {
+     "mac": "⌘,",
+     "win": "Ctrl+,",
+     "what": {
+      "en": "Settings",
+      "pl": "Ustawienia"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Open WhatsRunning. The Overview fills in within two seconds: CPU with every core, GPU, memory, GPU memory, disks and network.",
+     "Processes lists everything that runs. Sort by a column, search by name or PID, or switch to Apps to add helpers together.",
+     "Pick a process for its live charts and the last 24 hours of its app. Right-click to show it in Finder or Explorer or end it.",
+     "Timeline shows what loaded the computer in the last hour, 6 hours, 24 hours or 7 days. Hover the chart for the busiest apps at that moment.",
+     "Alerts holds the rules (e.g. a process at 90% CPU for 30 s) and the log of alerts, sudden spikes and new startup items.",
+     "Export the chosen period as CSV or JSON from the Timeline. Closing the window keeps WhatsRunning watching from the menu bar or tray."
+    ],
+    "pl": [
+     "Otwórz WhatsRunning. Przegląd wypełnia się w dwie sekundy: CPU z każdym rdzeniem, GPU, pamięć, pamięć GPU, dyski i sieć.",
+     "Procesy pokazują wszystko, co działa. Sortuj po kolumnie, szukaj po nazwie albo PID albo przełącz na Aplikacje, żeby zsumować procesy pomocnicze.",
+     "Wybierz proces, aby zobaczyć jego wykresy na żywo i ostatnie 24 godziny jego aplikacji. Prawy przycisk pokazuje go w Finderze albo Eksploratorze albo go kończy.",
+     "Oś czasu pokazuje, co obciążało komputer w ostatniej godzinie, 6 godzinach, 24 godzinach albo 7 dniach. Najedź na wykres, aby zobaczyć najbardziej zajęte aplikacje w tej chwili.",
+     "Alerty to reguły (np. proces z 90% CPU przez 30 s) i dziennik alertów, nagłych skoków i nowych programów w autostarcie.",
+     "Wybrany okres wyeksportujesz do CSV albo JSON z Osi czasu. Zamknięcie okna nie wyłącza obserwacji: WhatsRunning zostaje na pasku menu albo w zasobniku."
+    ]
+   },
+   "internet": {
+    "en": "Not needed",
+    "pl": "Niepotrzebny"
+   },
+   "extra": {
+    "label": {
+     "en": "History",
+     "pl": "Historia"
+    },
+    "value": {
+     "en": "1, 7 or 30 days in a local SQLite file",
+     "pl": "1, 7 albo 30 dni w lokalnym pliku SQLite"
+    }
+   },
+   "contract_since": "1.0.0",
+   "screenshots": [
+    {
+     "file": "whatsrunning-1.jpg",
+     "alt": {
+      "en": "The overview: CPU, GPU, memory, disks and network live, and the busiest processes",
+      "pl": "Przegląd: CPU, GPU, pamięć, dyski i sieć na żywo oraz najbardziej zajęte procesy"
+     }
+    },
+    {
+     "file": "whatsrunning-2.jpg",
+     "alt": {
+      "en": "The timeline: what loaded the computer in the last hour",
+      "pl": "Oś czasu: co obciążało komputer w ostatniej godzinie"
+     }
+    }
+   ],
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "whatsrunning.svg"
   }
  ]
 }

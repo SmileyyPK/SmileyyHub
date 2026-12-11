@@ -250,11 +250,43 @@ MODULES = [
         "internet": NOT_NEEDED,
         "extra": {"label": tx("Safety", "Bezpieczeństwo"), "value": tx("removed files go to the Trash", "usunięte pliki trafiają do kosza")},
     },
+    {
+        "id": "whatsrunning", "name": "WhatsRunning", "repo": "WhatsRunning", "asset": "WhatsRunning", "hue": "#84cc16",
+        "tagline": tx("An activity monitor that remembers: live CPU, GPU, memory, disks and network, per-app history, spikes, alerts and a 24-hour timeline.",
+                      "Monitor aktywności, który pamięta: CPU, GPU, pamięć, dyski i sieć na żywo, historia aplikacji, nagłe skoki, alerty i oś czasu z 24 godzin."),
+        "shortcuts": [
+            key("⌘1–5", "Ctrl+1–5", "Overview, Processes, Timeline, Alerts, Startup", "Przegląd, Procesy, Oś czasu, Alerty, Autostart"),
+            key("⌘F", "Ctrl+F", "Search processes by name or PID", "Szukaj procesów po nazwie albo PID"),
+            key("⌘E", "Ctrl+E", "Export the timeline as JSON", "Eksportuj oś czasu do JSON"),
+            key("⌘,", "Ctrl+,", "Settings", "Ustawienia"),
+        ],
+        "steps": tx([
+            "Open WhatsRunning. The Overview fills in within two seconds: CPU with every core, GPU, memory, GPU memory, disks and network.",
+            "Processes lists everything that runs. Sort by a column, search by name or PID, or switch to Apps to add helpers together.",
+            "Pick a process for its live charts and the last 24 hours of its app. Right-click to show it in Finder or Explorer or end it.",
+            "Timeline shows what loaded the computer in the last hour, 6 hours, 24 hours or 7 days. Hover the chart for the busiest apps at that moment.",
+            "Alerts holds the rules (e.g. a process at 90% CPU for 30 s) and the log of alerts, sudden spikes and new startup items.",
+            "Export the chosen period as CSV or JSON from the Timeline. Closing the window keeps WhatsRunning watching from the menu bar or tray.",
+        ], [
+            "Otwórz WhatsRunning. Przegląd wypełnia się w dwie sekundy: CPU z każdym rdzeniem, GPU, pamięć, pamięć GPU, dyski i sieć.",
+            "Procesy pokazują wszystko, co działa. Sortuj po kolumnie, szukaj po nazwie albo PID albo przełącz na Aplikacje, żeby zsumować procesy pomocnicze.",
+            "Wybierz proces, aby zobaczyć jego wykresy na żywo i ostatnie 24 godziny jego aplikacji. Prawy przycisk pokazuje go w Finderze albo Eksploratorze albo go kończy.",
+            "Oś czasu pokazuje, co obciążało komputer w ostatniej godzinie, 6 godzinach, 24 godzinach albo 7 dniach. Najedź na wykres, aby zobaczyć najbardziej zajęte aplikacje w tej chwili.",
+            "Alerty to reguły (np. proces z 90% CPU przez 30 s) i dziennik alertów, nagłych skoków i nowych programów w autostarcie.",
+            "Wybrany okres wyeksportujesz do CSV albo JSON z Osi czasu. Zamknięcie okna nie wyłącza obserwacji: WhatsRunning zostaje na pasku menu albo w zasobniku.",
+        ]),
+        "internet": NOT_NEEDED,
+        "extra": {"label": tx("History", "Historia"), "value": tx("1, 7 or 30 days in a local SQLite file", "1, 7 albo 30 dni w lokalnym pliku SQLite")},
+    },
 ]
 
 
 # Screenshots added for modules (file, alt EN, alt PL), after the ones defined above.
 MORE_SHOTS = {
+    "whatsrunning": [
+        ("whatsrunning-1.jpg", "The overview: CPU, GPU, memory, disks and network live, and the busiest processes", "Przegląd: CPU, GPU, pamięć, dyski i sieć na żywo oraz najbardziej zajęte procesy"),
+        ("whatsrunning-2.jpg", "The timeline: what loaded the computer in the last hour", "Oś czasu: co obciążało komputer w ostatniej godzinie"),
+    ],
     "downloadly": [
         ("downloadly-1.jpg", "A video preview, format and quality, and the download queue", "Podgląd filmu, format i jakość oraz kolejka pobierania"),
     ],
@@ -287,7 +319,7 @@ MORE_SHOTS = {
 CONTRACT_SINCE = {
     "downloadly": "1.4.0", "seethemusic": "1.4.0", "kodopolis": "1.4.0", "macfriend": "1.6.0",
     "usefulbar": "1.6.0", "fastqr": "1.4.0", "schowek": "1.5.0", "tlumacz": "1.5.0",
-    "zastepstwa": "1.4.0", "sprzatacz": "1.5.0",
+    "zastepstwa": "1.4.0", "sprzatacz": "1.5.0", "whatsrunning": "1.0.0",
 }
 
 for module in MODULES:
