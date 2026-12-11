@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import sys
+
 from typing import Optional
 
 from PySide6.QtCore import QRectF, QSize, Qt, Signal
@@ -159,4 +161,6 @@ class Sidebar(GlassPanel):
         for key, item in self.buttons.items():
             item.setText(t(f"nav.{key}"))
             item.setAccessibleName(t(f"nav.{key}"))
+            mod = "Ctrl+" if sys.platform.startswith("win") else "⌘"
+            item.setToolTip(f"{t(f'nav.{key}')}  ·  {mod}{SECTIONS.index(key) + 1}")
         self.storage_title.setText(t("storage.title"))

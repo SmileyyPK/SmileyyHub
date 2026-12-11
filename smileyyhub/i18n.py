@@ -116,7 +116,9 @@ STRINGS: dict[str, dict[str, str]] = {
         # messages
         "msg.installed": "{name} is installed",
         "msg.updated": "{name} updated to {version}",
+        "msg.releases_checking": "Checking GitHub for new versions…",
         "msg.updated": "{name} updated to {version}",
+        "msg.releases_checking": "Checking GitHub for new versions…",
         "msg.uninstalled": "{name} was removed",
         "msg.install_failed": "Couldn't install {name}: {error}",
         "msg.launch_failed": "Couldn't open {name}: {error}",
@@ -238,6 +240,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "sheet.folder": "Pokaż folder",
         "msg.installed": "Zainstalowano {name}",
         "msg.updated": "Zaktualizowano {name} do wersji {version}",
+        "msg.releases_checking": "Sprawdzam na GitHubie nowe wersje…",
         "msg.updated": "{name} zaktualizowano do wersji {version}",
         "msg.uninstalled": "Usunięto {name}",
         "msg.install_failed": "Nie udało się zainstalować {name}: {error}",

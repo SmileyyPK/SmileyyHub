@@ -37,9 +37,9 @@
 | **Discover** | click **Install · 85 MB** | The hub downloads the right file for your system from GitHub Releases, checks its SHA-256 checksum and installs the module in seconds. |
 | **Library** | click **Open** / **Stop** | The module starts or quits. A green **Running** pill shows what is on right now, even copies started from `/Applications`. |
 | **Module name** | click it | The module's page: its **keyboard shortcut first**, then screenshots, how to use it (from its README) and system requirements. |
-| **⚙** next to a module | click it | Start it with the hub, automatic updates, **Open full settings**, uninstall. |
+| **⚙** next to a module | click it | Start it with the hub, automatic updates, version and **What's new**, **Open full settings**, uninstall. |
 | **Updates** | **Update** / **Update all** | New versions install while the module is closed; with automatic updates on, you don't have to click anything. |
-| **⌘K** / **Ctrl+K** | type | Search every module by name, description or shortcut. |
+| **⌘K** / **Ctrl+K** | type | Search every module by name, description or shortcut. **⌘1–4** switch sections. |
 
 The interface is in **English** by default; **Polski** is one click away in **Settings**.
 
@@ -139,6 +139,9 @@ internet” flag.
 |---|---|---|
 | `⌘K` or `⌘F` | `Ctrl+K` or `Ctrl+F` | search modules |
 | `Esc` | `Esc` | close the module sheet, go back from a module page, clear the search |
+| `⌘1` … `⌘4` | `Ctrl+1` … `Ctrl+4` | Library, Discover, Updates, Settings |
+| `⌘,` | `Ctrl+,` | Settings |
+| `⌘R` | `Ctrl+R` | check GitHub for new module versions now |
 | `Tab` / `Enter` / `Space` | `Tab` / `Enter` / `Space` | move between controls and activate them (also module names) |
 
 ## Settings

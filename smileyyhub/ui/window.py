@@ -24,7 +24,7 @@ from .detail import DetailPage
 from .library import ListPage
 from .settings_page import SettingsPage
 from .sheet import ModuleSheet
-from .sidebar import Sidebar
+from .sidebar import SECTIONS, Sidebar
 from .state import ModuleView
 from .tasks import Tasks
 
@@ -138,6 +138,10 @@ class MainWindow(QWidget):
         find.activated.connect(self.focus_search)
         QShortcut(QKeySequence("Ctrl+K"), self, activated=self.focus_search)
         QShortcut(QKeySequence(Qt.Key_Escape), self, activated=self._escape)
+        for number, key in enumerate(SECTIONS, start=1):  # Ctrl = ⌘ on macOS
+            QShortcut(QKeySequence(f"Ctrl+{number}"), self, activated=lambda k=key: self._go(k))
+        QShortcut(QKeySequence("Ctrl+,"), self, activated=lambda: self._go("settings"))
+        QShortcut(QKeySequence("Ctrl+R"), self, activated=self.reload_releases)
 
         self._poll = QTimer(self, interval=POLL_MS, timeout=self._poll_running)
         self.modules = []
@@ -238,6 +242,16 @@ class MainWindow(QWidget):
                 self.detail_page.update_view(self.view(module))
 
     # ---------- navigation ----------
+
+    def _go(self, key: str) -> None:
+        if self.sheet.isVisible():
+            self.sheet.close_sheet()
+        self.show_section(key)
+
+    def reload_releases(self) -> None:
+        """⌘R: ask GitHub again for every module's newest release."""
+        self.tasks.load_releases(self.modules, force=True)
+        self.toast.show_message(t("msg.releases_checking"), seconds=2)
 
     def show_section(self, key: str) -> None:
         self.section = key

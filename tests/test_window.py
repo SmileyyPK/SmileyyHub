@@ -133,3 +133,15 @@ def test_sheet_shows_version_and_links(window):
     assert "Version" in texts and "v1.0.0" in texts
     assert "What's new" in buttons and "Show folder" in buttons
     window.sheet.close_sheet()
+
+
+def test_number_shortcuts_switch_sections(window):
+    from PySide6.QtGui import QShortcut
+    keys = {s.key().toString(): s for s in window.findChildren(QShortcut)}
+    keys["Ctrl+2"].activated.emit()
+    assert window.section == "discover"
+    keys["Ctrl+,"].activated.emit()
+    assert window.stack.currentWidget() is window.settings_page
+    with mock.patch.object(window.tasks, "load_releases") as load:
+        keys["Ctrl+R"].activated.emit()
+        load.assert_called_once()
