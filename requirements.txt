@@ -1,0 +1,3 @@
+PySide6-Essentials==6.8.3
+psutil>=5.9  # wykrywanie, czy moduł działa (macOS i Windows)
+certifi>=2023.7  # certyfikaty HTTPS w spakowanej aplikacji (katalog, pobieranie, aktualizacje)
