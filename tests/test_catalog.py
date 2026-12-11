@@ -1,0 +1,122 @@
+import json
+
+import pytest
+
+from smileyyhub import catalog, net
+from smileyyhub.catalog import CatalogError
+
+
+@pytest.fixture
+def modules():
+    return catalog.load_bundled()
+
+
+def test_bundled_catalog_has_all_ten_apps(modules):
+    assert [m.id for m in modules] == ["downloadly", "seethemusic", "kodopolis", "macfriend", "usefulbar", "fastqr",
+                                       "schowek", "tlumacz", "zastepstwa", "sprzatacz"]
+
+
+def test_every_module_is_complete_in_both_languages(modules):
+    for m in modules:
+        assert m.icon_path.exists(), m.id
+        assert m.hue.startswith("#") and len(m.hue) == 7
+        assert m.tagline["en"] and m.tagline["pl"], m.id
+        assert len(m.steps["en"]) == len(m.steps["pl"]) >= 3, m.id
+        assert m.shortcuts or m.no_shortcut, m.id
+        for shortcut in m.shortcuts:
+            assert shortcut.mac and shortcut.win and shortcut.what["en"] and shortcut.what["pl"]
+        if m.no_shortcut:
+            assert m.no_shortcut["en"] and m.no_shortcut["pl"]
+        for shot in m.screenshots:
+            assert m.screenshot_path(shot).exists(), shot
+            assert shot["alt"]["en"] and shot["alt"]["pl"]
+        assert m.internet["en"] and m.internet["pl"]
+
+
+def test_asset_names(modules):
+    by_id = {m.id: m for m in modules}
+    assert by_id["schowek"].asset_name("darwin", "arm64") == "Schowek-macOS-AppleSilicon.zip"
+    assert by_id["schowek"].asset_name("darwin", "x86_64") == "Schowek-macOS-Intel.zip"
+    assert by_id["schowek"].asset_name("win32") == "Schowek-Windows.exe"
+    assert by_id["fastqr"].asset_name("darwin", "x86_64") == "FastQR-macOS.zip"
+    assert by_id["tlumacz"].asset_name("win32") == "Tlumacz-Windows.exe"
+
+
+def test_search_matches_name_tagline_and_shortcut(modules):
+    by_id = {m.id: m for m in modules}
+    assert by_id["schowek"].matches("clipboard")
+    assert by_id["schowek"].matches("SCHOWEK")
+    assert by_id["schowek"].matches("historią")
+    assert by_id["usefulbar"].matches("alt+space")
+    assert not by_id["schowek"].matches("youtube")
+    assert by_id["schowek"].matches("  ")
+
+
+def test_shortcut_keys_follow_the_system(modules):
+    shortcut = {m.id: m for m in modules}["schowek"].shortcuts[0]
+    assert shortcut.keys("darwin") == "⌃⌘V" and shortcut.keys("win32") == "Ctrl+Alt+V"
+    assert shortcut.other_keys("darwin") == "Ctrl+Alt+V"
+
+
+def test_contract_support():
+    module = catalog.load_bundled()[0]
+    assert not module.supports_contract("9.9.9")  # no contract_since yet
+    from dataclasses import replace
+    module = replace(module, contract_since="1.4.0")
+    assert module.supports_contract("1.4.0") and module.supports_contract("1.10.0")
+    assert not module.supports_contract("1.3.9")
+
+
+def test_parse_rejects_bad_catalogs():
+    with pytest.raises(CatalogError):
+        catalog.parse({"format": 99, "modules": []})
+    with pytest.raises(CatalogError):
+        catalog.parse({"format": 1, "modules": [{"id": "x"}]})
+    good = json.loads(catalog.BUNDLED.read_text(encoding="utf-8"))
+    good["modules"].append(good["modules"][0])
+    with pytest.raises(CatalogError):
+        catalog.parse(good)
+
+
+def test_load_prefers_remote_and_falls_back_offline():
+    data = json.loads(catalog.BUNDLED.read_text(encoding="utf-8"))
+    data["modules"][0]["tagline"]["en"] = "Fresh text from GitHub"
+    data["modules"].append(dict(data["modules"][1], id="unknown-new-app"))
+    modules, online = catalog.load(fetch=lambda url: json.dumps(data).encode())
+    assert online and modules[0].tagline["en"] == "Fresh text from GitHub"
+    assert "unknown-new-app" not in [m.id for m in modules]  # no icon in this version of the app
+
+    def offline(url):
+        raise net.NetError("offline")
+    modules, online = catalog.load(fetch=offline)
+    assert not online and modules[0].tagline["en"] == "Fresh text from GitHub"  # last downloaded copy
+
+
+def release_json(tag, name="Schowek-Windows.exe", size=100):
+    return json.dumps({"tag_name": tag, "html_url": "https://github.com/x", "assets": [
+        {"name": name, "browser_download_url": "https://dl/" + name, "size": size,
+         "digest": "sha256:" + "ab" * 32}]}).encode()
+
+
+def test_releases_parse_cache_and_survive_errors(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog.paths, "cache_dir", lambda: tmp_path)
+    modules = [m for m in catalog.load_bundled() if m.id in ("schowek", "fastqr")]
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        if "FastQR" in url:
+            raise net.NetError("offline")
+        return release_json("v1.4.0")
+    result = catalog.releases(modules, fetch=fetch, now=1000)
+    assert set(result) == {"schowek"}
+    asset = result["schowek"].assets["Schowek-Windows.exe"]
+    assert result["schowek"].version == "1.4.0" and asset.size == 100 and asset.sha256 == "ab" * 32
+
+    calls.clear()
+    result = catalog.releases(modules, fetch=fetch, now=1000 + 60)  # fresh cache: only the missing one is asked
+    assert result["schowek"].version == "1.4.0" and len(calls) == 1 and "FastQR" in calls[0]
+
+    result = catalog.releases(modules, fetch=lambda url: (_ for _ in ()).throw(net.NetError("x")), force=True,
+                              now=99999)
+    assert result["schowek"].version == "1.4.0"  # offline: the last known release stays

@@ -237,7 +237,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "update.latest": "Masz najnowszą wersję ({version})",
         "update.checking": "Sprawdzam aktualizacje…",
         "update.err.none": "Na GitHubie nie ma jeszcze żadnego wydania.",
-        "update.err.rate": "GitHub chwilowo ogranicza zapytania. Spróbuj później.",
+        "update.err.rate": "GitHub chwilowo ograniczył liczbę zapytań. Spróbuj później.",
         "update.err.http": "GitHub odpowiedział błędem {code}.",
         "update.err.offline": "Brak połączenia z GitHubem. Sprawdź internet.",
         "update.err.no_version": "GitHub zwrócił wydanie bez numeru wersji.",
