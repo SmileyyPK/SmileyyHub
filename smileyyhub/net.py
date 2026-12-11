@@ -59,6 +59,33 @@ def get_json_bytes(url: str, timeout: float = 10) -> bytes:
         return response.read()
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def latest_tag(repo: str, owner: str = "SmileyyPK", timeout: float = 10) -> str:
+    """The newest release tag, read from the redirect of github.com/<owner>/<repo>/releases/latest.
+
+    Unlike api.github.com this page is not counted in the limit of 60 requests an hour. "" when unknown.
+    """
+    opener = urllib.request.build_opener(_NoRedirect, urllib.request.HTTPSHandler(context=ssl_context()))
+    request = urllib.request.Request(f"https://github.com/{owner}/{repo}/releases/latest", method="HEAD",
+                                     headers={"User-Agent": USER_AGENT})
+    try:
+        with opener.open(request, timeout=timeout):
+            return ""
+    except urllib.error.HTTPError as error:
+        location = error.headers.get("Location") or ""
+        if error.code in (301, 302, 303, 307, 308) and "/releases/tag/" in location:
+            return location.rsplit("/releases/tag/", 1)[1].split("?")[0]
+        if error.code in (301, 302, 303, 307, 308) or error.code == 404:
+            return ""
+        raise NetError(f"HTTP {error.code}", status=error.code) from error
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        raise NetError(str(getattr(error, "reason", error))) from error
+
+
 def download(url: str, dest: Path, on_progress: Optional[Callable[[int, int], None]] = None,
              should_cancel: Optional[Callable[[], bool]] = None, expected_size: int = 0,
              opener: Callable = _open) -> str:

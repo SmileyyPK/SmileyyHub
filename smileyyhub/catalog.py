@@ -11,6 +11,7 @@ import json
 import platform
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Callable, Optional
@@ -23,7 +24,7 @@ BUNDLED = ASSETS / "catalog.json"
 REMOTE = "https://raw.githubusercontent.com/SmileyyPK/SmileyyHub/main/smileyyhub/assets/catalog.json"
 RELEASE_API = "https://api.github.com/repos/SmileyyPK/{repo}/releases/latest"
 FORMAT = 1
-RELEASES_TTL = 30 * 60  # seconds a cached release list stays fresh
+RELEASES_TTL = 5 * 60  # seconds a cached release list stays fresh (forced checks ignore it)
 
 
 @dataclass(frozen=True)
@@ -215,9 +216,40 @@ def latest_release(module: Module, fetch: Optional[Callable[[str], bytes]] = Non
     return _parse_release(json.loads(fetch(RELEASE_API.format(repo=module.repo)).decode("utf-8")))
 
 
+def _release_unchanged(module: Module, raw: dict, tag: str, now: float) -> bool:
+    """True when the cached release is still the newest one and complete for this computer.
+
+    `tag` comes from github.com's /releases/latest redirect, which is not counted in the API limit. A release
+    still missing this computer's file (assets are uploaded one by one) is asked for again, at most every
+    RELEASES_TTL seconds.
+    """
+    if not tag or tag != raw.get("tag_name"):
+        return False
+    if module.asset_name() in {a.get("name") for a in raw.get("assets") or []}:
+        return True
+    return now - float(raw.get("fetched") or 0) < RELEASES_TTL
+
+
+def _latest_tags(modules: list[Module], latest_tag: Callable[[str], str]) -> dict:
+    """Every module's newest tag at once (in parallel); a failed request keeps its exception."""
+    def one(module: Module):
+        try:
+            return module.id, latest_tag(module.repo)
+        except Exception as exc:
+            return module.id, exc
+    if not modules:
+        return {}
+    with ThreadPoolExecutor(max_workers=min(10, len(modules))) as pool:
+        return dict(pool.map(one, modules))
+
+
 def releases(modules: list[Module], fetch: Optional[Callable[[str], bytes]] = None, force: bool = False,
-             now: Optional[float] = None) -> dict[str, Release]:
+             now: Optional[float] = None, latest_tag: Optional[Callable[[str], str]] = None
+             ) -> dict[str, Release]:
     """Newest release of every module. Uses a cache younger than RELEASES_TTL unless `force`.
+
+    A forced check first reads each module's newest tag from github.com (free) and asks the API only for
+    modules whose version changed, so checking every few minutes stays far below GitHub's limit.
 
     A module whose request fails keeps its last known release, so the list never goes empty while offline.
     """
@@ -230,18 +262,27 @@ def releases(modules: list[Module], fetch: Optional[Callable[[str], bytes]] = No
     stored: dict = cached.get("releases", {}) if isinstance(cached.get("releases"), dict) else {}
     result: dict[str, Release] = {}
     changed = False
+    known = [m for m in modules if stored.get(m.id)]
+    tags = {} if fresh or fetch else _latest_tags(known, latest_tag or net.latest_tag)
     for module in modules:
         raw = stored.get(module.id)
         if fresh and raw:
             result[module.id] = _parse_release(raw)
             continue
         try:
-            text = (fetch or net.get_json_bytes)(RELEASE_API.format(repo=module.repo))
-            raw = json.loads(text.decode("utf-8"))
-            stored[module.id] = {k: raw.get(k) for k in ("tag_name", "html_url", "published_at")}
-            stored[module.id]["assets"] = [{k: a.get(k) for k in ("name", "browser_download_url", "size", "digest")}
-                                           for a in raw.get("assets") or []]
-            changed = True
+            tag = tags.get(module.id)
+            if isinstance(tag, Exception):
+                raise tag
+            if raw and not fetch and _release_unchanged(module, raw, tag or "", now):
+                changed = True  # same version: no API request, nothing taken from GitHub's 60-an-hour limit
+            else:
+                data = json.loads((fetch or net.get_json_bytes)(RELEASE_API.format(repo=module.repo)).decode("utf-8"))
+                stored[module.id] = {k: data.get(k) for k in ("tag_name", "html_url", "published_at")}
+                stored[module.id]["assets"] = [{k: a.get(k) for k in ("name", "browser_download_url", "size",
+                                                                      "digest")}
+                                               for a in data.get("assets") or []]
+                stored[module.id]["fetched"] = now
+                changed = True
         except Exception:
             pass
         if stored.get(module.id):

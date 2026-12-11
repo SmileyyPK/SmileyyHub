@@ -132,3 +132,31 @@ def test_releases_parse_cache_and_survive_errors(tmp_path, monkeypatch):
     result = catalog.releases(modules, fetch=lambda url: (_ for _ in ()).throw(net.NetError("x")), force=True,
                               now=99999)
     assert result["schowek"].version == "1.4.0"  # offline: the last known release stays
+
+
+def test_forced_check_asks_api_only_when_version_changes(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog.paths, "cache_dir", lambda: tmp_path)
+    module = next(m for m in catalog.load_bundled() if m.id == "schowek")
+    name = module.asset_name()
+    api = []
+
+    def fetch_api(url, tag):
+        api.append(tag)
+        return release_json(tag, name=name)
+    monkeypatch.setattr(catalog.net, "get_json_bytes", lambda url: fetch_api(url, current["tag"]))
+    current = {"tag": "v1.4.0"}
+    tag = lambda repo: current["tag"]
+    assert catalog.releases([module], force=True, now=1000, latest_tag=tag)["schowek"].version == "1.4.0"
+    assert catalog.releases([module], force=True, now=1001, latest_tag=tag)["schowek"].version == "1.4.0"
+    assert api == ["v1.4.0"]  # same tag on github.com: no second API request
+    current["tag"] = "v1.5.0"
+    assert catalog.releases([module], force=True, now=1002, latest_tag=tag)["schowek"].version == "1.5.0"
+    assert api == ["v1.4.0", "v1.5.0"]
+
+
+def test_release_missing_this_computers_file_is_asked_again(tmp_path):
+    module = next(m for m in catalog.load_bundled() if m.id == "schowek")
+    raw = {"tag_name": "v1.4.0", "assets": [{"name": "Other.zip"}], "fetched": 1000}
+    assert catalog._release_unchanged(module, raw, "v1.4.0", now=1000 + 60)  # just asked: wait a little
+    assert not catalog._release_unchanged(module, raw, "v1.4.0", now=1000 + catalog.RELEASES_TTL + 1)
+    assert not catalog._release_unchanged(module, raw, "", now=1001)  # tag unknown: use the API
