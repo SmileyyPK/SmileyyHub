@@ -145,3 +145,29 @@ def test_number_shortcuts_switch_sections(window):
     with mock.patch.object(window.tasks, "load_releases") as load:
         keys["Ctrl+R"].activated.emit()
         load.assert_called_once()
+
+
+def test_releases_rechecked_on_timer_and_focus(window):
+    from smileyyhub.ui import window as window_module
+    assert window._release_timer.isActive() and window._release_timer.interval() == window_module.RELEASES_EVERY_MS
+    with mock.patch.object(window.tasks, "load_releases") as load:
+        window._periodic_check()
+        assert load.call_args.kwargs == {"force": True}
+        load.reset_mock()
+        window._last_release_check -= window_module.RECHECK_ON_FOCUS_S + 1
+        with mock.patch.object(window, "isActiveWindow", return_value=True):
+            window.changeEvent(window_module.QEvent(window_module.QEvent.ActivationChange))
+        assert load.call_count == 1
+        window.changeEvent(window_module.QEvent(window_module.QEvent.ActivationChange))  # just checked: no repeat
+        assert load.call_count == 1
+
+
+def test_background_hub_update_toast_only_once(window):
+    from smileyyhub.updates import Release as HubRelease
+    release = HubRelease("9.9.9", "https://page", "https://dl")
+    with mock.patch.object(window.toast, "show_message") as toast:
+        window._on_hub_update(release, "", False)
+        window._on_hub_update(release, "", False)
+        assert toast.call_count == 1
+        window._on_hub_update(release, "", True)  # asked by hand: always answer
+        assert toast.call_count == 2

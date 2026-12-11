@@ -7,9 +7,10 @@ actions into Manager calls that run in the background (tasks.py).
 from __future__ import annotations
 
 import sys
+import time
 from typing import Optional
 
-from PySide6.QtCore import QEasingCurve, QTimer, QUrl, QVariantAnimation, Qt
+from PySide6.QtCore import QEasingCurve, QEvent, QTimer, QUrl, QVariantAnimation, Qt
 from PySide6.QtGui import QColor, QDesktopServices, QKeySequence, QPainter, QShortcut
 from PySide6.QtWidgets import (QHBoxLayout, QLabel, QMessageBox, QStackedWidget, QSystemTrayIcon, QVBoxLayout,
                                QWidget)
@@ -29,6 +30,8 @@ from .state import ModuleView
 from .tasks import Tasks
 
 POLL_MS = 2500
+RELEASES_EVERY_MS = 10 * 60 * 1000  # new versions while the hub stays open (unchanged ones cost no GitHub limit)
+RECHECK_ON_FOCUS_S = 60  # coming back to the window checks again when the last check is older than this
 
 
 class Toast(GlassPanel):
@@ -144,6 +147,10 @@ class MainWindow(QWidget):
         QShortcut(QKeySequence("Ctrl+R"), self, activated=self.reload_releases)
 
         self._poll = QTimer(self, interval=POLL_MS, timeout=self._poll_running)
+        self._last_release_check = 0.0
+        self._hub_notified = ""
+        self._release_timer = QTimer(self, interval=RELEASES_EVERY_MS, timeout=self._periodic_check)
+        self._release_timer.start()
         self.modules = []
         self._load_bundled_now()
         self.tasks.load_catalog()
@@ -168,7 +175,7 @@ class MainWindow(QWidget):
     def _on_catalog(self, modules: list, online: bool) -> None:
         if [m.id for m in modules] != [m.id for m in self.modules] or modules != self.modules:
             self._set_modules(modules)
-        self.tasks.load_releases(self.modules)
+        self.check_releases()
         self._poll_running()
 
     def _on_releases(self, releases: dict) -> None:
@@ -248,9 +255,25 @@ class MainWindow(QWidget):
             self.sheet.close_sheet()
         self.show_section(key)
 
+    def check_releases(self) -> None:
+        """Ask GitHub for every module's newest release (conditional requests: unchanged ones are free)."""
+        self._last_release_check = time.monotonic()
+        self.tasks.load_releases(self.modules, force=True)
+
+    def _periodic_check(self) -> None:
+        self.check_releases()
+        if updates.auto_check_allowed():
+            self.check_hub_update()
+
+    def changeEvent(self, event) -> None:
+        if (event.type() == QEvent.ActivationChange and self.isActiveWindow() and self.modules
+                and time.monotonic() - self._last_release_check > RECHECK_ON_FOCUS_S):
+            self.check_releases()
+        super().changeEvent(event)
+
     def reload_releases(self) -> None:
         """⌘R: ask GitHub again for every module's newest release."""
-        self.tasks.load_releases(self.modules, force=True)
+        self.check_releases()
         self.toast.show_message(t("msg.releases_checking"), seconds=2)
 
     def show_section(self, key: str) -> None:
@@ -461,7 +484,8 @@ class MainWindow(QWidget):
                                     lambda r, e: QTimer.singleShot(0, lambda: self._on_hub_update(r, e, manual)))
 
     def _on_hub_update(self, release, error, manual: bool) -> None:
-        if release:
+        if release and (manual or release.version != self._hub_notified):
+            self._hub_notified = release.version  # the background check tells about one version only once
             self.toast.show_message(t("update.banner", version=release.version), t("update.download"),
                                     lambda: QDesktopServices.openUrl(QUrl(release.download_url)), seconds=20)
         elif manual:
