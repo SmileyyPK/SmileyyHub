@@ -452,7 +452,7 @@
   {
    "id": "schowek",
    "name": "Schowek",
-   "repo": "schowek",
+   "repo": "Schowek",
    "asset": "Schowek",
    "hue": "#facc15",
    "tagline": {
@@ -522,7 +522,7 @@
   {
    "id": "tlumacz",
    "name": "Tłumacz",
-   "repo": "tlumacz",
+   "repo": "Tlumacz",
    "asset": "Tlumacz",
    "hue": "#ec4899",
    "tagline": {
@@ -582,7 +582,7 @@
   {
    "id": "zastepstwa",
    "name": "Zastępstwa",
-   "repo": "zastepstwa",
+   "repo": "Zastepstwa",
    "asset": "Zastepstwa",
    "hue": "#818cf8",
    "tagline": {
@@ -630,7 +630,7 @@
   {
    "id": "sprzatacz",
    "name": "Sprzątacz",
-   "repo": "sprzatacz",
+   "repo": "Sprzatacz",
    "asset": "Sprzatacz",
    "hue": "#2dd4bf",
    "tagline": {

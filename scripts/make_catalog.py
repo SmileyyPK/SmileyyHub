@@ -165,7 +165,7 @@ MODULES = [
         "extra": {"label": tx("Permission", "Uprawnienie"), "value": tx("Screen Recording, for scanning (Mac)", "Nagrywanie ekranu, do skanowania (Mac)")},
     },
     {
-        "id": "schowek", "name": "Schowek", "repo": "schowek", "asset": "Schowek", "hue": "#facc15",
+        "id": "schowek", "name": "Schowek", "repo": "Schowek", "asset": "Schowek", "hue": "#facc15",
         "tagline": tx("A clipboard manager with history. Remembers the text and images you copy.",
                       "Menedżer schowka z historią. Pamięta tekst i obrazki, które skopiujesz."),
         "shortcuts": [
@@ -188,7 +188,7 @@ MODULES = [
         "extra": {"label": tx("History", "Historia"), "value": tx("stays on your computer", "zostaje na Twoim komputerze")},
     },
     {
-        "id": "tlumacz", "name": "Tłumacz", "repo": "tlumacz", "asset": "Tlumacz", "hue": "#ec4899",
+        "id": "tlumacz", "name": "Tłumacz", "repo": "Tlumacz", "asset": "Tlumacz", "hue": "#ec4899",
         "tagline": tx("Select text in any app, press a shortcut and get a translation next to your cursor.",
                       "Zaznacz tekst w dowolnym programie, wciśnij skrót i masz tłumaczenie przy kursorze."),
         "shortcuts": [
@@ -208,7 +208,7 @@ MODULES = [
         "extra": {"label": tx("Permission", "Uprawnienie"), "value": tx("Accessibility, to copy the selection (Mac)", "Dostępność, do kopiowania zaznaczenia (Mac)")},
     },
     {
-        "id": "zastepstwa", "name": "Zastępstwa", "repo": "zastepstwa", "asset": "Zastepstwa", "hue": "#818cf8",
+        "id": "zastepstwa", "name": "Zastępstwa", "repo": "Zastepstwa", "asset": "Zastepstwa", "hue": "#818cf8",
         "tagline": tx("Substitutions and cancelled lessons from Librus, straight to your Discord.",
                       "Zastępstwa i odwołane lekcje z Librusa prosto na Twojego Discorda."),
         "no_shortcut": tx("Zastępstwa works on its own. After Start it checks Librus on a schedule and posts to Discord.",
@@ -228,7 +228,7 @@ MODULES = [
         "extra": {"label": tx("Accounts", "Konta"), "value": tx("Librus Synergia, a Discord webhook", "Librus Synergia, webhook Discorda")},
     },
     {
-        "id": "sprzatacz", "name": "Sprzątacz", "repo": "sprzatacz", "asset": "Sprzatacz", "hue": "#2dd4bf",
+        "id": "sprzatacz", "name": "Sprzątacz", "repo": "Sprzatacz", "asset": "Sprzatacz", "hue": "#2dd4bf",
         "tagline": tx("Tidies your Downloads and Desktop: sorts files by type and your own rules, and undoes a whole cleanup in one click.",
                       "Porządek w Pobranych i na Pulpicie: sortuje pliki według typu i Twoich reguł, a całe sprzątanie cofniesz jednym kliknięciem."),
         "shortcuts": [
