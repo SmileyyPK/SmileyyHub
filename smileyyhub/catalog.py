@@ -11,7 +11,7 @@ import json
 import platform
 import sys
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -177,9 +177,16 @@ def load(fetch: Optional[Callable[[str], bytes]] = None) -> tuple[list[Module], 
             modules = parse(json.loads(_cached_catalog().read_text(encoding="utf-8")))
         except Exception:
             modules = bundled
-    known = {m.id for m in bundled}
+    known = {m.id: m for m in bundled}
     modules = [m for m in modules if m.id in known and m.icon_path.exists()] or bundled
-    return modules, online
+    return [_shipped_screenshots(m, known[m.id]) for m in modules], online
+
+
+def _shipped_screenshots(module: Module, bundled: Module) -> Module:
+    """Screenshots are files inside the app: a newer catalog may name ones this version doesn't have.
+    Keep the ones we have; with none left, use the list this version was built with."""
+    shots = tuple(s for s in module.screenshots if module.screenshot_path(s).is_file())
+    return replace(module, screenshots=shots or bundled.screenshots)
 
 
 # ---------- releases ----------

@@ -93,6 +93,17 @@ def test_load_prefers_remote_and_falls_back_offline():
     assert not online and modules[0].tagline["en"] == "Fresh text from GitHub"  # last downloaded copy
 
 
+
+def test_remote_screenshots_must_ship_with_the_app():
+    data = json.loads(catalog.BUNDLED.read_text(encoding="utf-8"))
+    bundled = catalog.load_bundled()
+    data["modules"][0]["screenshots"] = [{"file": "made-later.jpg", "alt": {"en": "x", "pl": "x"}}]
+    data["modules"][1]["screenshots"] = data["modules"][1]["screenshots"] + [{"file": "made-later.jpg", "alt": {"en": "x", "pl": "x"}}]
+    modules, _ = catalog.load(fetch=lambda url: json.dumps(data).encode())
+    assert modules[0].screenshots == bundled[0].screenshots  # none of the remote files ship: keep our own
+    assert modules[1].screenshots == bundled[1].screenshots  # unknown file dropped
+    assert all(m.screenshot_path(s).is_file() for m in modules for s in m.screenshots)
+
 def release_json(tag, name="Schowek-Windows.exe", size=100):
     return json.dumps({"tag_name": tag, "html_url": "https://github.com/x", "assets": [
         {"name": name, "browser_download_url": "https://dl/" + name, "size": size,
