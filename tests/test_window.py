@@ -112,3 +112,14 @@ def test_module_without_shortcut_shows_a_quiet_badge(window):
         assert row.key.text() == "bez skrótu"
     finally:
         i18n.set_language("en")
+
+
+def test_update_says_updated_not_installed(window):
+    from smileyyhub.modules import Installed
+    fake_install(window, "kodopolis")
+    window._updating.add("kodopolis")
+    window.progress["kodopolis"] = 1.0
+    window._on_installed("kodopolis", Installed("1.4.0", "App.app", "App.zip", "", 0), "")
+    assert window.toast.text.text() == "Kodopolis updated to 1.4.0"
+    window._on_installed("kodopolis", Installed("1.4.0", "App.app", "App.zip", "", 0), "")
+    assert window.toast.text.text() == "Kodopolis is installed"

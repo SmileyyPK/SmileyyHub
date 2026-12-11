@@ -202,6 +202,7 @@ class ListPage(QWidget):
         self.rows_layout.setSpacing(12)
         self.empty = self._empty_state()
         self.rows_layout.addWidget(self.empty)
+        self._teaser_ids: list[str] = []
         self.teaser = self._teaser()
         self.rows_layout.addWidget(self.teaser)
         self.rows_layout.addStretch(1)
@@ -253,12 +254,16 @@ class ListPage(QWidget):
 
     def set_teaser(self, modules: list[Module], title: str = "", text: str = "", action: str = "") -> None:
         """Shows the Discover teaser for `modules`, or hides it when the list is empty."""
-        while self.teaser_icons.count():
-            item = self.teaser_icons.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
-        for module in modules[:5]:
-            self.teaser_icons.addWidget(SvgIcon(module.icon_path, 36))
+        shown = [m.id for m in modules[:5]]
+        if shown != self._teaser_ids:  # refresh() runs often: rebuild the icons only when the list changes
+            self._teaser_ids = shown
+            while self.teaser_icons.count():
+                widget = self.teaser_icons.takeAt(0).widget()
+                if widget:
+                    widget.hide()
+                    widget.deleteLater()
+            for module in modules[:5]:
+                self.teaser_icons.addWidget(SvgIcon(module.icon_path, 36))
         self.teaser_title.setText(title)
         self.teaser_text.setText(text)
         self.teaser_button.setText(action)

@@ -111,6 +111,7 @@ STRINGS: dict[str, dict[str, str]] = {
         # messages
         "msg.installed": "{name} is installed",
         "msg.updated": "{name} updated to {version}",
+        "msg.updated": "{name} updated to {version}",
         "msg.uninstalled": "{name} was removed",
         "msg.install_failed": "Couldn't install {name}: {error}",
         "msg.launch_failed": "Couldn't open {name}: {error}",
@@ -226,6 +227,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "sheet.uninstall.confirm": "Odinstalować {name}? Jego ustawienia zostaną na komputerze.",
         "sheet.close": "Zamknij",
         "msg.installed": "Zainstalowano {name}",
+        "msg.updated": "Zaktualizowano {name} do wersji {version}",
         "msg.updated": "{name} zaktualizowano do wersji {version}",
         "msg.uninstalled": "Usunięto {name}",
         "msg.install_failed": "Nie udało się zainstalować {name}: {error}",

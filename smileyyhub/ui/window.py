@@ -77,6 +77,7 @@ class MainWindow(QWidget):
         self.releases: dict[str, Release] = {}
         self.running: set[str] = set()
         self.progress: dict[str, float] = {}
+        self._updating: set[str] = set()  # modules whose running install replaces an older version
         self.section = "library"
         self.detail_id: Optional[str] = None
         self.query = ""
@@ -305,6 +306,10 @@ class MainWindow(QWidget):
             self.tasks.load_releases(self.modules, force=True)
             return
         self.progress[module.id] = 0.0
+        if self.manager.installed(module):
+            self._updating.add(module.id)
+        else:
+            self._updating.discard(module.id)
         self.tasks.install(module, release)
         self.refresh()
 
@@ -335,13 +340,15 @@ class MainWindow(QWidget):
 
     def _on_installed(self, module_id: str, info, error: str) -> None:
         self.progress.pop(module_id, None)
+        was_installed = module_id in self._updating
+        self._updating.discard(module_id)
         module = self.module(module_id)
         name = module.name if module else module_id
         if error and error != "cancel":
             self.toast.show_message(t("msg.install_failed", name=name, error=error), t("action.retry"),
                                     lambda: module and self.install(module), seconds=8)
         elif info:
-            message = t("msg.installed", name=name)
+            message = t("msg.updated", name=name, version=info.version) if was_installed else t("msg.installed", name=name)
             self.toast.show_message(message, t("action.open"), lambda: self.primary_action(module_id))
             self._notify(message)
         self.refresh()
