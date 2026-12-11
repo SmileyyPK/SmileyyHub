@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import time
+from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QEasingCurve, QPoint, QPropertyAnimation, QRect, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QPainter
+from PySide6.QtCore import QEasingCurve, QPoint, QPropertyAnimation, QRect, Qt, QUrl, Signal
+from PySide6.QtGui import QColor, QDesktopServices, QFont, QPainter
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QPushButton, QVBoxLayout, QWidget
 
 from .. import theme
@@ -36,7 +38,7 @@ class ModuleSheet(QWidget):
         self._anim.setEasingCurve(QEasingCurve.OutCubic)
         self.hide()
 
-    def open(self, view: ModuleView, prefs: ModulePrefs) -> None:
+    def open(self, view: ModuleView, prefs: ModulePrefs, folder: Optional[Path] = None, disk_bytes: int = 0) -> None:
         module = view.module
         self.module_id = module.id
         for child in self.panel.findChildren(QWidget, options=Qt.FindDirectChildrenOnly):
@@ -87,6 +89,7 @@ class ModuleSheet(QWidget):
             row.addWidget(switch, 0, Qt.AlignVCenter)
             rows.addLayout(row)
         column.addLayout(rows)
+        column.addWidget(self._facts(view, folder, disk_bytes))
         column.addStretch(1)
         column.addWidget(button(t("sheet.full"), lambda: self.open_full.emit(module.id), height=44, size=14))
         column.addWidget(button(t("sheet.uninstall"), lambda: self.uninstall.emit(module.id), primary=False,
@@ -97,6 +100,39 @@ class ModuleSheet(QWidget):
         self.show()
         self.raise_()
         self.setFocus()
+
+    def _facts(self, view: ModuleView, folder: Optional[Path], disk_bytes: int) -> QWidget:
+        """Version, install date, size on disk, with links to the release notes and the module's folder."""
+        box = QFrame()
+        box.setObjectName("facts")
+        box.setStyleSheet("QFrame#facts { background: rgba(255, 255, 255, 0.03);"
+                          " border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; }")
+        grid = QVBoxLayout(box)
+        grid.setContentsMargins(16, 12, 16, 12)
+        grid.setSpacing(8)
+        info = view.installed
+        facts = [(t("sheet.fact.version"), f"v{view.version}")]
+        if info and info.installed_at:
+            facts.append((t("sheet.fact.installed"), time.strftime("%Y-%m-%d", time.localtime(info.installed_at))))
+        if disk_bytes:
+            facts.append((t("sheet.fact.disk"), t("size.mb", size=f"{disk_bytes / 1048576:.0f}")))
+        for name, value in facts:
+            line = QHBoxLayout()
+            line.addWidget(label(name, 12, theme.MUTED))
+            line.addStretch(1)
+            line.addWidget(label(value, 12, theme.TEXT, mono=True))
+            grid.addLayout(line)
+        links = QHBoxLayout()
+        links.setSpacing(8)
+        notes_url = f"{view.module.github_url}/releases/tag/v{view.version}"
+        links.addWidget(button(t("sheet.notes"), lambda: QDesktopServices.openUrl(QUrl(notes_url)),
+                               primary=False, height=32, size=12))
+        if folder:
+            links.addWidget(button(t("sheet.folder"), lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder))),
+                                   primary=False, height=32, size=12))
+        grid.addSpacing(4)
+        grid.addLayout(links)
+        return box
 
     def _place(self, animate: bool = False) -> None:
         top, margin = 16, 16

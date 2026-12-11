@@ -123,3 +123,13 @@ def test_update_says_updated_not_installed(window):
     assert window.toast.text.text() == "Kodopolis updated to 1.4.0"
     window._on_installed("kodopolis", Installed("1.4.0", "App.app", "App.zip", "", 0), "")
     assert window.toast.text.text() == "Kodopolis is installed"
+
+
+def test_sheet_shows_version_and_links(window):
+    fake_install(window, "kodopolis")
+    window.open_sheet("kodopolis")
+    texts = [w.text() for w in window.sheet.panel.findChildren(type(window.list_page.title))]
+    buttons = [b.text() for b in window.sheet.panel.findChildren(type(window.list_page.teaser_button))]
+    assert "Version" in texts and "v1.0.0" in texts
+    assert "What's new" in buttons and "Show folder" in buttons
+    window.sheet.close_sheet()

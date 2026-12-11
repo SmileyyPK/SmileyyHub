@@ -17,7 +17,7 @@ from PySide6.QtWidgets import (QHBoxLayout, QLabel, QMessageBox, QStackedWidget,
 from .. import __version__, APP_NAME, REPO, autostart, i18n, theme, updates
 from ..catalog import Module, Release
 from ..i18n import t
-from ..modules import Manager
+from ..modules import Manager, folder_size
 from ..settings import Settings
 from ..widgets import GlassPanel, button, label, paint_backdrop
 from .detail import DetailPage
@@ -371,7 +371,8 @@ class MainWindow(QWidget):
     def open_sheet(self, module_id: str) -> None:
         module = self.module(module_id)
         if module and self.manager.installed(module):
-            self.sheet.open(self.view(module), self.settings.prefs(module_id))
+            folder = self.manager.folder(module)
+            self.sheet.open(self.view(module), self.settings.prefs(module_id), folder, folder_size(folder))
 
     def _on_pref(self, module_id: str, name: str, value: bool) -> None:
         setattr(self.settings.prefs(module_id), name, value)
