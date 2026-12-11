@@ -69,6 +69,7 @@ The interface is in **English** by default; **Polski** is one click away in **Se
 | 🔒 | **Verified downloads** | Every file is checked against the SHA-256 digest GitHub publishes for it. A damaged download is thrown away. |
 | ♻️ | **Safe updates** | A new version is unpacked next to the old one and swapped in only when it is complete. An interrupted update never breaks a module. |
 | 🟢 | **Live status** | Running, Ready, Update or Get for every module, refreshed every few seconds. |
+| 🔄 | **Fresh versions** | New releases show up quickly: checked at start, every 10 minutes and whenever you come back to the window (if over a minute has passed). A check takes a fraction of a second. |
 | ⌨️ | **Shortcut first** | Every module page starts with its main keyboard shortcut (macOS and Windows), then the other shortcuts. |
 | 🖼️ | **Module pages** | Screenshots, step-by-step usage taken from the module's README and system requirements with real download sizes. |
 | ⚙️ | **Settings from one place** | Each module's own settings window opens straight from the hub. |
@@ -161,7 +162,9 @@ or `%LOCALAPPDATA%\SmileyyHub\Modules`.
 ## Privacy and security
 
 - **No accounts, no analytics.** The hub only talks to GitHub: `raw.githubusercontent.com` for the catalog,
-  `api.github.com` for module versions and hub updates, and GitHub's download servers for the files themselves.
+  `github.com` for each module's newest version number (the `/releases/latest` redirect), `api.github.com` for
+  file details only when a version changes and for hub updates, and GitHub's download servers for the files.
+  That keeps frequent checks far below GitHub's limit of 60 API requests an hour.
   The requests carry no data about you; the User-Agent is just `SmileyyHub`.
 - **Checksums.** Downloads are verified against the SHA-256 digest GitHub publishes for each release file.
 - **Only my own repositories.** The catalog can only point at `github.com/SmileyyPK/...`, and a module from a newer
