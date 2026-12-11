@@ -252,6 +252,37 @@ MODULES = [
     },
 ]
 
+
+# Screenshots added for modules (file, alt EN, alt PL), after the ones defined above.
+MORE_SHOTS = {
+    "downloadly": [
+        ("downloadly-1.jpg", "A video preview, format and quality, and the download queue", "Podgląd filmu, format i jakość oraz kolejka pobierania"),
+    ],
+    "macfriend": [
+        ("macfriend-2.jpg", "The Settings window: movement, sleep and night", "Okno Ustawień: ruch, sen i noc"),
+    ],
+    "usefulbar": [
+        ("usefulbar-1.jpg", "The bar calculating a percentage", "Pasek liczący procent"),
+        ("usefulbar-2.jpg", "Every command after typing ?", "Wszystkie polecenia po wpisaniu ?"),
+    ],
+    "fastqr": [
+        ("fastqr-1.jpg", "A QR code made from a copied link", "Kod QR ze skopiowanego linku"),
+        ("fastqr-2.jpg", "Settings: shortcuts, error correction, screen scanning", "Ustawienia: skróty, korekcja błędów, skanowanie ekranu"),
+    ],
+    "schowek": [
+        ("schowek-1.jpg", "Clipboard history with search and filters", "Historia schowka z wyszukiwaniem i filtrami"),
+    ],
+    "tlumacz": [
+        ("tlumacz-1.jpg", "A translation bubble with a dictionary definition", "Dymek z tłumaczeniem i definicją ze słownika"),
+    ],
+    "zastepstwa": [
+        ("zastepstwa-1.jpg", "Upcoming substitutions and cancelled lessons", "Nadchodzące zastępstwa i odwołane lekcje"),
+    ],
+    "sprzatacz": [
+        ("sprzatacz-1.jpg", "Preview of a Downloads cleanup before anything moves", "Podgląd sprzątania Pobranych, zanim cokolwiek się przeniesie"),
+    ],
+}
+
 # First version of each module that understands the hub contract (--settings, --language en|pl).
 CONTRACT_SINCE = {
     "downloadly": "1.4.0", "seethemusic": "1.4.0", "kodopolis": "1.4.0", "macfriend": "1.6.0",
@@ -261,6 +292,8 @@ CONTRACT_SINCE = {
 
 for module in MODULES:
     module["contract_since"] = CONTRACT_SINCE.get(module["id"], "")
+    module.setdefault("screenshots", [])
+    module["screenshots"] += [{"file": f, "alt": tx(en, pl)} for f, en, pl in MORE_SHOTS.get(module["id"], [])]
     module.setdefault("mac_universal", False)
     module.setdefault("settings_args", ["--settings"])
     module["icon"] = f"{module['id']}.svg"

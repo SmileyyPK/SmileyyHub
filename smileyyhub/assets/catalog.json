@@ -76,6 +76,15 @@
     }
    },
    "contract_since": "1.4.0",
+   "screenshots": [
+    {
+     "file": "downloadly-1.jpg",
+     "alt": {
+      "en": "A video preview, format and quality, and the download queue",
+      "pl": "Podgląd filmu, format i jakość oraz kolejka pobierania"
+     }
+    }
+   ],
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -265,6 +274,13 @@
       "en": "Four dragon looks from the appearance editor",
       "pl": "Cztery wyglądy smoczka z edytora"
      }
+    },
+    {
+     "file": "macfriend-2.jpg",
+     "alt": {
+      "en": "The Settings window: movement, sleep and night",
+      "pl": "Okno Ustawień: ruch, sen i noc"
+     }
     }
    ],
    "steps": {
@@ -374,6 +390,22 @@
     }
    },
    "contract_since": "1.6.0",
+   "screenshots": [
+    {
+     "file": "usefulbar-1.jpg",
+     "alt": {
+      "en": "The bar calculating a percentage",
+      "pl": "Pasek liczący procent"
+     }
+    },
+    {
+     "file": "usefulbar-2.jpg",
+     "alt": {
+      "en": "Every command after typing ?",
+      "pl": "Wszystkie polecenia po wpisaniu ?"
+     }
+    }
+   ],
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -450,6 +482,22 @@
     }
    },
    "contract_since": "1.4.0",
+   "screenshots": [
+    {
+     "file": "fastqr-1.jpg",
+     "alt": {
+      "en": "A QR code made from a copied link",
+      "pl": "Kod QR ze skopiowanego linku"
+     }
+    },
+    {
+     "file": "fastqr-2.jpg",
+     "alt": {
+      "en": "Settings: shortcuts, error correction, screen scanning",
+      "pl": "Ustawienia: skróty, korekcja błędów, skanowanie ekranu"
+     }
+    }
+   ],
    "settings_args": [
     "--settings"
    ],
@@ -520,6 +568,15 @@
     }
    },
    "contract_since": "1.5.0",
+   "screenshots": [
+    {
+     "file": "schowek-1.jpg",
+     "alt": {
+      "en": "Clipboard history with search and filters",
+      "pl": "Historia schowka z wyszukiwaniem i filtrami"
+     }
+    }
+   ],
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -581,6 +638,15 @@
     }
    },
    "contract_since": "1.5.0",
+   "screenshots": [
+    {
+     "file": "tlumacz-1.jpg",
+     "alt": {
+      "en": "A translation bubble with a dictionary definition",
+      "pl": "Dymek z tłumaczeniem i definicją ze słownika"
+     }
+    }
+   ],
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -630,6 +696,15 @@
     }
    },
    "contract_since": "1.4.0",
+   "screenshots": [
+    {
+     "file": "zastepstwa-1.jpg",
+     "alt": {
+      "en": "Upcoming substitutions and cancelled lessons",
+      "pl": "Nadchodzące zastępstwa i odwołane lekcje"
+     }
+    }
+   ],
    "mac_universal": false,
    "settings_args": [
     "--settings"
@@ -701,6 +776,15 @@
     }
    },
    "contract_since": "1.5.0",
+   "screenshots": [
+    {
+     "file": "sprzatacz-1.jpg",
+     "alt": {
+      "en": "Preview of a Downloads cleanup before anything moves",
+      "pl": "Podgląd sprzątania Pobranych, zanim cokolwiek się przeniesie"
+     }
+    }
+   ],
    "mac_universal": false,
    "settings_args": [
     "--settings"
