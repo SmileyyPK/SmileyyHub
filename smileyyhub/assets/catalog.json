@@ -882,6 +882,20 @@
       "en": "The timeline: what loaded the computer in the last hour",
       "pl": "Oś czasu: co obciążało komputer w ostatniej godzinie"
      }
+    },
+    {
+     "file": "whatsrunning-3.jpg",
+     "alt": {
+      "en": "Every process, with live charts and the app's last 24 hours",
+      "pl": "Wszystkie procesy z wykresami na żywo i ostatnią dobą aplikacji"
+     }
+    },
+    {
+     "file": "whatsrunning-4.jpg",
+     "alt": {
+      "en": "Alert rules and the log of alerts and sudden spikes",
+      "pl": "Reguły alertów i dziennik alertów oraz nagłych skoków"
+     }
     }
    ],
    "mac_universal": false,

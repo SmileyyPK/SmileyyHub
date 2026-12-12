@@ -286,6 +286,8 @@ MORE_SHOTS = {
     "whatsrunning": [
         ("whatsrunning-1.jpg", "The overview: CPU, GPU, memory, disks and network live, and the busiest processes", "Przegląd: CPU, GPU, pamięć, dyski i sieć na żywo oraz najbardziej zajęte procesy"),
         ("whatsrunning-2.jpg", "The timeline: what loaded the computer in the last hour", "Oś czasu: co obciążało komputer w ostatniej godzinie"),
+        ("whatsrunning-3.jpg", "Every process, with live charts and the app's last 24 hours", "Wszystkie procesy z wykresami na żywo i ostatnią dobą aplikacji"),
+        ("whatsrunning-4.jpg", "Alert rules and the log of alerts and sudden spikes", "Reguły alertów i dziennik alertów oraz nagłych skoków"),
     ],
     "downloadly": [
         ("downloadly-1.jpg", "A video preview, format and quality, and the download queue", "Podgląd filmu, format i jakość oraz kolejka pobierania"),
