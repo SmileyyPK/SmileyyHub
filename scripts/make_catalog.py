@@ -278,11 +278,47 @@ MODULES = [
         "internet": NOT_NEEDED,
         "extra": {"label": tx("History", "Historia"), "value": tx("1, 7 or 30 days in a local SQLite file", "1, 7 albo 30 dni w lokalnym pliku SQLite")},
     },
+    {
+        "id": "netlens", "name": "NetLens", "repo": "NetLens", "asset": "NetLens", "hue": "#0ea5e9",
+        "tagline": tx("A network analyzer: devices with makers, a network map, delay and packet loss, DNS test, traceroute, a speed test with bufferbloat and a timeline of every outage.",
+                      "Analizator sieci: urządzenia z producentami, mapa sieci, opóźnienia i utrata pakietów, test DNS, traceroute, test prędkości z bufferbloat i oś czasu każdej awarii."),
+        "shortcuts": [
+            key("⌘1–7", "Ctrl+1–7", "Overview, Devices, Map, Traffic, Speed test, Diagnostics, Timeline", "Przegląd, Urządzenia, Mapa, Ruch, Test prędkości, Diagnostyka, Oś czasu"),
+            key("⌘R", "Ctrl+R", "Scan the network for devices", "Skanuj sieć w poszukiwaniu urządzeń"),
+            key("⌘T", "Ctrl+T", "Run a speed test", "Uruchom test prędkości"),
+            key("⌘F", "Ctrl+F", "Search devices", "Szukaj urządzeń"),
+            key("⌘E", "Ctrl+E", "Export the timeline as CSV", "Eksportuj oś czasu do CSV"),
+            key("⌘,", "Ctrl+,", "Settings", "Ustawienia"),
+        ],
+        "steps": tx([
+            "Open NetLens. On macOS 15 allow access to the local network once. The first scan takes about 10 seconds.",
+            "Overview answers whether the internet is fine: a quality score with the reason, delay to the router and the internet, packet loss and the last speed test.",
+            "Devices lists everything on your network with IP, MAC, maker and kind. Rename a device or fix its kind; a new device triggers a notification.",
+            "Network map shows the router and every device around it. Click a device for its details.",
+            "Speed test measures download, upload, delay, jitter and bufferbloat (A+ to F). Diagnostics tests DNS servers and traces the route to any host.",
+            "Timeline shows when the internet had problems and which devices were online at the time. Closing the window keeps NetLens watching from the menu bar or tray.",
+        ], [
+            "Otwórz NetLens. Na macOS 15 zezwól raz na dostęp do sieci lokalnej. Pierwszy skan trwa około 10 sekund.",
+            "Przegląd mówi, czy internet działa dobrze: wynik jakości z powodem, opóźnienie do routera i internetu, utrata pakietów i ostatni test prędkości.",
+            "Urządzenia to wszystko w Twojej sieci z IP, MAC, producentem i rodzajem. Zmień nazwę albo rodzaj urządzenia; nowe urządzenie wywołuje powiadomienie.",
+            "Mapa sieci pokazuje router i każde urządzenie wokół niego. Kliknij urządzenie, aby zobaczyć szczegóły.",
+            "Test prędkości mierzy pobieranie, wysyłanie, opóźnienie, jitter i bufferbloat (od A+ do F). Diagnostyka testuje serwery DNS i śledzi trasę do dowolnego hosta.",
+            "Oś czasu pokazuje, kiedy internet miał problemy i które urządzenia były wtedy w sieci. Zamknięcie okna nie wyłącza obserwacji: NetLens zostaje na pasku menu albo w zasobniku.",
+        ]),
+        "internet": tx("To measure it; speed test: Cloudflare", "Do pomiarów; test prędkości: Cloudflare"),
+        "extra": {"label": tx("Admin rights", "Uprawnienia administratora"), "value": tx("not needed", "niepotrzebne")},
+    },
 ]
 
 
 # Screenshots added for modules (file, alt EN, alt PL), after the ones defined above.
 MORE_SHOTS = {
+    "netlens": [
+        ("netlens-1.jpg", "The overview: connection quality, router and internet delay, devices and the last speed test", "Przegląd: jakość połączenia, opóźnienie routera i internetu, urządzenia i ostatni test prędkości"),
+        ("netlens-2.jpg", "The Network Timeline: delays, problems and the devices that were online", "Oś czasu sieci: opóźnienia, problemy i urządzenia, które były w sieci"),
+        ("netlens-3.jpg", "Devices on the network with makers, kinds and details", "Urządzenia w sieci z producentami, rodzajami i szczegółami"),
+        ("netlens-4.jpg", "The speed test with delay under load and the bufferbloat grade", "Test prędkości z opóźnieniem pod obciążeniem i oceną bufferbloat"),
+    ],
     "whatsrunning": [
         ("whatsrunning-1.jpg", "The overview: CPU, GPU, memory, disks and network live, and the busiest processes", "Przegląd: CPU, GPU, pamięć, dyski i sieć na żywo oraz najbardziej zajęte procesy"),
         ("whatsrunning-2.jpg", "The timeline: what loaded the computer in the last hour", "Oś czasu: co obciążało komputer w ostatniej godzinie"),
@@ -321,7 +357,7 @@ MORE_SHOTS = {
 CONTRACT_SINCE = {
     "downloadly": "1.4.0", "seethemusic": "1.4.0", "kodopolis": "1.4.0", "macfriend": "1.6.0",
     "usefulbar": "1.6.0", "fastqr": "1.4.0", "schowek": "1.5.0", "tlumacz": "1.5.0",
-    "zastepstwa": "1.4.0", "sprzatacz": "1.5.0", "whatsrunning": "1.0.0",
+    "zastepstwa": "1.4.0", "sprzatacz": "1.5.0", "whatsrunning": "1.0.0", "netlens": "1.0.0",
 }
 
 for module in MODULES:

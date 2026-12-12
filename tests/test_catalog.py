@@ -11,9 +11,10 @@ def modules():
     return catalog.load_bundled()
 
 
-def test_bundled_catalog_has_all_eleven_apps(modules):
+def test_bundled_catalog_has_all_twelve_apps(modules):
     assert [m.id for m in modules] == ["downloadly", "seethemusic", "kodopolis", "macfriend", "usefulbar", "fastqr",
-                                       "schowek", "tlumacz", "zastepstwa", "sprzatacz", "whatsrunning"]
+                                       "schowek", "tlumacz", "zastepstwa", "sprzatacz", "whatsrunning",
+                                       "netlens"]
 
 
 def test_every_module_is_complete_in_both_languages(modules):

@@ -903,6 +903,135 @@
     "--settings"
    ],
    "icon": "whatsrunning.svg"
+  },
+  {
+   "id": "netlens",
+   "name": "NetLens",
+   "repo": "NetLens",
+   "asset": "NetLens",
+   "hue": "#0ea5e9",
+   "tagline": {
+    "en": "A network analyzer: devices with makers, a network map, delay and packet loss, DNS test, traceroute, a speed test with bufferbloat and a timeline of every outage.",
+    "pl": "Analizator sieci: urządzenia z producentami, mapa sieci, opóźnienia i utrata pakietów, test DNS, traceroute, test prędkości z bufferbloat i oś czasu każdej awarii."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌘1–7",
+     "win": "Ctrl+1–7",
+     "what": {
+      "en": "Overview, Devices, Map, Traffic, Speed test, Diagnostics, Timeline",
+      "pl": "Przegląd, Urządzenia, Mapa, Ruch, Test prędkości, Diagnostyka, Oś czasu"
+     }
+    },
+    {
+     "mac": "⌘R",
+     "win": "Ctrl+R",
+     "what": {
+      "en": "Scan the network for devices",
+      "pl": "Skanuj sieć w poszukiwaniu urządzeń"
+     }
+    },
+    {
+     "mac": "⌘T",
+     "win": "Ctrl+T",
+     "what": {
+      "en": "Run a speed test",
+      "pl": "Uruchom test prędkości"
+     }
+    },
+    {
+     "mac": "⌘F",
+     "win": "Ctrl+F",
+     "what": {
+      "en": "Search devices",
+      "pl": "Szukaj urządzeń"
+     }
+    },
+    {
+     "mac": "⌘E",
+     "win": "Ctrl+E",
+     "what": {
+      "en": "Export the timeline as CSV",
+      "pl": "Eksportuj oś czasu do CSV"
+     }
+    },
+    {
+     "mac": "⌘,",
+     "win": "Ctrl+,",
+     "what": {
+      "en": "Settings",
+      "pl": "Ustawienia"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Open NetLens. On macOS 15 allow access to the local network once. The first scan takes about 10 seconds.",
+     "Overview answers whether the internet is fine: a quality score with the reason, delay to the router and the internet, packet loss and the last speed test.",
+     "Devices lists everything on your network with IP, MAC, maker and kind. Rename a device or fix its kind; a new device triggers a notification.",
+     "Network map shows the router and every device around it. Click a device for its details.",
+     "Speed test measures download, upload, delay, jitter and bufferbloat (A+ to F). Diagnostics tests DNS servers and traces the route to any host.",
+     "Timeline shows when the internet had problems and which devices were online at the time. Closing the window keeps NetLens watching from the menu bar or tray."
+    ],
+    "pl": [
+     "Otwórz NetLens. Na macOS 15 zezwól raz na dostęp do sieci lokalnej. Pierwszy skan trwa około 10 sekund.",
+     "Przegląd mówi, czy internet działa dobrze: wynik jakości z powodem, opóźnienie do routera i internetu, utrata pakietów i ostatni test prędkości.",
+     "Urządzenia to wszystko w Twojej sieci z IP, MAC, producentem i rodzajem. Zmień nazwę albo rodzaj urządzenia; nowe urządzenie wywołuje powiadomienie.",
+     "Mapa sieci pokazuje router i każde urządzenie wokół niego. Kliknij urządzenie, aby zobaczyć szczegóły.",
+     "Test prędkości mierzy pobieranie, wysyłanie, opóźnienie, jitter i bufferbloat (od A+ do F). Diagnostyka testuje serwery DNS i śledzi trasę do dowolnego hosta.",
+     "Oś czasu pokazuje, kiedy internet miał problemy i które urządzenia były wtedy w sieci. Zamknięcie okna nie wyłącza obserwacji: NetLens zostaje na pasku menu albo w zasobniku."
+    ]
+   },
+   "internet": {
+    "en": "To measure it; speed test: Cloudflare",
+    "pl": "Do pomiarów; test prędkości: Cloudflare"
+   },
+   "extra": {
+    "label": {
+     "en": "Admin rights",
+     "pl": "Uprawnienia administratora"
+    },
+    "value": {
+     "en": "not needed",
+     "pl": "niepotrzebne"
+    }
+   },
+   "contract_since": "1.0.0",
+   "screenshots": [
+    {
+     "file": "netlens-1.jpg",
+     "alt": {
+      "en": "The overview: connection quality, router and internet delay, devices and the last speed test",
+      "pl": "Przegląd: jakość połączenia, opóźnienie routera i internetu, urządzenia i ostatni test prędkości"
+     }
+    },
+    {
+     "file": "netlens-2.jpg",
+     "alt": {
+      "en": "The Network Timeline: delays, problems and the devices that were online",
+      "pl": "Oś czasu sieci: opóźnienia, problemy i urządzenia, które były w sieci"
+     }
+    },
+    {
+     "file": "netlens-3.jpg",
+     "alt": {
+      "en": "Devices on the network with makers, kinds and details",
+      "pl": "Urządzenia w sieci z producentami, rodzajami i szczegółami"
+     }
+    },
+    {
+     "file": "netlens-4.jpg",
+     "alt": {
+      "en": "The speed test with delay under load and the bufferbloat grade",
+      "pl": "Test prędkości z opóźnieniem pod obciążeniem i oceną bufferbloat"
+     }
+    }
+   ],
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "netlens.svg"
   }
  ]
 }

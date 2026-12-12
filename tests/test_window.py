@@ -32,7 +32,7 @@ def test_sections(window):
     assert visible_rows(window) == []  # nothing installed yet
     assert window.list_page.empty.isVisibleTo(window.list_page)
     window.show_section("discover")
-    assert len(visible_rows(window)) == 11
+    assert len(visible_rows(window)) == 12
     assert window.list_page.rows["schowek"].action.text() == "Install · 20 MB"
     window.show_section("updates")
     assert visible_rows(window) == []
@@ -97,7 +97,7 @@ def test_library_teaser_points_to_discover(window):
     window.show_section("library")
     assert visible_rows(window) == ["kodopolis"]
     page = window.list_page
-    assert page.teaser.isVisibleTo(page) and page.teaser_title.text().endswith(": 10")
+    assert page.teaser.isVisibleTo(page) and page.teaser_title.text().endswith(": 11")
     assert page.teaser_icons.count() == 5
     page.teaser_button.click()
     assert window.section == "discover" and not page.teaser.isVisibleTo(page)

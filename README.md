@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
   <img src="https://img.shields.io/badge/PySide6-Qt%206.8-41CD52?logo=qt&logoColor=white" alt="PySide6">
-  <img src="https://img.shields.io/badge/modules-11-ff2a3d" alt="11 modules">
+  <img src="https://img.shields.io/badge/modules-12-ff2a3d" alt="12 modules">
   <a href="https://github.com/SmileyyPK/SmileyyHub/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/SmileyyHub/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
@@ -92,6 +92,7 @@ The interface is in **English** by default; **Polski** is one click away in **Se
 | [Zastępstwa](https://github.com/SmileyyPK/Zastepstwa) | Substitutions from Librus, sent to Discord | works on its own |
 | [Sprzątacz](https://github.com/SmileyyPK/Sprzatacz) | Tidies Downloads and Desktop, undo in one click | `⌘Z` / `Ctrl+Z` undo |
 | [WhatsRunning](https://github.com/SmileyyPK/WhatsRunning) | Activity monitor with history, spikes, alerts and a 24-hour timeline | `⌘1–5` / `Ctrl+1–5` sections |
+| [NetLens](https://github.com/SmileyyPK/NetLens) | Network analyzer: devices, map, delay and loss, DNS test, traceroute, speed test and a timeline of outages | `⌘R` / `Ctrl+R` scan |
 
 The list comes from [`smileyyhub/assets/catalog.json`](smileyyhub/assets/catalog.json). The hub downloads the newest
 catalog at start, so texts and screenshots can change without a hub update.
