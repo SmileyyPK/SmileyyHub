@@ -33,7 +33,7 @@ def test_sections(window):
     assert window.list_page.empty.isVisibleTo(window.list_page)
     window.show_section("discover")
     assert visible_rows(window) == sorted(m.id for m in catalog.load_bundled())
-    assert window.list_page.rows["schowek"].action.text() == "Install · 20 MB"
+    assert window.list_page.rows["clipzy"].action.text() == "Install · 20 MB"
     window.show_section("updates")
     assert visible_rows(window) == []
     window.show_section("settings")
@@ -43,7 +43,7 @@ def test_sections(window):
 def test_search_filters_and_reports(window):
     window.show_section("discover")
     window.list_page.search.setText("clipboard")
-    assert visible_rows(window) == ["schowek"]
+    assert visible_rows(window) == ["clipzy"]
     assert "clipboard" in window.list_page.subtitle.text()
     window.list_page.search.setText("zzzz")
     assert visible_rows(window) == []
@@ -51,7 +51,7 @@ def test_search_filters_and_reports(window):
 
 
 def test_details_page_shows_shortcut_steps_and_requirements(window):
-    window.open_details("schowek")
+    window.open_details("clipzy")
     assert window.stack.currentWidget() is window.detail_page
     texts = [w.text() for w in window.detail_page.findChildren(type(window.list_page.title))]
     assert "KEYBOARD SHORTCUT" in texts and "Show / hide the history" in texts
@@ -82,7 +82,7 @@ def test_language_switch_retranslates(window):
     assert window.sidebar.buttons["library"].text() == "Biblioteka"
     window.show_section("discover")
     assert window.list_page.title.text() == "Odkrywaj"
-    assert window.list_page.rows["schowek"].action.text() == "Zainstaluj · 20 MB"
+    assert window.list_page.rows["clipzy"].action.text() == "Zainstaluj · 20 MB"
 
 
 def fake_install(window, module_id):
@@ -93,9 +93,9 @@ def fake_install(window, module_id):
 
 
 def test_library_teaser_points_to_discover(window):
-    fake_install(window, "kodopolis")
+    fake_install(window, "repopolis")
     window.show_section("library")
-    assert visible_rows(window) == ["kodopolis"]
+    assert visible_rows(window) == ["repopolis"]
     page = window.list_page
     assert page.teaser.isVisibleTo(page) and page.teaser_title.text().endswith(": 11")
     assert page.teaser_icons.count() == 5
@@ -104,7 +104,7 @@ def test_library_teaser_points_to_discover(window):
 
 
 def test_module_without_shortcut_shows_a_quiet_badge(window):
-    row = window.list_page.rows["kodopolis"]
+    row = window.list_page.rows["repopolis"]
     assert row.key.text() == "no shortcut" and "menu bar" in row.key.toolTip()
     i18n.set_language("pl")
     try:
@@ -116,18 +116,18 @@ def test_module_without_shortcut_shows_a_quiet_badge(window):
 
 def test_update_says_updated_not_installed(window):
     from smileyyhub.modules import Installed
-    fake_install(window, "kodopolis")
-    window._updating.add("kodopolis")
-    window.progress["kodopolis"] = 1.0
-    window._on_installed("kodopolis", Installed("1.4.0", "App.app", "App.zip", "", 0), "")
+    fake_install(window, "repopolis")
+    window._updating.add("repopolis")
+    window.progress["repopolis"] = 1.0
+    window._on_installed("repopolis", Installed("1.4.0", "App.app", "App.zip", "", 0), "")
     assert window.toast.text.text() == "Repopolis updated to 1.4.0"
-    window._on_installed("kodopolis", Installed("1.4.0", "App.app", "App.zip", "", 0), "")
+    window._on_installed("repopolis", Installed("1.4.0", "App.app", "App.zip", "", 0), "")
     assert window.toast.text.text() == "Repopolis is installed"
 
 
 def test_sheet_shows_version_and_links(window):
-    fake_install(window, "kodopolis")
-    window.open_sheet("kodopolis")
+    fake_install(window, "repopolis")
+    window.open_sheet("repopolis")
     texts = [w.text() for w in window.sheet.panel.findChildren(type(window.list_page.title))]
     buttons = [b.text() for b in window.sheet.panel.findChildren(type(window.list_page.teaser_button))]
     assert "Version" in texts and "v1.0.0" in texts

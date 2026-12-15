@@ -141,7 +141,8 @@ def _parse_module(raw: dict) -> Module:
 def parse(data: dict) -> list[Module]:
     if not isinstance(data, dict) or data.get("format") != FORMAT or not isinstance(data.get("modules"), list):
         raise CatalogError("unknown catalog format")
-    modules = [_parse_module(m) for m in data["modules"]]
+    # Entries with "legacy_of" repeat a module under its pre-rename id for SmileyyHub 1.1.6 and older.
+    modules = [_parse_module(m) for m in data["modules"] if not (isinstance(m, dict) and m.get("legacy_of"))]
     if len({m.id for m in modules}) != len(modules):
         raise CatalogError("duplicate module ids")
     return modules

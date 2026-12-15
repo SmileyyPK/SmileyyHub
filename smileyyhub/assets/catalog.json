@@ -171,7 +171,7 @@
    "icon": "seethemusic.svg"
   },
   {
-   "id": "kodopolis",
+   "id": "repopolis",
    "name": "Repopolis",
    "repo": "Repopolis",
    "asset": "Repopolis",
@@ -186,7 +186,7 @@
    },
    "screenshots": [
     {
-     "file": "kodopolis-1.jpg",
+     "file": "repopolis-1.jpg",
      "alt": {
       "en": "A Repopolis city built from GitHub repositories",
       "pl": "Miasto Repopolis zbudowane z repozytoriów GitHuba"
@@ -224,7 +224,7 @@
    "settings_args": [
     "--settings"
    ],
-   "icon": "kodopolis.svg"
+   "icon": "repopolis.svg"
   },
   {
    "id": "macfriend",
@@ -504,7 +504,7 @@
    "icon": "fastqr.svg"
   },
   {
-   "id": "schowek",
+   "id": "clipzy",
    "name": "Clipzy",
    "repo": "Clipzy",
    "asset": "Clipzy",
@@ -570,7 +570,7 @@
    "contract_since": "1.5.0",
    "screenshots": [
     {
-     "file": "schowek-1.jpg",
+     "file": "clipzy-1.jpg",
      "alt": {
       "en": "Clipboard history with search and filters",
       "pl": "Historia schowka z wyszukiwaniem i filtrami"
@@ -581,10 +581,10 @@
    "settings_args": [
     "--settings"
    ],
-   "icon": "schowek.svg"
+   "icon": "clipzy.svg"
   },
   {
-   "id": "tlumacz",
+   "id": "translateit",
    "name": "TranslateIT",
    "repo": "TranslateIT",
    "asset": "TranslateIT",
@@ -640,7 +640,7 @@
    "contract_since": "1.5.0",
    "screenshots": [
     {
-     "file": "tlumacz-1.jpg",
+     "file": "translateit-1.jpg",
      "alt": {
       "en": "A translation bubble with a dictionary definition",
       "pl": "Dymek z tłumaczeniem i definicją ze słownika"
@@ -651,10 +651,10 @@
    "settings_args": [
     "--settings"
    ],
-   "icon": "tlumacz.svg"
+   "icon": "translateit.svg"
   },
   {
-   "id": "zastepstwa",
+   "id": "classping",
    "name": "ClassPing",
    "repo": "ClassPing",
    "asset": "ClassPing",
@@ -698,7 +698,7 @@
    "contract_since": "1.4.0",
    "screenshots": [
     {
-     "file": "zastepstwa-1.jpg",
+     "file": "classping-1.jpg",
      "alt": {
       "en": "Upcoming substitutions and cancelled lessons",
       "pl": "Nadchodzące zastępstwa i odwołane lekcje"
@@ -709,10 +709,10 @@
    "settings_args": [
     "--settings"
    ],
-   "icon": "zastepstwa.svg"
+   "icon": "classping.svg"
   },
   {
-   "id": "sprzatacz",
+   "id": "sweepit",
    "name": "SweepIT",
    "repo": "SweepIT",
    "asset": "SweepIT",
@@ -778,7 +778,7 @@
    "contract_since": "1.5.0",
    "screenshots": [
     {
-     "file": "sprzatacz-1.jpg",
+     "file": "sweepit-1.jpg",
      "alt": {
       "en": "Preview of a Downloads cleanup before anything moves",
       "pl": "Podgląd sprzątania Pobranych, zanim cokolwiek się przeniesie"
@@ -789,7 +789,7 @@
    "settings_args": [
     "--settings"
    ],
-   "icon": "sprzatacz.svg"
+   "icon": "sweepit.svg"
   },
   {
    "id": "whatsrunning",
@@ -1032,6 +1032,355 @@
     "--settings"
    ],
    "icon": "netlens.svg"
+  },
+  {
+   "id": "kodopolis",
+   "name": "Repopolis",
+   "repo": "Repopolis",
+   "asset": "Repopolis",
+   "hue": "#22d3ee",
+   "tagline": {
+    "en": "Your GitHub code as a 3D city wallpaper. Files are buildings, height is lines, colour is how often they change.",
+    "pl": "Kod z GitHuba jako miasto 3D na tapecie. Pliki to budynki, wysokość to linie, kolor to liczba zmian."
+   },
+   "no_shortcut": {
+    "en": "Repopolis has no window. Every setting lives in its menu bar icon (Mac) or tray icon (Windows).",
+    "pl": "Repopolis nie ma okna. Wszystkie ustawienia są w ikonie na pasku menu (Mac) albo w zasobniku (Windows)."
+   },
+   "screenshots": [
+    {
+     "file": "kodopolis-1.jpg",
+     "alt": {
+      "en": "A Repopolis city built from GitHub repositories",
+      "pl": "Miasto Repopolis zbudowane z repozytoriów GitHuba"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Launch Repopolis. An icon with buildings appears in the menu bar (Mac) or in the tray (Windows).",
+     "Enter a GitHub login, e.g. torvalds. The app fetches the public repositories and counts the code.",
+     "A city grows on your desktop, under the icons. The camera slowly circles, and the most changed files glow red."
+    ],
+    "pl": [
+     "Uruchom Repopolis. Na pasku menu (Mac) albo w zasobniku (Windows) pojawi się ikona z budynkami.",
+     "Wpisz login z GitHuba, np. torvalds. Aplikacja pobierze publiczne repozytoria i policzy kod.",
+     "Na pulpicie, pod ikonami, wyrasta miasto. Kamera powoli krąży, a najczęściej zmieniane pliki świecą na czerwono."
+    ]
+   },
+   "internet": {
+    "en": "Required: GitHub",
+    "pl": "Wymagany: GitHub"
+   },
+   "extra": {
+    "label": {
+     "en": "Wallpaper",
+     "pl": "Tapeta"
+    },
+    "value": {
+     "en": "every monitor, under the desktop icons",
+     "pl": "na każdym monitorze, pod ikonami"
+    }
+   },
+   "contract_since": "1.4.0",
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "kodopolis.svg",
+   "legacy_of": "repopolis"
+  },
+  {
+   "id": "schowek",
+   "name": "Clipzy",
+   "repo": "Clipzy",
+   "asset": "Clipzy",
+   "hue": "#facc15",
+   "tagline": {
+    "en": "A clipboard manager with history. Remembers the text and images you copy.",
+    "pl": "Menedżer schowka z historią. Pamięta tekst i obrazki, które skopiujesz."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌃⌘V",
+     "win": "Ctrl+Alt+V",
+     "what": {
+      "en": "Show / hide the history",
+      "pl": "Pokaż / ukryj historię"
+     }
+    },
+    {
+     "mac": "↵",
+     "win": "Enter",
+     "what": {
+      "en": "Copy the first result",
+      "pl": "Skopiuj pierwszy wynik"
+     }
+    },
+    {
+     "mac": "⌘F",
+     "win": "Ctrl+F",
+     "what": {
+      "en": "Jump to search",
+      "pl": "Przejdź do wyszukiwania"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Copy as usual. Clipzy remembers text and images in the background; passwords from password managers are skipped.",
+     "Press ⌃⌘V (Ctrl+Alt+V on Windows) and type a few letters. The list filters as you type.",
+     "Press Enter: the first result is copied and the window hides. Paste straight away.",
+     "Pin an entry to keep it on top. The pills switch between All, Text, Images and Pinned."
+    ],
+    "pl": [
+     "Kopiuj jak zwykle. Clipzy zapamiętuje tekst i obrazki w tle, a hasła z menedżerów haseł pomija.",
+     "Wciśnij ⌃⌘V (Ctrl+Alt+V na Windowsie) i wpisz kilka liter. Lista filtruje się w trakcie pisania.",
+     "Wciśnij Enter: pierwszy wynik trafia do schowka, a okno się chowa. Od razu wklejaj.",
+     "Przypnij wpis, żeby był zawsze na górze. Przyciski nad listą przełączają: Wszystko, Tekst, Obrazki, Przypięte."
+    ]
+   },
+   "internet": {
+    "en": "Not needed",
+    "pl": "Niepotrzebny"
+   },
+   "extra": {
+    "label": {
+     "en": "History",
+     "pl": "Historia"
+    },
+    "value": {
+     "en": "stays on your computer",
+     "pl": "zostaje na Twoim komputerze"
+    }
+   },
+   "contract_since": "1.5.0",
+   "screenshots": [
+    {
+     "file": "schowek-1.jpg",
+     "alt": {
+      "en": "Clipboard history with search and filters",
+      "pl": "Historia schowka z wyszukiwaniem i filtrami"
+     }
+    }
+   ],
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "schowek.svg",
+   "legacy_of": "clipzy"
+  },
+  {
+   "id": "tlumacz",
+   "name": "TranslateIT",
+   "repo": "TranslateIT",
+   "asset": "TranslateIT",
+   "hue": "#ec4899",
+   "tagline": {
+    "en": "Select text in any app, press a shortcut and get a translation next to your cursor.",
+    "pl": "Zaznacz tekst w dowolnym programie, wciśnij skrót i masz tłumaczenie przy kursorze."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌃⌘T",
+     "win": "Ctrl+Alt+T",
+     "what": {
+      "en": "Translate the selection",
+      "pl": "Przetłumacz zaznaczenie"
+     }
+    },
+    {
+     "mac": "Esc",
+     "win": "Esc",
+     "what": {
+      "en": "Close the bubble",
+      "pl": "Zamknij dymek"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Select text anywhere.",
+     "Press ⌃⌘T (Mac) or Ctrl+Alt+T (Windows).",
+     "Read the translation next to your cursor. Copy puts it on the clipboard; Esc closes the bubble and returns to your app."
+    ],
+    "pl": [
+     "Zaznacz tekst w dowolnym miejscu.",
+     "Wciśnij ⌃⌘T (Mac) albo Ctrl+Alt+T (Windows).",
+     "Przeczytaj tłumaczenie przy kursorze. Kopiuj wrzuca je do schowka, a Esc zamyka dymek i wraca do programu."
+    ]
+   },
+   "internet": {
+    "en": "Required: translation",
+    "pl": "Wymagany: tłumaczenie"
+   },
+   "extra": {
+    "label": {
+     "en": "Permission",
+     "pl": "Uprawnienie"
+    },
+    "value": {
+     "en": "Accessibility, to copy the selection (Mac)",
+     "pl": "Dostępność, do kopiowania zaznaczenia (Mac)"
+    }
+   },
+   "contract_since": "1.5.0",
+   "screenshots": [
+    {
+     "file": "tlumacz-1.jpg",
+     "alt": {
+      "en": "A translation bubble with a dictionary definition",
+      "pl": "Dymek z tłumaczeniem i definicją ze słownika"
+     }
+    }
+   ],
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "tlumacz.svg",
+   "legacy_of": "translateit"
+  },
+  {
+   "id": "zastepstwa",
+   "name": "ClassPing",
+   "repo": "ClassPing",
+   "asset": "ClassPing",
+   "hue": "#818cf8",
+   "tagline": {
+    "en": "Substitutions and cancelled lessons from Librus, straight to your Discord.",
+    "pl": "Zastępstwa i odwołane lekcje z Librusa prosto na Twojego Discorda."
+   },
+   "no_shortcut": {
+    "en": "ClassPing works on its own. After Start it checks Librus on a schedule and posts to Discord.",
+    "pl": "ClassPing działa sam. Po kliknięciu Start sprawdza Librusa co jakiś czas i wysyła wiadomości na Discorda."
+   },
+   "steps": {
+    "en": [
+     "Create a webhook in your Discord channel and paste its URL into the app.",
+     "Enter your Librus Synergia login and password and click Save. The password goes to the system keychain.",
+     "Pick how often to check (15 min – 2 h) and click Start.",
+     "Every substitution and cancelled lesson arrives on Discord as a coloured card, and only once."
+    ],
+    "pl": [
+     "Utwórz webhook na swoim kanale na Discordzie i wklej jego adres do aplikacji.",
+     "Wpisz login i hasło do Librus Synergia i kliknij Zapisz. Hasło trafia do systemowego pęku kluczy.",
+     "Wybierz, jak często sprawdzać (od 15 min do 2 h), i kliknij Start.",
+     "Każde zastępstwo i odwołana lekcja pojawia się na Discordzie jako kolorowa karta, tylko raz."
+    ]
+   },
+   "internet": {
+    "en": "Required: Librus, Discord",
+    "pl": "Wymagany: Librus, Discord"
+   },
+   "extra": {
+    "label": {
+     "en": "Accounts",
+     "pl": "Konta"
+    },
+    "value": {
+     "en": "Librus Synergia, a Discord webhook",
+     "pl": "Librus Synergia, webhook Discorda"
+    }
+   },
+   "contract_since": "1.4.0",
+   "screenshots": [
+    {
+     "file": "zastepstwa-1.jpg",
+     "alt": {
+      "en": "Upcoming substitutions and cancelled lessons",
+      "pl": "Nadchodzące zastępstwa i odwołane lekcje"
+     }
+    }
+   ],
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "zastepstwa.svg",
+   "legacy_of": "classping"
+  },
+  {
+   "id": "sprzatacz",
+   "name": "SweepIT",
+   "repo": "SweepIT",
+   "asset": "SweepIT",
+   "hue": "#2dd4bf",
+   "tagline": {
+    "en": "Tidies your Downloads and Desktop: sorts files by type and your own rules, and undoes a whole cleanup in one click.",
+    "pl": "Porządek w Pobranych i na Pulpicie: sortuje pliki według typu i Twoich reguł, a całe sprzątanie cofniesz jednym kliknięciem."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌘Z",
+     "win": "Ctrl+Z",
+     "what": {
+      "en": "Undo the last cleanup",
+      "pl": "Cofnij ostatnie sprzątanie"
+     }
+    },
+    {
+     "mac": "⌘R",
+     "win": "Ctrl+R",
+     "what": {
+      "en": "Refresh the preview",
+      "pl": "Odśwież podgląd"
+     }
+    },
+    {
+     "mac": "⌘O",
+     "win": "Ctrl+O",
+     "what": {
+      "en": "Add a folder",
+      "pl": "Dodaj folder"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Pick the folders to tidy: Downloads by default. Add folder… adds another one, e.g. your Desktop.",
+     "Set the rules: installers to the Trash after 7–90 days, duplicates to the Trash, photos in Year/Month and your own custom rules.",
+     "Check the preview: it shows exactly where each file goes and what goes to the Trash. Nothing changes yet.",
+     "Clean up does exactly what the preview showed. Undo moves every file back in one click."
+    ],
+    "pl": [
+     "Wybierz foldery do sprzątania: domyślnie Pobrane. Dodaj folder… dodaje kolejny, np. Pulpit.",
+     "Ustaw reguły: instalatory do kosza po 7–90 dniach, duplikaty do kosza, zdjęcia w Rok/Miesiąc i własne reguły.",
+     "Sprawdź podgląd: widać w nim dokładnie, gdzie trafi każdy plik i co pójdzie do kosza. Nic się jeszcze nie zmienia.",
+     "Posprzątaj robi dokładnie to, co pokazał podgląd. Cofnij przenosi wszystko z powrotem jednym kliknięciem."
+    ]
+   },
+   "internet": {
+    "en": "Not needed",
+    "pl": "Niepotrzebny"
+   },
+   "extra": {
+    "label": {
+     "en": "Safety",
+     "pl": "Bezpieczeństwo"
+    },
+    "value": {
+     "en": "removed files go to the Trash",
+     "pl": "usunięte pliki trafiają do kosza"
+    }
+   },
+   "contract_since": "1.5.0",
+   "screenshots": [
+    {
+     "file": "sprzatacz-1.jpg",
+     "alt": {
+      "en": "Preview of a Downloads cleanup before anything moves",
+      "pl": "Podgląd sprzątania Pobranych, zanim cokolwiek się przeniesie"
+     }
+    }
+   ],
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "sprzatacz.svg",
+   "legacy_of": "sweepit"
   }
  ]
 }

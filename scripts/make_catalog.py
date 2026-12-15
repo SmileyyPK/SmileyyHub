@@ -73,12 +73,12 @@ MODULES = [
         "extra": {"label": tx("Audio", "Dźwięk"), "value": tx("MP3, WAV, FLAC, OGG, AIFF", "MP3, WAV, FLAC, OGG, AIFF")},
     },
     {
-        "id": "kodopolis", "name": "Repopolis", "repo": "Repopolis", "asset": "Repopolis", "hue": "#22d3ee",
+        "id": "repopolis", "name": "Repopolis", "repo": "Repopolis", "asset": "Repopolis", "hue": "#22d3ee",
         "tagline": tx("Your GitHub code as a 3D city wallpaper. Files are buildings, height is lines, colour is how often they change.",
                       "Kod z GitHuba jako miasto 3D na tapecie. Pliki to budynki, wysokość to linie, kolor to liczba zmian."),
         "no_shortcut": tx("Repopolis has no window. Every setting lives in its menu bar icon (Mac) or tray icon (Windows).",
                           "Repopolis nie ma okna. Wszystkie ustawienia są w ikonie na pasku menu (Mac) albo w zasobniku (Windows)."),
-        "screenshots": [{"file": "kodopolis-1.jpg", "alt": tx("A Repopolis city built from GitHub repositories", "Miasto Repopolis zbudowane z repozytoriów GitHuba")}],
+        "screenshots": [{"file": "repopolis-1.jpg", "alt": tx("A Repopolis city built from GitHub repositories", "Miasto Repopolis zbudowane z repozytoriów GitHuba")}],
         "steps": tx([
             "Launch Repopolis. An icon with buildings appears in the menu bar (Mac) or in the tray (Windows).",
             "Enter a GitHub login, e.g. torvalds. The app fetches the public repositories and counts the code.",
@@ -165,7 +165,7 @@ MODULES = [
         "extra": {"label": tx("Permission", "Uprawnienie"), "value": tx("Screen Recording, for scanning (Mac)", "Nagrywanie ekranu, do skanowania (Mac)")},
     },
     {
-        "id": "schowek", "name": "Clipzy", "repo": "Clipzy", "asset": "Clipzy", "hue": "#facc15",
+        "id": "clipzy", "name": "Clipzy", "repo": "Clipzy", "asset": "Clipzy", "hue": "#facc15",
         "tagline": tx("A clipboard manager with history. Remembers the text and images you copy.",
                       "Menedżer schowka z historią. Pamięta tekst i obrazki, które skopiujesz."),
         "shortcuts": [
@@ -188,7 +188,7 @@ MODULES = [
         "extra": {"label": tx("History", "Historia"), "value": tx("stays on your computer", "zostaje na Twoim komputerze")},
     },
     {
-        "id": "tlumacz", "name": "TranslateIT", "repo": "TranslateIT", "asset": "TranslateIT", "hue": "#ec4899",
+        "id": "translateit", "name": "TranslateIT", "repo": "TranslateIT", "asset": "TranslateIT", "hue": "#ec4899",
         "tagline": tx("Select text in any app, press a shortcut and get a translation next to your cursor.",
                       "Zaznacz tekst w dowolnym programie, wciśnij skrót i masz tłumaczenie przy kursorze."),
         "shortcuts": [
@@ -208,7 +208,7 @@ MODULES = [
         "extra": {"label": tx("Permission", "Uprawnienie"), "value": tx("Accessibility, to copy the selection (Mac)", "Dostępność, do kopiowania zaznaczenia (Mac)")},
     },
     {
-        "id": "zastepstwa", "name": "ClassPing", "repo": "ClassPing", "asset": "ClassPing", "hue": "#818cf8",
+        "id": "classping", "name": "ClassPing", "repo": "ClassPing", "asset": "ClassPing", "hue": "#818cf8",
         "tagline": tx("Substitutions and cancelled lessons from Librus, straight to your Discord.",
                       "Zastępstwa i odwołane lekcje z Librusa prosto na Twojego Discorda."),
         "no_shortcut": tx("ClassPing works on its own. After Start it checks Librus on a schedule and posts to Discord.",
@@ -228,7 +228,7 @@ MODULES = [
         "extra": {"label": tx("Accounts", "Konta"), "value": tx("Librus Synergia, a Discord webhook", "Librus Synergia, webhook Discorda")},
     },
     {
-        "id": "sprzatacz", "name": "SweepIT", "repo": "SweepIT", "asset": "SweepIT", "hue": "#2dd4bf",
+        "id": "sweepit", "name": "SweepIT", "repo": "SweepIT", "asset": "SweepIT", "hue": "#2dd4bf",
         "tagline": tx("Tidies your Downloads and Desktop: sorts files by type and your own rules, and undoes a whole cleanup in one click.",
                       "Porządek w Pobranych i na Pulpicie: sortuje pliki według typu i Twoich reguł, a całe sprzątanie cofniesz jednym kliknięciem."),
         "shortcuts": [
@@ -343,17 +343,17 @@ MORE_SHOTS = {
         ("fastqr-1.jpg", "A QR code made from a copied link", "Kod QR ze skopiowanego linku"),
         ("fastqr-2.jpg", "Settings: shortcuts, error correction, screen scanning", "Ustawienia: skróty, korekcja błędów, skanowanie ekranu"),
     ],
-    "schowek": [
-        ("schowek-1.jpg", "Clipboard history with search and filters", "Historia schowka z wyszukiwaniem i filtrami"),
+    "clipzy": [
+        ("clipzy-1.jpg", "Clipboard history with search and filters", "Historia schowka z wyszukiwaniem i filtrami"),
     ],
-    "tlumacz": [
-        ("tlumacz-1.jpg", "A translation bubble with a dictionary definition", "Dymek z tłumaczeniem i definicją ze słownika"),
+    "translateit": [
+        ("translateit-1.jpg", "A translation bubble with a dictionary definition", "Dymek z tłumaczeniem i definicją ze słownika"),
     ],
-    "zastepstwa": [
-        ("zastepstwa-1.jpg", "Upcoming substitutions and cancelled lessons", "Nadchodzące zastępstwa i odwołane lekcje"),
+    "classping": [
+        ("classping-1.jpg", "Upcoming substitutions and cancelled lessons", "Nadchodzące zastępstwa i odwołane lekcje"),
     ],
-    "sprzatacz": [
-        ("sprzatacz-1.jpg", "Preview of a Downloads cleanup before anything moves", "Podgląd sprzątania Pobranych, zanim cokolwiek się przeniesie"),
+    "sweepit": [
+        ("sweepit-1.jpg", "Preview of a Downloads cleanup before anything moves", "Podgląd sprzątania Pobranych, zanim cokolwiek się przeniesie"),
     ],
 }
 
@@ -384,9 +384,9 @@ if all((OUT.parent / "shots" / shot[0]).is_file() for shot in MORE_SHOTS["pocket
 
 CONTRACT_SINCE = {
     "pocketdeck": "1.0.0",
-    "downloadly": "1.4.0", "seethemusic": "1.4.0", "kodopolis": "1.4.0", "macfriend": "1.6.0",
-    "usefulbar": "1.6.0", "fastqr": "1.4.0", "schowek": "1.5.0", "tlumacz": "1.5.0",
-    "zastepstwa": "1.4.0", "sprzatacz": "1.5.0", "whatsrunning": "1.0.0", "netlens": "1.0.0",
+    "downloadly": "1.4.0", "seethemusic": "1.4.0", "repopolis": "1.4.0", "macfriend": "1.6.0",
+    "usefulbar": "1.6.0", "fastqr": "1.4.0", "clipzy": "1.5.0", "translateit": "1.5.0",
+    "classping": "1.4.0", "sweepit": "1.5.0", "whatsrunning": "1.0.0", "netlens": "1.0.0",
 }
 
 for module in MODULES:
@@ -397,5 +397,21 @@ for module in MODULES:
     module.setdefault("settings_args", ["--settings"])
     module["icon"] = f"{module['id']}.svg"
 
-OUT.write_text(json.dumps({"format": 1, "modules": MODULES}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+# SmileyyHub 1.1.6 and older know these modules by their pre-rename ids and only show catalog entries whose id
+# (and icon and screenshot files) they ship with. Repeat each module under its old id for them; newer hubs skip
+# entries with "legacy_of" and move installed modules to the new ids themselves (smileyyhub/legacy.py).
+LEGACY_IDS = {"translateit": "tlumacz", "clipzy": "schowek", "sweepit": "sprzatacz",
+              "classping": "zastepstwa", "repopolis": "kodopolis"}
+legacy = []
+for module in MODULES:
+    old = LEGACY_IDS.get(module["id"])
+    if old:
+        copy = json.loads(json.dumps(module))
+        copy.update(id=old, legacy_of=module["id"], icon=f"{old}.svg")
+        for shot in copy["screenshots"]:
+            shot["file"] = shot["file"].replace(module["id"], old, 1)
+        legacy.append(copy)
+
+OUT.write_text(json.dumps({"format": 1, "modules": MODULES + legacy}, ensure_ascii=False, indent=1) + "\n",
+               encoding="utf-8")
 print(f"{OUT} ({len(MODULES)} modules)")

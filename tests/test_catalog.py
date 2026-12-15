@@ -12,8 +12,8 @@ def modules():
 
 
 def test_bundled_catalog_has_all_apps(modules):
-    expected = ["downloadly", "seethemusic", "kodopolis", "macfriend", "usefulbar", "fastqr",
-                                       "schowek", "tlumacz", "zastepstwa", "sprzatacz", "whatsrunning",
+    expected = ["downloadly", "seethemusic", "repopolis", "macfriend", "usefulbar", "fastqr",
+                                       "clipzy", "translateit", "classping", "sweepit", "whatsrunning",
                 "netlens"]
     if all((catalog.ASSETS / "shots" / f"pocketdeck-{i}.jpg").is_file() for i in [1,2]):
         expected.append("pocketdeck")
@@ -39,25 +39,25 @@ def test_every_module_is_complete_in_both_languages(modules):
 
 def test_asset_names(modules):
     by_id = {m.id: m for m in modules}
-    assert by_id["schowek"].asset_name("darwin", "arm64") == "Clipzy-macOS-AppleSilicon.zip"
-    assert by_id["schowek"].asset_name("darwin", "x86_64") == "Clipzy-macOS-Intel.zip"
-    assert by_id["schowek"].asset_name("win32") == "Clipzy-Windows.exe"
+    assert by_id["clipzy"].asset_name("darwin", "arm64") == "Clipzy-macOS-AppleSilicon.zip"
+    assert by_id["clipzy"].asset_name("darwin", "x86_64") == "Clipzy-macOS-Intel.zip"
+    assert by_id["clipzy"].asset_name("win32") == "Clipzy-Windows.exe"
     assert by_id["fastqr"].asset_name("darwin", "x86_64") == "FastQR-macOS.zip"
-    assert by_id["tlumacz"].asset_name("win32") == "TranslateIT-Windows.exe"
+    assert by_id["translateit"].asset_name("win32") == "TranslateIT-Windows.exe"
 
 
 def test_search_matches_name_tagline_and_shortcut(modules):
     by_id = {m.id: m for m in modules}
-    assert by_id["schowek"].matches("clipboard")
-    assert by_id["schowek"].matches("SCHOWEK")
-    assert by_id["schowek"].matches("historią")
+    assert by_id["clipzy"].matches("clipboard")
+    assert by_id["clipzy"].matches("CLIPZY")
+    assert by_id["clipzy"].matches("historią")
     assert by_id["usefulbar"].matches("alt+space")
-    assert not by_id["schowek"].matches("youtube")
-    assert by_id["schowek"].matches("  ")
+    assert not by_id["clipzy"].matches("youtube")
+    assert by_id["clipzy"].matches("  ")
 
 
 def test_shortcut_keys_follow_the_system(modules):
-    shortcut = {m.id: m for m in modules}["schowek"].shortcuts[0]
+    shortcut = {m.id: m for m in modules}["clipzy"].shortcuts[0]
     assert shortcut.keys("darwin") == "⌃⌘V" and shortcut.keys("win32") == "Ctrl+Alt+V"
     assert shortcut.other_keys("darwin") == "Ctrl+Alt+V"
 
@@ -116,7 +116,7 @@ def release_json(tag, name="Schowek-Windows.exe", size=100):
 
 def test_releases_parse_cache_and_survive_errors(tmp_path, monkeypatch):
     monkeypatch.setattr(catalog.paths, "cache_dir", lambda: tmp_path)
-    modules = [m for m in catalog.load_bundled() if m.id in ("schowek", "fastqr")]
+    modules = [m for m in catalog.load_bundled() if m.id in ("clipzy", "fastqr")]
     calls = []
 
     def fetch(url):
@@ -125,22 +125,22 @@ def test_releases_parse_cache_and_survive_errors(tmp_path, monkeypatch):
             raise net.NetError("offline")
         return release_json("v1.4.0")
     result = catalog.releases(modules, fetch=fetch, now=1000)
-    assert set(result) == {"schowek"}
-    asset = result["schowek"].assets["Schowek-Windows.exe"]
-    assert result["schowek"].version == "1.4.0" and asset.size == 100 and asset.sha256 == "ab" * 32
+    assert set(result) == {"clipzy"}
+    asset = result["clipzy"].assets["Schowek-Windows.exe"]
+    assert result["clipzy"].version == "1.4.0" and asset.size == 100 and asset.sha256 == "ab" * 32
 
     calls.clear()
     result = catalog.releases(modules, fetch=fetch, now=1000 + 60)  # fresh cache: only the missing one is asked
-    assert result["schowek"].version == "1.4.0" and len(calls) == 1 and "FastQR" in calls[0]
+    assert result["clipzy"].version == "1.4.0" and len(calls) == 1 and "FastQR" in calls[0]
 
     result = catalog.releases(modules, fetch=lambda url: (_ for _ in ()).throw(net.NetError("x")), force=True,
                               now=99999)
-    assert result["schowek"].version == "1.4.0"  # offline: the last known release stays
+    assert result["clipzy"].version == "1.4.0"  # offline: the last known release stays
 
 
 def test_forced_check_asks_api_only_when_version_changes(tmp_path, monkeypatch):
     monkeypatch.setattr(catalog.paths, "cache_dir", lambda: tmp_path)
-    module = next(m for m in catalog.load_bundled() if m.id == "schowek")
+    module = next(m for m in catalog.load_bundled() if m.id == "clipzy")
     name = module.asset_name()
     api = []
 
@@ -150,17 +150,29 @@ def test_forced_check_asks_api_only_when_version_changes(tmp_path, monkeypatch):
     monkeypatch.setattr(catalog.net, "get_json_bytes", lambda url: fetch_api(url, current["tag"]))
     current = {"tag": "v1.4.0"}
     tag = lambda repo: current["tag"]
-    assert catalog.releases([module], force=True, now=1000, latest_tag=tag)["schowek"].version == "1.4.0"
-    assert catalog.releases([module], force=True, now=1001, latest_tag=tag)["schowek"].version == "1.4.0"
+    assert catalog.releases([module], force=True, now=1000, latest_tag=tag)["clipzy"].version == "1.4.0"
+    assert catalog.releases([module], force=True, now=1001, latest_tag=tag)["clipzy"].version == "1.4.0"
     assert api == ["v1.4.0"]  # same tag on github.com: no second API request
     current["tag"] = "v1.5.0"
-    assert catalog.releases([module], force=True, now=1002, latest_tag=tag)["schowek"].version == "1.5.0"
+    assert catalog.releases([module], force=True, now=1002, latest_tag=tag)["clipzy"].version == "1.5.0"
     assert api == ["v1.4.0", "v1.5.0"]
 
 
 def test_release_missing_this_computers_file_is_asked_again(tmp_path):
-    module = next(m for m in catalog.load_bundled() if m.id == "schowek")
+    module = next(m for m in catalog.load_bundled() if m.id == "clipzy")
     raw = {"tag_name": "v1.4.0", "assets": [{"name": "Other.zip"}], "fetched": 1000}
     assert catalog._release_unchanged(module, raw, "v1.4.0", now=1000 + 60)  # just asked: wait a little
     assert not catalog._release_unchanged(module, raw, "v1.4.0", now=1000 + catalog.RELEASES_TTL + 1)
     assert not catalog._release_unchanged(module, raw, "", now=1001)  # tag unknown: use the API
+
+
+def test_pre_rename_aliases_serve_old_hubs_and_are_skipped_here():
+    from smileyyhub import legacy
+    data = json.loads(catalog.BUNDLED.read_text(encoding="utf-8"))
+    aliases = {m["id"]: m for m in data["modules"] if m.get("legacy_of")}
+    assert {old: m["legacy_of"] for old, m in aliases.items()} == legacy.RENAMED
+    for old, entry in aliases.items():
+        assert entry["icon"] == f"{old}.svg"  # files that SmileyyHub 1.1.6 and older ship with
+        assert all(s["file"].startswith(f"{old}-") for s in entry["screenshots"])
+    ids = {m.id for m in catalog.parse(data)}
+    assert not ids & set(aliases) and set(legacy.RENAMED.values()) <= ids
