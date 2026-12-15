@@ -1,4 +1,4 @@
-"""The glass sidebar: hub icon and name, the four sections and the storage meter."""
+"""The glass sidebar: hub icon and name, the four sections, the hub update card and the storage meter."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from PySide6.QtWidgets import QAbstractButton, QHBoxLayout, QVBoxLayout, QWidget
 from .. import theme
 from ..catalog import ASSETS
 from ..i18n import t
-from ..widgets import GlassPanel, SvgIcon, label
+from ..widgets import GlassPanel, SvgIcon, button, label
 from . import icons
 
 SECTIONS = ("library", "discover", "updates", "settings")
@@ -97,6 +97,42 @@ class StorageMeter(QWidget):
             painter.drawRoundedRect(filled, 3, 3)
 
 
+class HubUpdateCard(QWidget):
+    """Shown while a newer SmileyyHub is waiting: version, progress and the "Update now" button."""
+
+    clicked = Signal()
+
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("hubupdate")
+        self.setAttribute(Qt.WA_StyledBackground)
+        self.setStyleSheet(f"#hubupdate {{ background: {theme.RED_SOFT}; border: 1px solid rgba(255, 42, 61, 0.45);"
+                           " border-radius: 14px; }")
+        box = QVBoxLayout(self)
+        box.setContentsMargins(14, 12, 14, 12)
+        box.setSpacing(6)
+        self.title = label("", 13, weight=QFont.DemiBold)
+        self.detail = label("", 12, theme.MUTED, wrap=True)
+        self.action = button("", self.clicked.emit, height=32, size=12)
+        box.addWidget(self.title)
+        box.addWidget(self.detail)
+        box.addWidget(self.action)
+        self.version = ""
+        self.hide()
+
+    def show_version(self, version: str) -> None:
+        self.version = version
+        self.set_busy("")
+        self.show()
+
+    def set_busy(self, text: str) -> None:
+        """text = progress ("Downloading… 40%"); "" = ready to click again."""
+        self.title.setText(t("update.card", version=self.version))
+        self.detail.setText(text or t("update.card.detail"))
+        self.action.setText(t("update.install"))
+        self.action.setVisible(not text)
+
+
 class Sidebar(GlassPanel):
     section_changed = Signal(str)
 
@@ -123,6 +159,9 @@ class Sidebar(GlassPanel):
             column.addWidget(item)
             self.buttons[key] = item
         column.addStretch(1)
+        self.hub_update = HubUpdateCard()
+        column.addWidget(self.hub_update)
+        column.addSpacing(8)
 
         storage = QWidget()
         storage.setObjectName("storage")
@@ -164,3 +203,5 @@ class Sidebar(GlassPanel):
             mod = "Ctrl+" if sys.platform.startswith("win") else "⌘"
             item.setToolTip(f"{t(f'nav.{key}')}  ·  {mod}{SECTIONS.index(key) + 1}")
         self.storage_title.setText(t("storage.title"))
+        if self.hub_update.version:
+            self.hub_update.set_busy("")

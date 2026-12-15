@@ -12,10 +12,10 @@ from typing import Optional
 
 from PySide6.QtCore import QEasingCurve, QEvent, QTimer, QUrl, QVariantAnimation, Qt
 from PySide6.QtGui import QColor, QDesktopServices, QKeySequence, QPainter, QShortcut
-from PySide6.QtWidgets import (QHBoxLayout, QLabel, QMessageBox, QStackedWidget, QSystemTrayIcon, QVBoxLayout,
+from PySide6.QtWidgets import (QApplication, QHBoxLayout, QLabel, QMessageBox, QStackedWidget, QSystemTrayIcon, QVBoxLayout,
                                QWidget)
 
-from .. import __version__, APP_NAME, REPO, autostart, i18n, theme, updates
+from .. import __version__, APP_NAME, REPO, autostart, i18n, selfupdate, theme, updates
 from ..catalog import Module, Release
 from ..i18n import t
 from ..modules import Manager, folder_size
@@ -98,12 +98,15 @@ class MainWindow(QWidget):
         self.tasks.install_done.connect(self._on_installed)
         self.tasks.running_changed.connect(self._on_running)
         self.tasks.action_failed.connect(self._on_action_failed)
+        self.tasks.hub_progress.connect(self._on_hub_progress)
+        self.tasks.hub_ready.connect(self._on_hub_ready)
 
         outer = QHBoxLayout(self)
         outer.setContentsMargins(16, 16, 16, 16)
         outer.setSpacing(16)
         self.sidebar = Sidebar()
         self.sidebar.section_changed.connect(self.show_section)
+        self.sidebar.hub_update.clicked.connect(self.install_hub_update)
         outer.addWidget(self.sidebar)
 
         self.stack = QStackedWidget()
@@ -149,6 +152,8 @@ class MainWindow(QWidget):
         self._poll = QTimer(self, interval=POLL_MS, timeout=self._poll_running)
         self._last_release_check = 0.0
         self._hub_notified = ""
+        self._hub_release = None
+        self._hub_busy = False
         self._release_timer = QTimer(self, interval=RELEASES_EVERY_MS, timeout=self._periodic_check)
         self._release_timer.start()
         self.modules = []
@@ -484,12 +489,48 @@ class MainWindow(QWidget):
                                     lambda r, e: QTimer.singleShot(0, lambda: self._on_hub_update(r, e, manual)))
 
     def _on_hub_update(self, release, error, manual: bool) -> None:
-        if release and (manual or release.version != self._hub_notified):
-            self._hub_notified = release.version  # the background check tells about one version only once
-            self.toast.show_message(t("update.banner", version=release.version), t("update.download"),
-                                    lambda: QDesktopServices.openUrl(QUrl(release.download_url)), seconds=20)
+        if release:
+            self._hub_release = release
+            if not self._hub_busy:
+                self.sidebar.hub_update.show_version(release.version)  # stays until the hub is updated
+            if manual or release.version != self._hub_notified:
+                self._hub_notified = release.version  # the background check tells about one version only once
+                self.toast.show_message(t("update.banner", version=release.version), t("update.install"),
+                                        self.install_hub_update, seconds=20)
         elif manual:
             self.toast.show_message(error or t("update.latest", version=__version__))
+
+    def install_hub_update(self) -> None:
+        """Downloads the new hub, checks it, swaps it in and restarts. Without a writable app: the browser."""
+        release = self._hub_release
+        if release is None or self._hub_busy:
+            return
+        if selfupdate.target() is None:
+            QDesktopServices.openUrl(QUrl(release.download_url))
+            return
+        self._hub_busy = True
+        self.sidebar.hub_update.set_busy(t("update.downloading", percent=0))
+        self.tasks.prepare_hub(release)
+
+    def _on_hub_progress(self, fraction: float) -> None:
+        self.sidebar.hub_update.set_busy(t("update.downloading", percent=int(fraction * 100)))
+
+    def _on_hub_ready(self, new, error: str) -> None:
+        old = selfupdate.target()
+        if new is None or old is None:
+            self._hub_busy = False
+            self.sidebar.hub_update.set_busy("")
+            self.toast.show_message(t("update.failed", error=error or t("err.unpack")), seconds=8)
+            return
+        self.sidebar.hub_update.set_busy(t("update.restarting"))
+        try:
+            selfupdate.install_and_restart(new, old)
+        except OSError as exc:
+            self._hub_busy = False
+            self.sidebar.hub_update.set_busy("")
+            self.toast.show_message(t("update.failed", error=exc), seconds=8)
+            return
+        QTimer.singleShot(300, QApplication.quit)
 
     # ---------- painting ----------
 

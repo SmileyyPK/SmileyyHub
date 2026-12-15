@@ -10,7 +10,7 @@ from typing import Callable, Optional
 
 from PySide6.QtCore import QObject, Signal
 
-from .. import catalog, net
+from .. import catalog, net, selfupdate
 from ..catalog import Module, Release
 from ..modules import InstallError, Manager
 
@@ -22,6 +22,8 @@ class Tasks(QObject):
     install_done = Signal(str, object, str)      # id, Installed or None, error ("" = ok, "cancel" = cancelled)
     running_changed = Signal(set)                # ids of running modules
     action_failed = Signal(str, str)             # id, message
+    hub_progress = Signal(float)                 # 0..1 of the hub update download
+    hub_ready = Signal(object, str)              # unpacked new hub (Path) or None, error
 
     def __init__(self, manager: Manager, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -72,6 +74,19 @@ class Tasks(QObject):
                 self._cancel.pop(module.id, None)
             self.install_done.emit(module.id, info, error)
         self._spawn(work, f"install-{module.id}")
+
+    def prepare_hub(self, release) -> None:
+        """Downloads and checks a new SmileyyHub (selfupdate.prepare) off the UI thread."""
+        def work() -> None:
+            new, error = None, ""
+            try:
+                new = selfupdate.prepare(release, on_progress=self.hub_progress.emit)
+            except selfupdate.SelfUpdateError as exc:
+                error = str(exc)
+            except Exception as exc:  # the update must never take the window down
+                error = exc.__class__.__name__
+            self.hub_ready.emit(new, error)
+        self._spawn(work, "hub-update")
 
     def cancel(self, module_id: str) -> None:
         event = self._cancel.get(module_id)

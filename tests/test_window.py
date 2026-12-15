@@ -171,3 +171,36 @@ def test_background_hub_update_toast_only_once(window):
         assert toast.call_count == 1
         window._on_hub_update(release, "", True)  # asked by hand: always answer
         assert toast.call_count == 2
+
+
+def test_hub_update_card_stays_and_installs(window, tmp_path):
+    from smileyyhub.ui import window as window_module
+    from smileyyhub.updates import Release as HubRelease
+    release = HubRelease("9.9.9", "https://page", "https://dl/SmileyyHub-macOS-AppleSilicon.zip")
+    card = window.sidebar.hub_update
+    assert card.isHidden()
+    window._on_hub_update(release, "", False)
+    assert not card.isHidden() and "9.9.9" in card.title.text()
+
+    # Running from source (no writable app): the button opens the download, as before.
+    with mock.patch.object(window_module.QDesktopServices, "openUrl") as opened:
+        card.action.click()
+        assert opened.call_count == 1
+
+    # Packaged app: download in the background, then swap and quit.
+    old = tmp_path / "SmileyyHub.app"
+    with mock.patch.object(window_module.selfupdate, "target", return_value=old), \
+            mock.patch.object(window.tasks, "prepare_hub") as prepare:
+        card.action.click()
+        prepare.assert_called_once_with(release)
+        assert card.action.isHidden() and "0%" in card.detail.text()
+        window._on_hub_progress(0.5)
+        assert "50%" in card.detail.text()
+        with mock.patch.object(window_module.selfupdate, "install_and_restart") as restart, \
+                mock.patch.object(window_module.QTimer, "singleShot") as later:
+            window._on_hub_ready(tmp_path / "new" / "SmileyyHub.app", "")
+            restart.assert_called_once_with(tmp_path / "new" / "SmileyyHub.app", old)
+            assert later.call_args[0][1] is window_module.QApplication.quit
+        window._hub_busy = False
+        window._on_hub_ready(None, "the downloaded file is damaged")  # failed: the button comes back
+        assert not card.action.isHidden()
