@@ -67,6 +67,7 @@ The interface is in **English** by default; **Polski** is one click away in **Se
 |:---:|---|---|
 | 📦 | **One-click install** | No GitHub, no picking between Apple Silicon, Intel and Windows files: the hub chooses, downloads and installs. |
 | 🔒 | **Verified downloads** | Every file is checked against the SHA-256 digest GitHub publishes for it. A damaged download is thrown away. |
+| 🔄 | **Updates itself** | A new SmileyyHub is downloaded, verified and swapped in with one click; the hub restarts on its own. |
 | ♻️ | **Safe updates** | A new version is unpacked next to the old one and swapped in only when it is complete. An interrupted update never breaks a module. |
 | 🟢 | **Live status** | Running, Ready, Update or Get for every module, refreshed every few seconds. |
 | 🔄 | **Fresh versions** | New releases show up quickly: checked at start, every 10 minutes and whenever you come back to the window (if over a minute has passed). A check takes a fraction of a second. |
@@ -131,6 +132,8 @@ internet” flag.
 3. Click a **module name** to see its page: the shortcut, screenshots, how to use it and what it needs.
 4. Click **⚙** for the module's sheet: **Start with SmileyyHub**, **Automatic updates**, **Open full settings** and **Uninstall module**.
 5. When a module has a new version, **Updates** shows a red badge. Click **Update**, or let automatic updates do it.
+6. When SmileyyHub itself has a new version, a red card appears in the sidebar. Click **Update now**: the hub
+   downloads it, checks the checksum, replaces itself and opens again. Running modules keep running.
 
 <p align="center">
   <img src="docs/sheet.jpg" alt="The module sheet with its own settings" width="640">
@@ -184,6 +187,7 @@ or `%LOCALAPPDATA%\SmileyyHub\Modules`.
 | A module shows **Running** but you didn't open it | It runs from somewhere else, e.g. your own copy in `/Applications`. **Stop** quits it too. |
 | Sizes and versions say “checking…” | The hub is offline. It shows the catalog it was built with and the last versions it saw. |
 | macOS: a module asks for permissions | That's the module itself (e.g. Tłumacz needs Accessibility, FastQR Screen Recording). Allow it in System Settings. |
+| **Update now** opens the browser instead | The hub can't write to its own folder (e.g. macOS started it from a temporary copy because it was never moved out of Downloads). Move it to Applications once, or replace it by hand with the downloaded file. |
 | Windows: SmartScreen warns about the hub | See [First launch](#first-launch). Modules installed by the hub start without the warning. |
 
 ## Build from source
@@ -196,7 +200,7 @@ git clone https://github.com/SmileyyPK/SmileyyHub.git
 cd SmileyyHub
 python3.12 -m venv ~/.venvs/smileyyhub
 ~/.venvs/smileyyhub/bin/pip install -r requirements-dev.txt
-~/.venvs/smileyyhub/bin/python -m pytest          # 41 tests: catalog, downloads, installer, window
+~/.venvs/smileyyhub/bin/python -m pytest          # 65 tests: catalog, downloads, installer, self-update, window
 ~/.venvs/smileyyhub/bin/python -m smileyyhub       # run the app
 ```
 
@@ -218,6 +222,7 @@ smileyyhub/
 ├── settings.py       hub and per-module settings (JSON, atomic save)
 ├── autostart.py      launch at login (LaunchAgent on macOS, Run key on Windows)
 ├── updates.py        update check for the hub itself (same module as in every other app)
+├── selfupdate.py     the hub updating itself: verified download, swap after quitting, restart
 ├── i18n.py           English and Polish texts
 ├── theme.py          palette, fonts, glass colours
 ├── widgets.py        glass panel, switch, key cap, status pill, SVG icons, screenshots
