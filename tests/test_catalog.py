@@ -11,10 +11,13 @@ def modules():
     return catalog.load_bundled()
 
 
-def test_bundled_catalog_has_all_twelve_apps(modules):
-    assert [m.id for m in modules] == ["downloadly", "seethemusic", "kodopolis", "macfriend", "usefulbar", "fastqr",
+def test_bundled_catalog_has_all_apps(modules):
+    expected = ["downloadly", "seethemusic", "kodopolis", "macfriend", "usefulbar", "fastqr",
                                        "schowek", "tlumacz", "zastepstwa", "sprzatacz", "whatsrunning",
-                                       "netlens"]
+                "netlens"]
+    if all((catalog.ASSETS / "shots" / f"pocketdeck-{i}.jpg").is_file() for i in [1,2]):
+        expected.append("pocketdeck")
+    assert [m.id for m in modules] == expected
 
 
 def test_every_module_is_complete_in_both_languages(modules):

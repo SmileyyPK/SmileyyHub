@@ -32,7 +32,7 @@ def test_sections(window):
     assert visible_rows(window) == []  # nothing installed yet
     assert window.list_page.empty.isVisibleTo(window.list_page)
     window.show_section("discover")
-    assert len(visible_rows(window)) == 12
+    assert visible_rows(window) == sorted(m.id for m in catalog.load_bundled())
     assert window.list_page.rows["schowek"].action.text() == "Install · 20 MB"
     window.show_section("updates")
     assert visible_rows(window) == []

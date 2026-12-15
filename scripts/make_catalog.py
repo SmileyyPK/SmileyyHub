@@ -313,6 +313,10 @@ MODULES = [
 
 # Screenshots added for modules (file, alt EN, alt PL), after the ones defined above.
 MORE_SHOTS = {
+    "pocketdeck": [
+        ("pocketdeck-1.jpg", "Presentation controls and a live stopwatch", "Sterowanie prezentacją i działający stoper"),
+        ("pocketdeck-2.jpg", "Media controls in the desktop editor", "Sterowanie multimediami w edytorze na komputerze"),
+    ],
     "netlens": [
         ("netlens-1.jpg", "The overview: connection quality, router and internet delay, devices and the last speed test", "Przegląd: jakość połączenia, opóźnienie routera i internetu, urządzenia i ostatni test prędkości"),
         ("netlens-2.jpg", "The Network Timeline: delays, problems and the devices that were online", "Oś czasu sieci: opóźnienia, problemy i urządzenia, które były w sieci"),
@@ -354,7 +358,32 @@ MORE_SHOTS = {
 }
 
 # First version of each module that understands the hub contract (--settings, --language en|pl).
+# Only add PocketDeck once real browser captures have been imported.
+if all((OUT.parent / "shots" / shot[0]).is_file() for shot in MORE_SHOTS["pocketdeck"]):
+    MODULES.append({
+        "id": "pocketdeck", "name": "PocketDeck", "repo": "PocketDeck", "asset": "PocketDeck", "hue": "#ff2a3d",
+        "tagline": tx("Control slides, a stopwatch and media from your phone.",
+                      "Steruj slajdami, stoperem i multimediami z telefonu."),
+        "no_shortcut": tx("Tap a control on the paired phone.", "Dotknij kafelka na połączonym telefonie."),
+        "steps": tx([
+            "Open PocketDeck on a trusted private network. HTTP is unencrypted.",
+            "Scan the QR code with your phone, compare both codes and approve on your computer.",
+            "Choose Presentation or Media. Drag tiles to change the layout.",
+            "Start Keynote on Mac or PowerPoint on Windows. Keep the show in front.",
+            "Stop PocketDeck from Settings when done.",
+        ], [
+            "Uruchom PocketDeck w zaufanej sieci prywatnej. HTTP nie jest szyfrowane.",
+            "Zeskanuj kod QR, porównaj oba kody i zatwierdź telefon na komputerze.",
+            "Wybierz prezentację lub multimedia. Przeciągaj kafelki, aby zmienić układ.",
+            "Włącz pokaz w Keynote na Macu lub w PowerPoint na Windowsie. Pozostaw go na pierwszym planie.",
+            "Po zakończeniu zatrzymaj PocketDeck w ustawieniach.",
+        ]),
+        "internet": NOT_NEEDED,
+        "extra": {"label": tx("Requires", "Wymaga"), "value": tx("Phone on the same Wi-Fi", "Telefonu w tej samej sieci Wi-Fi")},
+    })
+
 CONTRACT_SINCE = {
+    "pocketdeck": "1.0.0",
     "downloadly": "1.4.0", "seethemusic": "1.4.0", "kodopolis": "1.4.0", "macfriend": "1.6.0",
     "usefulbar": "1.6.0", "fastqr": "1.4.0", "schowek": "1.5.0", "tlumacz": "1.5.0",
     "zastepstwa": "1.4.0", "sprzatacz": "1.5.0", "whatsrunning": "1.0.0", "netlens": "1.0.0",
