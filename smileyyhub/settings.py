@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Optional
 
-from . import i18n, paths
+from . import i18n, legacy, paths
 
 
 def settings_path() -> Path:
@@ -54,6 +54,10 @@ class Settings:
         if isinstance(modules, dict):
             for module_id, prefs in modules.items():
                 if isinstance(module_id, str) and isinstance(prefs, dict):
+                    if module_id in legacy.RENAMED:  # pre-rename id; a saved entry under the new id wins
+                        module_id = legacy.new_id(module_id)
+                        if module_id in modules:
+                            continue
                     result.modules[module_id] = ModulePrefs(
                         autostart=bool(prefs.get("autostart", False)),
                         auto_update=bool(prefs.get("auto_update", True)))

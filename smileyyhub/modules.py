@@ -27,7 +27,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-from . import net, paths
+from . import legacy, net, paths
 from .catalog import Module, Release
 from .i18n import t
 
@@ -103,7 +103,11 @@ class Manager:
     # ---------- state ----------
 
     def folder(self, module: Module) -> Path:
-        return self.root / module.id
+        target = self.root / module.id
+        old = legacy.OLD_IDS.get(module.id)
+        if old and not target.exists() and (self.root / old).is_dir():
+            return self.root / old  # not moved yet (the app was running): keep using the old folder
+        return target
 
     def installed(self, module: Module) -> Optional[Installed]:
         return Installed.read(self.folder(module))
@@ -195,9 +199,10 @@ class Manager:
         shutil.rmtree(self.folder(module), ignore_errors=True)
 
     def cleanup(self) -> None:
-        """Removes leftovers of interrupted installs (<id>.new, <id>.old)."""
+        """Moves folders with pre-rename ids and removes leftovers of interrupted installs (<id>.new, <id>.old)."""
         if not self.root.exists():
             return
+        legacy.migrate_modules(self.root)
         for leftover in self.root.iterdir():
             if leftover.suffix in (".new", ".old"):
                 shutil.rmtree(leftover, ignore_errors=True)
