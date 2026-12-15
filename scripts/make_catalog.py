@@ -73,18 +73,18 @@ MODULES = [
         "extra": {"label": tx("Audio", "Dźwięk"), "value": tx("MP3, WAV, FLAC, OGG, AIFF", "MP3, WAV, FLAC, OGG, AIFF")},
     },
     {
-        "id": "kodopolis", "name": "Kodopolis", "repo": "Kodopolis", "asset": "Kodopolis", "hue": "#22d3ee",
+        "id": "kodopolis", "name": "Repopolis", "repo": "Repopolis", "asset": "Repopolis", "hue": "#22d3ee",
         "tagline": tx("Your GitHub code as a 3D city wallpaper. Files are buildings, height is lines, colour is how often they change.",
                       "Kod z GitHuba jako miasto 3D na tapecie. Pliki to budynki, wysokość to linie, kolor to liczba zmian."),
-        "no_shortcut": tx("Kodopolis has no window. Every setting lives in its menu bar icon (Mac) or tray icon (Windows).",
-                          "Kodopolis nie ma okna. Wszystkie ustawienia są w ikonie na pasku menu (Mac) albo w zasobniku (Windows)."),
-        "screenshots": [{"file": "kodopolis-1.jpg", "alt": tx("A Kodopolis city built from GitHub repositories", "Miasto Kodopolis zbudowane z repozytoriów GitHuba")}],
+        "no_shortcut": tx("Repopolis has no window. Every setting lives in its menu bar icon (Mac) or tray icon (Windows).",
+                          "Repopolis nie ma okna. Wszystkie ustawienia są w ikonie na pasku menu (Mac) albo w zasobniku (Windows)."),
+        "screenshots": [{"file": "kodopolis-1.jpg", "alt": tx("A Repopolis city built from GitHub repositories", "Miasto Repopolis zbudowane z repozytoriów GitHuba")}],
         "steps": tx([
-            "Launch Kodopolis. An icon with buildings appears in the menu bar (Mac) or in the tray (Windows).",
+            "Launch Repopolis. An icon with buildings appears in the menu bar (Mac) or in the tray (Windows).",
             "Enter a GitHub login, e.g. torvalds. The app fetches the public repositories and counts the code.",
             "A city grows on your desktop, under the icons. The camera slowly circles, and the most changed files glow red.",
         ], [
-            "Uruchom Kodopolis. Na pasku menu (Mac) albo w zasobniku (Windows) pojawi się ikona z budynkami.",
+            "Uruchom Repopolis. Na pasku menu (Mac) albo w zasobniku (Windows) pojawi się ikona z budynkami.",
             "Wpisz login z GitHuba, np. torvalds. Aplikacja pobierze publiczne repozytoria i policzy kod.",
             "Na pulpicie, pod ikonami, wyrasta miasto. Kamera powoli krąży, a najczęściej zmieniane pliki świecą na czerwono.",
         ]),
@@ -94,8 +94,8 @@ MODULES = [
     {
         "id": "macfriend", "name": "MacFriend", "repo": "MacFriend", "asset": "MacFriend", "hue": "#fb923c", "mac_universal": True,
         "macos": tx("macOS 14 Sonoma or later", "macOS 14 Sonoma albo nowszy"),
-        "tagline": tx("Iskra, a pixel-art dragon, lives above your Dock or taskbar, tells fun facts and reminds you to take breaks.",
-                      "Pikselowy smoczek Iskra mieszka nad Dockiem albo paskiem zadań, opowiada ciekawostki i przypomina o przerwach."),
+        "tagline": tx("Spark, a pixel-art dragon, lives above your Dock or taskbar, tells fun facts and reminds you to take breaks.",
+                      "Pikselowy smoczek Spark mieszka nad Dockiem albo paskiem zadań, opowiada ciekawostki i przypomina o przerwach."),
         "shortcuts": [
             key("Double-click", "Double-click", "Happy hops with sparks", "Radosne podskoki z iskrami"),
             key("Drag", "Drag", "Throw it: it bounces off the edges", "Rzuć nim: odbija się od krawędzi"),
@@ -103,12 +103,12 @@ MODULES = [
         ],
         "screenshots": [{"file": "macfriend-1.png", "alt": tx("Four dragon looks from the appearance editor", "Cztery wyglądy smoczka z edytora")}],
         "steps": tx([
-            "Do nothing: Iskra strolls along the bottom of the screen and tells a fun fact every few minutes.",
+            "Do nothing: Spark strolls along the bottom of the screen and tells a fun fact every few minutes.",
             "Move the cursor slowly over it to make it purr; double-click for happy hops.",
             "Drag and let go while moving to throw it. It bounces off the edges and lands softly.",
             "After an hour of work it walks up to your cursor with a water or screen-break reminder.",
         ], [
-            "Nic nie rób: Iskra spaceruje po dole ekranu i co kilka minut opowiada ciekawostkę.",
+            "Nic nie rób: Spark spaceruje po dole ekranu i co kilka minut opowiada ciekawostkę.",
             "Powoli przesuń nad nim kursor, a zamruczy. Dwuklik to radosne podskoki.",
             "Przeciągnij i puść w ruchu, żeby nim rzucić. Odbija się od krawędzi i miękko ląduje.",
             "Po godzinie pracy podchodzi do kursora i przypomina o wodzie albo przerwie od ekranu.",
@@ -165,7 +165,7 @@ MODULES = [
         "extra": {"label": tx("Permission", "Uprawnienie"), "value": tx("Screen Recording, for scanning (Mac)", "Nagrywanie ekranu, do skanowania (Mac)")},
     },
     {
-        "id": "schowek", "name": "Schowek", "repo": "Schowek", "asset": "Schowek", "hue": "#facc15",
+        "id": "schowek", "name": "Clipzy", "repo": "Clipzy", "asset": "Clipzy", "hue": "#facc15",
         "tagline": tx("A clipboard manager with history. Remembers the text and images you copy.",
                       "Menedżer schowka z historią. Pamięta tekst i obrazki, które skopiujesz."),
         "shortcuts": [
@@ -174,12 +174,12 @@ MODULES = [
             key("⌘F", "Ctrl+F", "Jump to search", "Przejdź do wyszukiwania"),
         ],
         "steps": tx([
-            "Copy as usual. Schowek remembers text and images in the background; passwords from password managers are skipped.",
+            "Copy as usual. Clipzy remembers text and images in the background; passwords from password managers are skipped.",
             "Press ⌃⌘V (Ctrl+Alt+V on Windows) and type a few letters. The list filters as you type.",
             "Press Enter: the first result is copied and the window hides. Paste straight away.",
             "Pin an entry to keep it on top. The pills switch between All, Text, Images and Pinned.",
         ], [
-            "Kopiuj jak zwykle. Schowek zapamiętuje tekst i obrazki w tle, a hasła z menedżerów haseł pomija.",
+            "Kopiuj jak zwykle. Clipzy zapamiętuje tekst i obrazki w tle, a hasła z menedżerów haseł pomija.",
             "Wciśnij ⌃⌘V (Ctrl+Alt+V na Windowsie) i wpisz kilka liter. Lista filtruje się w trakcie pisania.",
             "Wciśnij Enter: pierwszy wynik trafia do schowka, a okno się chowa. Od razu wklejaj.",
             "Przypnij wpis, żeby był zawsze na górze. Przyciski nad listą przełączają: Wszystko, Tekst, Obrazki, Przypięte.",
@@ -188,7 +188,7 @@ MODULES = [
         "extra": {"label": tx("History", "Historia"), "value": tx("stays on your computer", "zostaje na Twoim komputerze")},
     },
     {
-        "id": "tlumacz", "name": "Tłumacz", "repo": "Tlumacz", "asset": "Tlumacz", "hue": "#ec4899",
+        "id": "tlumacz", "name": "TranslateIT", "repo": "TranslateIT", "asset": "TranslateIT", "hue": "#ec4899",
         "tagline": tx("Select text in any app, press a shortcut and get a translation next to your cursor.",
                       "Zaznacz tekst w dowolnym programie, wciśnij skrót i masz tłumaczenie przy kursorze."),
         "shortcuts": [
@@ -208,11 +208,11 @@ MODULES = [
         "extra": {"label": tx("Permission", "Uprawnienie"), "value": tx("Accessibility, to copy the selection (Mac)", "Dostępność, do kopiowania zaznaczenia (Mac)")},
     },
     {
-        "id": "zastepstwa", "name": "Zastępstwa", "repo": "Zastepstwa", "asset": "Zastepstwa", "hue": "#818cf8",
+        "id": "zastepstwa", "name": "ClassPing", "repo": "ClassPing", "asset": "ClassPing", "hue": "#818cf8",
         "tagline": tx("Substitutions and cancelled lessons from Librus, straight to your Discord.",
                       "Zastępstwa i odwołane lekcje z Librusa prosto na Twojego Discorda."),
-        "no_shortcut": tx("Zastępstwa works on its own. After Start it checks Librus on a schedule and posts to Discord.",
-                          "Zastępstwa działają same. Po kliknięciu Start sprawdzają Librusa co jakiś czas i wysyłają wiadomości na Discorda."),
+        "no_shortcut": tx("ClassPing works on its own. After Start it checks Librus on a schedule and posts to Discord.",
+                          "ClassPing działa sam. Po kliknięciu Start sprawdza Librusa co jakiś czas i wysyła wiadomości na Discorda."),
         "steps": tx([
             "Create a webhook in your Discord channel and paste its URL into the app.",
             "Enter your Librus Synergia login and password and click Save. The password goes to the system keychain.",
@@ -228,7 +228,7 @@ MODULES = [
         "extra": {"label": tx("Accounts", "Konta"), "value": tx("Librus Synergia, a Discord webhook", "Librus Synergia, webhook Discorda")},
     },
     {
-        "id": "sprzatacz", "name": "Sprzątacz", "repo": "Sprzatacz", "asset": "Sprzatacz", "hue": "#2dd4bf",
+        "id": "sprzatacz", "name": "SweepIT", "repo": "SweepIT", "asset": "SweepIT", "hue": "#2dd4bf",
         "tagline": tx("Tidies your Downloads and Desktop: sorts files by type and your own rules, and undoes a whole cleanup in one click.",
                       "Porządek w Pobranych i na Pulpicie: sortuje pliki według typu i Twoich reguł, a całe sprzątanie cofniesz jednym kliknięciem."),
         "shortcuts": [

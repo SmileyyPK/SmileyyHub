@@ -39,11 +39,11 @@ def test_every_module_is_complete_in_both_languages(modules):
 
 def test_asset_names(modules):
     by_id = {m.id: m for m in modules}
-    assert by_id["schowek"].asset_name("darwin", "arm64") == "Schowek-macOS-AppleSilicon.zip"
-    assert by_id["schowek"].asset_name("darwin", "x86_64") == "Schowek-macOS-Intel.zip"
-    assert by_id["schowek"].asset_name("win32") == "Schowek-Windows.exe"
+    assert by_id["schowek"].asset_name("darwin", "arm64") == "Clipzy-macOS-AppleSilicon.zip"
+    assert by_id["schowek"].asset_name("darwin", "x86_64") == "Clipzy-macOS-Intel.zip"
+    assert by_id["schowek"].asset_name("win32") == "Clipzy-Windows.exe"
     assert by_id["fastqr"].asset_name("darwin", "x86_64") == "FastQR-macOS.zip"
-    assert by_id["tlumacz"].asset_name("win32") == "Tlumacz-Windows.exe"
+    assert by_id["tlumacz"].asset_name("win32") == "TranslateIT-Windows.exe"
 
 
 def test_search_matches_name_tagline_and_shortcut(modules):

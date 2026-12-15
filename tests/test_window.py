@@ -120,9 +120,9 @@ def test_update_says_updated_not_installed(window):
     window._updating.add("kodopolis")
     window.progress["kodopolis"] = 1.0
     window._on_installed("kodopolis", Installed("1.4.0", "App.app", "App.zip", "", 0), "")
-    assert window.toast.text.text() == "Kodopolis updated to 1.4.0"
+    assert window.toast.text.text() == "Repopolis updated to 1.4.0"
     window._on_installed("kodopolis", Installed("1.4.0", "App.app", "App.zip", "", 0), "")
-    assert window.toast.text.text() == "Kodopolis is installed"
+    assert window.toast.text.text() == "Repopolis is installed"
 
 
 def test_sheet_shows_version_and_links(window):
