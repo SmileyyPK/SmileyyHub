@@ -84,14 +84,14 @@ The interface is in **English** by default; **Polski** is one click away in **Se
 |---|---|---|
 | [Downloadly](https://github.com/SmileyyPK/Downloadly) | YouTube videos and music as MP3, MP4, OGG or WAV | `⌘V` / `Ctrl+V` paste a link |
 | [See The Music](https://github.com/SmileyyPK/SeeTheMusic) | A song as a printable poster | `⌘O` / `Ctrl+O` choose a track |
-| [Kodopolis](https://github.com/SmileyyPK/Kodopolis) | Your GitHub code as a 3D city wallpaper | menu bar / tray |
-| [MacFriend](https://github.com/SmileyyPK/MacFriend) | Iskra, a pixel-art dragon above your Dock or taskbar | double-click the dragon |
+| [Repopolis](https://github.com/SmileyyPK/Repopolis) | Your GitHub code as a 3D city wallpaper | menu bar / tray |
+| [MacFriend](https://github.com/SmileyyPK/MacFriend) | Spark, a pixel-art dragon above your Dock or taskbar | double-click the dragon |
 | [UsefulBar](https://github.com/SmileyyPK/UsefulBar) | A quick-action bar like Spotlight or Raycast | `⌥Space` / `Alt+Space` |
 | [FastQR](https://github.com/SmileyyPK/FastQR) | Clipboard to QR code, and a QR scanner for the screen | `⌃⌥Q` / `Ctrl+Alt+Q` |
-| [Schowek](https://github.com/SmileyyPK/Schowek) | Clipboard manager with history | `⌃⌘V` / `Ctrl+Alt+V` |
-| [Tłumacz](https://github.com/SmileyyPK/Tlumacz) | Translate the selected text next to your cursor | `⌃⌘T` / `Ctrl+Alt+T` |
-| [Zastępstwa](https://github.com/SmileyyPK/Zastepstwa) | Substitutions from Librus, sent to Discord | works on its own |
-| [Sprzątacz](https://github.com/SmileyyPK/Sprzatacz) | Tidies Downloads and Desktop, undo in one click | `⌘Z` / `Ctrl+Z` undo |
+| [Clipzy](https://github.com/SmileyyPK/Clipzy) | Clipboard manager with history | `⌃⌘V` / `Ctrl+Alt+V` |
+| [TranslateIT](https://github.com/SmileyyPK/TranslateIT) | Translate the selected text next to your cursor | `⌃⌘T` / `Ctrl+Alt+T` |
+| [ClassPing](https://github.com/SmileyyPK/ClassPing) | Substitutions from Librus, sent to Discord | works on its own |
+| [SweepIT](https://github.com/SmileyyPK/SweepIT) | Tidies Downloads and Desktop, undo in one click | `⌘Z` / `Ctrl+Z` undo |
 | [WhatsRunning](https://github.com/SmileyyPK/WhatsRunning) | Activity monitor with history, spikes, alerts and a 24-hour timeline | `⌘1–5` / `Ctrl+1–5` sections |
 | [NetLens](https://github.com/SmileyyPK/NetLens) | Network analyzer: devices, map, delay and loss, DNS test, traceroute, speed test and a timeline of outages | `⌘R` / `Ctrl+R` scan |
 
@@ -186,7 +186,7 @@ or `%LOCALAPPDATA%\SmileyyHub\Modules`.
 | “… the downloaded file is damaged” | The checksum didn't match. Try again; if it repeats, report it in [Issues](https://github.com/SmileyyPK/SmileyyHub/issues). |
 | A module shows **Running** but you didn't open it | It runs from somewhere else, e.g. your own copy in `/Applications`. **Stop** quits it too. |
 | Sizes and versions say “checking…” | The hub is offline. It shows the catalog it was built with and the last versions it saw. |
-| macOS: a module asks for permissions | That's the module itself (e.g. Tłumacz needs Accessibility, FastQR Screen Recording). Allow it in System Settings. |
+| macOS: a module asks for permissions | That's the module itself (e.g. TranslateIT needs Accessibility, FastQR Screen Recording). Allow it in System Settings. |
 | **Update now** opens the browser instead | The hub can't write to its own folder (e.g. macOS started it from a temporary copy because it was never moved out of Downloads). Move it to Applications once, or replace it by hand with the downloaded file. |
 | Windows: SmartScreen warns about the hub | See [First launch](#first-launch). Modules installed by the hub start without the warning. |
 
