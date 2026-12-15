@@ -749,15 +749,15 @@
    ],
    "steps": {
     "en": [
-     "01 Folders: Downloads by default. Add folder… adds another one, e.g. your Desktop.",
-     "02 Rules: installers to the Trash after 7–90 days, duplicates to the Trash, photos in Year/Month and custom rules.",
-     "03 Preview: see exactly where each file goes and what goes to the Trash. Nothing changes yet.",
+     "Pick the folders to tidy: Downloads by default. Add folder… adds another one, e.g. your Desktop.",
+     "Set the rules: installers to the Trash after 7–90 days, duplicates to the Trash, photos in Year/Month and your own custom rules.",
+     "Check the preview: it shows exactly where each file goes and what goes to the Trash. Nothing changes yet.",
      "Clean up does exactly what the preview showed. Undo moves every file back in one click."
     ],
     "pl": [
-     "01 Foldery: domyślnie Pobrane. Dodaj folder… dodaje kolejny, np. Pulpit.",
-     "02 Reguły: instalatory do kosza po 7–90 dniach, duplikaty do kosza, zdjęcia w Rok/Miesiąc i własne reguły.",
-     "03 Podgląd: widzisz dokładnie, gdzie trafi każdy plik i co pójdzie do kosza. Nic się jeszcze nie zmienia.",
+     "Wybierz foldery do sprzątania: domyślnie Pobrane. Dodaj folder… dodaje kolejny, np. Pulpit.",
+     "Ustaw reguły: instalatory do kosza po 7–90 dniach, duplikaty do kosza, zdjęcia w Rok/Miesiąc i własne reguły.",
+     "Sprawdź podgląd: widać w nim dokładnie, gdzie trafi każdy plik i co pójdzie do kosza. Nic się jeszcze nie zmienia.",
      "Posprzątaj robi dokładnie to, co pokazał podgląd. Cofnij przenosi wszystko z powrotem jednym kliknięciem."
     ]
    },
