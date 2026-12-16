@@ -97,7 +97,7 @@ def test_library_teaser_points_to_discover(window):
     window.show_section("library")
     assert visible_rows(window) == ["repopolis"]
     page = window.list_page
-    assert page.teaser.isVisibleTo(page) and page.teaser_title.text().endswith(": 12")
+    assert page.teaser.isVisibleTo(page) and page.teaser_title.text().endswith(f": {len(window.modules) - 1}")
     assert page.teaser_icons.count() == 5
     page.teaser_button.click()
     assert window.section == "discover" and not page.teaser.isVisibleTo(page)
@@ -204,3 +204,11 @@ def test_hub_update_card_stays_and_installs(window, tmp_path):
         window._hub_busy = False
         window._on_hub_ready(None, "the downloaded file is damaged")  # failed: the button comes back
         assert not card.action.isHidden()
+
+
+def test_pocketdeck_screenshots(window, qapp):
+    from smileyyhub.widgets import RoundedImage
+    window.open_details("pocketdeck")
+    qapp.processEvents()
+    images = window.detail_page.findChildren(RoundedImage)
+    assert len(images) == 2 and all(not image._pixmap.isNull() for image in images)

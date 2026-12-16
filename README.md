@@ -82,6 +82,7 @@ The interface is in **English** by default; **Polski** is one click away in **Se
 
 | Module | What it does | Main shortcut (macOS / Windows) |
 |---|---|---|
+| [PocketDeck](https://github.com/SmileyyPK/PocketDeck) | Customize phone controls for slides, media, live widgets and macros | Pair by QR from a trusted network |
 | [Downloadly](https://github.com/SmileyyPK/Downloadly) | YouTube videos and music as MP3, MP4, OGG or WAV | `⌘V` / `Ctrl+V` paste a link |
 | [See The Music](https://github.com/SmileyyPK/SeeTheMusic) | A song as a printable poster | `⌘O` / `Ctrl+O` choose a track |
 | [Repopolis](https://github.com/SmileyyPK/Repopolis) | Your GitHub code as a 3D city wallpaper | menu bar / tray |

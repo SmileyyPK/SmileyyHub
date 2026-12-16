@@ -1113,6 +1113,73 @@
    "icon": "retrohubby.svg"
   },
   {
+   "id": "pocketdeck",
+   "name": "PocketDeck",
+   "repo": "PocketDeck",
+   "asset": "PocketDeck",
+   "hue": "#ff2a3d",
+   "tagline": {
+    "en": "Use your phone as a custom panel for presentations, media and macros.",
+    "pl": "Steruj prezentacjami, multimediami i makrami z własnego panelu na telefonie."
+   },
+   "no_shortcut": {
+    "en": "Tap a control on the paired phone.",
+    "pl": "Dotknij kafelka na połączonym telefonie."
+   },
+   "steps": {
+    "en": [
+     "Open PocketDeck on a trusted private network. HTTP is unencrypted.",
+     "Scan the QR code with your phone, compare both codes and approve on your computer.",
+     "Choose a template and drag tiles. Configure HTTPS for macros and remote input.",
+     "Start Keynote on Mac or PowerPoint on Windows. Keep the show in front.",
+     "Stop PocketDeck from Settings when done."
+    ],
+    "pl": [
+     "Uruchom PocketDeck w zaufanej sieci prywatnej. HTTP nie jest szyfrowane.",
+     "Zeskanuj kod QR, porównaj oba kody i zatwierdź telefon na komputerze.",
+     "Wybierz szablon i przeciągaj kafelki. Skonfiguruj HTTPS do makr i gładzika.",
+     "Włącz pokaz w Keynote na Macu lub w PowerPoint na Windowsie. Pozostaw go na pierwszym planie.",
+     "Po zakończeniu zatrzymaj PocketDeck w ustawieniach."
+    ]
+   },
+   "internet": {
+    "en": "Not needed",
+    "pl": "Niepotrzebny"
+   },
+   "extra": {
+    "label": {
+     "en": "Requires",
+     "pl": "Wymaga"
+    },
+    "value": {
+     "en": "Phone on the same Wi-Fi",
+     "pl": "Telefonu w tej samej sieci Wi-Fi"
+    }
+   },
+   "contract_since": "2.0.0-rc.1",
+   "screenshots": [
+    {
+     "file": "pocketdeck-1.jpg",
+     "alt": {
+      "en": "Presentation controls and a live stopwatch",
+      "pl": "Sterowanie prezentacją i działający stoper"
+     }
+    },
+    {
+     "file": "pocketdeck-2.jpg",
+     "alt": {
+      "en": "Media controls in the desktop editor",
+      "pl": "Sterowanie multimediami w edytorze na komputerze"
+     }
+    }
+   ],
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "pocketdeck.svg"
+  },
+  {
    "id": "kodopolis",
    "name": "Repopolis",
    "repo": "Repopolis",

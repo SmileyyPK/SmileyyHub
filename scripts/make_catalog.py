@@ -387,19 +387,19 @@ MORE_SHOTS = {
 if all((OUT.parent / "shots" / shot[0]).is_file() for shot in MORE_SHOTS["pocketdeck"]):
     MODULES.append({
         "id": "pocketdeck", "name": "PocketDeck", "repo": "PocketDeck", "asset": "PocketDeck", "hue": "#ff2a3d",
-        "tagline": tx("Control slides, a stopwatch and media from your phone.",
-                      "Steruj slajdami, stoperem i multimediami z telefonu."),
+        "tagline": tx("Use your phone as a custom panel for presentations, media and macros.",
+                      "Steruj prezentacjami, multimediami i makrami z własnego panelu na telefonie."),
         "no_shortcut": tx("Tap a control on the paired phone.", "Dotknij kafelka na połączonym telefonie."),
         "steps": tx([
             "Open PocketDeck on a trusted private network. HTTP is unencrypted.",
             "Scan the QR code with your phone, compare both codes and approve on your computer.",
-            "Choose Presentation or Media. Drag tiles to change the layout.",
+            "Choose a template and drag tiles. Configure HTTPS for macros and remote input.",
             "Start Keynote on Mac or PowerPoint on Windows. Keep the show in front.",
             "Stop PocketDeck from Settings when done.",
         ], [
             "Uruchom PocketDeck w zaufanej sieci prywatnej. HTTP nie jest szyfrowane.",
             "Zeskanuj kod QR, porównaj oba kody i zatwierdź telefon na komputerze.",
-            "Wybierz prezentację lub multimedia. Przeciągaj kafelki, aby zmienić układ.",
+            "Wybierz szablon i przeciągaj kafelki. Skonfiguruj HTTPS do makr i gładzika.",
             "Włącz pokaz w Keynote na Macu lub w PowerPoint na Windowsie. Pozostaw go na pierwszym planie.",
             "Po zakończeniu zatrzymaj PocketDeck w ustawieniach.",
         ]),
@@ -408,7 +408,7 @@ if all((OUT.parent / "shots" / shot[0]).is_file() for shot in MORE_SHOTS["pocket
     })
 
 CONTRACT_SINCE = {
-    "pocketdeck": "1.0.0",
+    "pocketdeck": "2.0.0-rc.1",
     "downloadly": "1.4.0", "seethemusic": "1.4.0", "repopolis": "1.4.0", "macfriend": "1.6.0",
     "usefulbar": "1.6.0", "fastqr": "1.4.0", "clipzy": "1.5.0", "translateit": "1.5.0",
     "classping": "1.4.0", "sweepit": "1.5.0", "whatsrunning": "1.0.0", "netlens": "1.0.0",
