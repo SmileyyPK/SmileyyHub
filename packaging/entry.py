@@ -18,7 +18,7 @@ if os.environ.get("SMOKE_TEST"):  # CI: does the packaged app have its modules, 
         sys.exit("certifi certificates missing")
     modules = catalog.load_bundled()
     missing = [m.id for m in modules if not m.icon_path.exists()]
-    if len(modules) != 12 or missing:
+    if len(modules) != 13 or missing:
         sys.exit(f"catalog incomplete: {len(modules)} modules, missing icons {missing}")
     app = QApplication([])
     theme.apply(app)
