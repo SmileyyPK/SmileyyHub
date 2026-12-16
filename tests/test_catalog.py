@@ -176,3 +176,24 @@ def test_pre_rename_aliases_serve_old_hubs_and_are_skipped_here():
         assert all(s["file"].startswith(f"{old}-") for s in entry["screenshots"])
     ids = {m.id for m in catalog.parse(data)}
     assert not ids & set(aliases) and set(legacy.RENAMED.values()) <= ids
+
+
+def test_rate_limited_api_still_gives_an_installable_release(tmp_path, monkeypatch):
+    """A fresh install whose address used up GitHub's 60 API requests an hour can still install modules."""
+    monkeypatch.setattr(catalog.paths, "cache_dir", lambda: tmp_path)
+    module = next(m for m in catalog.load_bundled() if m.id == "retrohubby")
+
+    def refused(url):
+        raise net.NetError("HTTP 403", status=403)
+    monkeypatch.setattr(catalog.net, "get_json_bytes", refused)
+    result = catalog.releases([module], force=True, now=1000, latest_tag=lambda repo: "v0.3.1")
+    release = result["retrohubby"]
+    asset = release.assets[module.asset_name()]
+    assert release.version == "0.3.1"
+    assert asset.url == f"https://github.com/SmileyyPK/RetroHubby/releases/download/v0.3.1/{module.asset_name()}"
+    assert not (tmp_path / "releases.json").exists()  # not cached: the API is asked again next time
+
+    # once the API answers again, the full release (size and checksum) replaces the guess
+    monkeypatch.setattr(catalog.net, "get_json_bytes", lambda url: release_json("v0.3.1", name=module.asset_name()))
+    full = catalog.releases([module], force=True, now=2000, latest_tag=lambda repo: "v0.3.1")["retrohubby"]
+    assert full.assets[module.asset_name()].size == 100

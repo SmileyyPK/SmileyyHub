@@ -217,6 +217,19 @@ def latest_release(module: Module, fetch: Optional[Callable[[str], bytes]] = Non
     return _parse_release(json.loads(fetch(RELEASE_API.format(repo=module.repo)).decode("utf-8")))
 
 
+def fallback_release(module: Module, tag: str) -> Release:
+    """A release known only by its tag (from the free /releases/latest redirect), for when the API refuses.
+
+    GitHub allows 60 API requests an hour per address; a first start of a fresh install asks once per module,
+    so the limit can run out. The download link of a release follows a fixed pattern, so installing still works,
+    just without the file size and checksum the API would give.
+    """
+    name = module.asset_name()
+    url = f"https://github.com/SmileyyPK/{module.repo}/releases/download/{tag}/{name}"
+    return Release(version=tag.lstrip("vV"), assets={name: Asset(name=name, url=url, size=0)},
+                   page_url=f"https://github.com/SmileyyPK/{module.repo}/releases/tag/{tag}")
+
+
 def _release_unchanged(module: Module, raw: dict, tag: str, now: float) -> bool:
     """True when the cached release is still the newest one and complete for this computer.
 
@@ -263,8 +276,9 @@ def releases(modules: list[Module], fetch: Optional[Callable[[str], bytes]] = No
     stored: dict = cached.get("releases", {}) if isinstance(cached.get("releases"), dict) else {}
     result: dict[str, Release] = {}
     changed = False
-    known = [m for m in modules if stored.get(m.id)]
-    tags = {} if fresh or fetch else _latest_tags(known, latest_tag or net.latest_tag)
+    # Tags are free to read: every module when checking, and when the cache is fresh only those never fetched.
+    wanted = [m for m in modules if not fresh or not stored.get(m.id)]
+    tags = {} if fetch else _latest_tags(wanted, latest_tag or net.latest_tag)
     for module in modules:
         raw = stored.get(module.id)
         if fresh and raw:
@@ -288,6 +302,8 @@ def releases(modules: list[Module], fetch: Optional[Callable[[str], bytes]] = No
             pass
         if stored.get(module.id):
             result[module.id] = _parse_release(stored[module.id])
+        elif isinstance(tags.get(module.id), str) and tags[module.id]:
+            result[module.id] = fallback_release(module, tags[module.id])  # not cached: the API is asked again later
     if changed:
         try:
             _releases_cache().parent.mkdir(parents=True, exist_ok=True)
