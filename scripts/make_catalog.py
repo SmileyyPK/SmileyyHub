@@ -310,18 +310,18 @@ MODULES = [
     },
     {
         "id": "retrohubby", "name": "RetroHubby", "repo": "RetroHubby", "asset": "RetroHubby", "hue": "#ff2a3d",
-        "tagline": tx("Party games on the big screen with phones as the controllers: Reflex Rush, Ballpark, Who Said It?, PanicRoom and Sketch Relay. Friends scan a QR code and play in the browser, no app needed.",
-                      "Gry imprezowe na dużym ekranie, a telefony są kontrolerami: Reflex Rush, Ballpark, Who Said It?, PanicRoom i Sketch Relay. Znajomi skanują kod QR i grają w przeglądarce, bez instalowania aplikacji."),
+        "tagline": tx("Nine party games on the big screen with phones as the controllers, from Reflex Rush to Retrollion, for up to 16 players, plus a marathon of every game in a row. Friends scan a QR code and play in the browser, no app needed.",
+                      "Dziewięć gier imprezowych na dużym ekranie, a telefony są kontrolerami: od Reflex Rush po Retrollion, do 16 graczy, plus maraton wszystkich gier po kolei. Znajomi skanują kod QR i grają w przeglądarce, bez instalowania aplikacji."),
         "no_shortcut": tx("Everything happens on the big screen and the phones.", "Wszystko dzieje się na dużym ekranie i na telefonach."),
         "steps": tx([
             "Start RetroHubby on the computer connected to the TV. The host screen opens in the browser; press Full screen.",
             "Everyone joins the same Wi-Fi and scans the QR code: nickname, a quick avatar doodle, Join, then I'm ready.",
-            "Pick a game and press Start game once enough players are ready (2, or 3 for Who Said It? and Sketch Relay; up to 8). Watch the big screen, answer on your phone.",
+            "Pick a game and press Start game once enough players are ready (2 or 3 depending on the game; up to 16 in Settings), or tick All games in a row for a marathon. Watch the big screen, answer on your phone.",
             "After the podium, players press Play again on their phones. Tonight's totals keep counting across games.",
         ], [
             "Uruchom RetroHubby na komputerze podłączonym do telewizora. Ekran hosta otworzy się w przeglądarce; kliknij Pełny ekran.",
             "Wszyscy łączą się z tą samą siecią Wi-Fi i skanują kod QR: nick, szybki rysunek awatara, Dołącz, potem Jestem gotowy.",
-            "Wybierz grę i kliknij Zacznij grę, gdy gotowych jest dość graczy (2, a w Who Said It? i Sketch Relay 3; do 8). Patrzcie na duży ekran, odpowiadajcie na telefonie.",
+            "Wybierz grę i kliknij Zacznij grę, gdy gotowych jest dość graczy (2 lub 3 zależnie od gry; do 16 w Ustawieniach) albo zaznacz Wszystkie gry po kolei, by zagrać maraton. Patrzcie na duży ekran, odpowiadajcie na telefonie.",
             "Po podium gracze wybierają na telefonach Zagraj jeszcze raz. Wyniki wieczoru sumują się przez wszystkie gry.",
         ]),
         "internet": NOT_NEEDED,
@@ -334,9 +334,9 @@ MODULES = [
 MORE_SHOTS = {
     "retrohubby": [
         ("retrohubby-1.jpg", "Lobby on the big screen: QR code, players and the game picker", "Lobby na dużym ekranie: kod QR, gracze i wybór gry"),
-        ("retrohubby-2.jpg", "Ballpark: bet on the closest guess", "Ballpark: zakład na najbliższą odpowiedź"),
-        ("retrohubby-3.jpg", "PanicRoom: the lock panel, with the rules split across the phones", "PanicRoom: panel zamka, a zasady są rozdzielone między telefony"),
-        ("retrohubby-4.jpg", "Sketch Relay: a draw-and-guess chain replayed", "Sketch Relay: odtworzenie łańcucha rysunków i odpowiedzi"),
+        ("retrohubby-2.jpg", "Retrollion: the rarer the right answer, the deeper the dive", "Retrollion: im rzadsza poprawna odpowiedź, tym głębsze nurkowanie"),
+        ("retrohubby-3.jpg", "Junk Auction: live bidding on junk only the appraiser can value", "Junk Auction: licytacja gratów, których wartość zna tylko rzeczoznawca"),
+        ("retrohubby-4.jpg", "Marathon: every game in a row, results only at the end", "Maraton: wszystkie gry po kolei, wyniki dopiero na końcu"),
     ],
     "pocketdeck": [
         ("pocketdeck-1.jpg", "Presentation controls and a live stopwatch", "Sterowanie prezentacją i działający stoper"),
