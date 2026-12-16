@@ -181,6 +181,9 @@ def load(fetch: Optional[Callable[[str], bytes]] = None) -> tuple[list[Module], 
             modules = bundled
     known = {m.id: m for m in bundled}
     modules = [m for m in modules if m.id in known and m.icon_path.exists()] or bundled
+    # An older cache or CDN response must not remove modules shipped by a newer hub.
+    present = {m.id for m in modules}
+    modules.extend(m for m in bundled if m.id not in present)
     return [_shipped_screenshots(m, known[m.id]) for m in modules], online
 
 

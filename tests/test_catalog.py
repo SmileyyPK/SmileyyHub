@@ -197,3 +197,12 @@ def test_rate_limited_api_still_gives_an_installable_release(tmp_path, monkeypat
     monkeypatch.setattr(catalog.net, "get_json_bytes", lambda url: release_json("v0.3.1", name=module.asset_name()))
     full = catalog.releases([module], force=True, now=2000, latest_tag=lambda repo: "v0.3.1")["retrohubby"]
     assert full.assets[module.asset_name()].size == 100
+
+
+def test_old_cache_cannot_hide_new_bundled_module(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog.paths, "cache_dir", lambda: tmp_path)
+    data = json.loads(catalog.BUNDLED.read_text(encoding="utf-8"))
+    data["modules"] = [m for m in data["modules"] if m["id"] != "pocketdeck"]
+    (tmp_path / "catalog.json").write_text(json.dumps(data), encoding="utf-8")
+    modules, online = catalog.load(fetch=lambda url: b"")
+    assert not online and "pocketdeck" in {m.id for m in modules}
