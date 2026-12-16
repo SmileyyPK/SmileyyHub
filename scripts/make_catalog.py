@@ -308,11 +308,36 @@ MODULES = [
         "internet": tx("To measure it; speed test: Cloudflare", "Do pomiarów; test prędkości: Cloudflare"),
         "extra": {"label": tx("Admin rights", "Uprawnienia administratora"), "value": tx("not needed", "niepotrzebne")},
     },
+    {
+        "id": "retrohubby", "name": "RetroHubby", "repo": "RetroHubby", "asset": "RetroHubby", "hue": "#ff2a3d",
+        "tagline": tx("Party games on the big screen with phones as the controllers. Friends scan a QR code and play in the browser, no app needed.",
+                      "Gry imprezowe na dużym ekranie, a telefony są kontrolerami. Znajomi skanują kod QR i grają w przeglądarce, bez instalowania aplikacji."),
+        "no_shortcut": tx("Everything happens on the big screen and the phones.", "Wszystko dzieje się na dużym ekranie i na telefonach."),
+        "steps": tx([
+            "Start RetroHubby on the computer connected to the TV. The host screen opens in the browser; press Full screen.",
+            "Everyone joins the same Wi-Fi and scans the QR code: nickname, a quick avatar doodle, Join, then I'm ready.",
+            "Press Start game once at least 2 players are ready (up to 8). Watch the big screen, tap on your phone.",
+            "After the podium, players press Play again on their phones. Tonight's totals keep counting across games.",
+        ], [
+            "Uruchom RetroHubby na komputerze podłączonym do telewizora. Ekran hosta otworzy się w przeglądarce; kliknij Pełny ekran.",
+            "Wszyscy łączą się z tą samą siecią Wi-Fi i skanują kod QR: nick, szybki rysunek awatara, Dołącz, potem Jestem gotowy.",
+            "Kliknij Zacznij grę, gdy gotowych jest co najmniej 2 graczy (do 8). Patrzcie na duży ekran, stukajcie w telefon.",
+            "Po podium gracze wybierają na telefonach Zagraj jeszcze raz. Wyniki wieczoru sumują się przez wszystkie gry.",
+        ]),
+        "internet": NOT_NEEDED,
+        "extra": {"label": tx("Requires", "Wymaga"), "value": tx("Phones on the same Wi-Fi", "Telefonów w tej samej sieci Wi-Fi")},
+    },
 ]
 
 
 # Screenshots added for modules (file, alt EN, alt PL), after the ones defined above.
 MORE_SHOTS = {
+    "retrohubby": [
+        ("retrohubby-1.jpg", "Lobby on the big screen: QR code, room code and players", "Lobby na dużym ekranie: kod QR, kod pokoju i gracze"),
+        ("retrohubby-2.jpg", "Round results in Reflex Rush", "Wyniki rundy w Reflex Rush"),
+        ("retrohubby-3.jpg", "Podium and tonight's totals", "Podium i wyniki wieczoru"),
+        ("retrohubby-4.jpg", "The phone: joining, ready, GO and your result", "Telefon: dołączanie, gotowość, GO i własny wynik"),
+    ],
     "pocketdeck": [
         ("pocketdeck-1.jpg", "Presentation controls and a live stopwatch", "Sterowanie prezentacją i działający stoper"),
         ("pocketdeck-2.jpg", "Media controls in the desktop editor", "Sterowanie multimediami w edytorze na komputerze"),
@@ -387,6 +412,7 @@ CONTRACT_SINCE = {
     "downloadly": "1.4.0", "seethemusic": "1.4.0", "repopolis": "1.4.0", "macfriend": "1.6.0",
     "usefulbar": "1.6.0", "fastqr": "1.4.0", "clipzy": "1.5.0", "translateit": "1.5.0",
     "classping": "1.4.0", "sweepit": "1.5.0", "whatsrunning": "1.0.0", "netlens": "1.0.0",
+    "retrohubby": "0.1.0",
 }
 
 for module in MODULES:

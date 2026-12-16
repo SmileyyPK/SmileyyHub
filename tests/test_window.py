@@ -97,7 +97,7 @@ def test_library_teaser_points_to_discover(window):
     window.show_section("library")
     assert visible_rows(window) == ["repopolis"]
     page = window.list_page
-    assert page.teaser.isVisibleTo(page) and page.teaser_title.text().endswith(": 11")
+    assert page.teaser.isVisibleTo(page) and page.teaser_title.text().endswith(": 12")
     assert page.teaser_icons.count() == 5
     page.teaser_button.click()
     assert window.section == "discover" and not page.teaser.isVisibleTo(page)
