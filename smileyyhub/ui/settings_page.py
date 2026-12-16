@@ -52,7 +52,8 @@ class SettingsPage(QWidget):
         rows.setContentsMargins(24, 6, 24, 6)
         rows.setSpacing(0)
         s = self._settings
-        for name, key in (("launch_at_login", "set.login"), ("auto_update", "set.auto"), ("notifications", "set.notify")):
+        for name, key in (("launch_at_login", "set.login"), ("auto_update", "set.auto"),
+                          ("auto_update_hub", "set.hub_auto"), ("notifications", "set.notify")):
             switch = Toggle(getattr(s, name))
             switch.setAccessibleName(t(key))
             switch.toggled.connect(lambda on, n=name: self.changed.emit(n, on))

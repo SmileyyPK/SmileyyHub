@@ -212,3 +212,37 @@ def test_pocketdeck_screenshots(window, qapp):
     qapp.processEvents()
     images = window.detail_page.findChildren(RoundedImage)
     assert len(images) == 2 and all(not image._pixmap.isNull() for image in images)
+
+
+def test_manual_check_from_worker_reaches_gui(window, qapp):
+    from smileyyhub import updates
+    from PySide6.QtTest import QTest
+    release = updates.Release("9.9.9", "page", "download")
+    with mock.patch.object(updates, "check", return_value=release), mock.patch.object(window.tasks, "load_catalog"):
+        window.settings_page.check_updates.emit()
+        for _ in range(50):
+            QTest.qWait(10)
+            if window._hub_release:
+                break
+        assert window._hub_release == release
+        assert not window.sidebar.hub_update.isHidden()
+
+
+def test_automatic_hub_update_requires_idle_verified_target(window):
+    from smileyyhub import updates, selfupdate
+    release = updates.Release("9.9.9", "page", "https://dl/hub.zip", sha256="a"*64)
+    with mock.patch.object(selfupdate, "target", return_value=None) as target, \
+            mock.patch.object(window.tasks, "prepare_hub") as prepare:
+        window._on_hub_update(release, "", False)
+        target.return_value = "hub.app"
+        window.settings.auto_update_hub = False
+        window._on_hub_update(release, "", False)
+        window.settings.auto_update_hub = True
+        window.progress["clipzy"] = 0.3
+        window._on_hub_update(release, "", False)
+        window.progress.clear()
+        window._on_hub_update(updates.Release("9.9.9", "page", "https://dl/hub.zip"), "", False)
+        prepare.assert_not_called()
+        window._on_hub_update(release, "", False)
+        window._on_hub_update(release, "", False)
+        prepare.assert_called_once_with(release)

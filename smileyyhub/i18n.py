@@ -89,6 +89,8 @@ STRINGS: dict[str, dict[str, str]] = {
         # settings page
         "set.login": "Launch at login",
         "set.login.hint": "Start SmileyyHub quietly in the background",
+        "set.hub_auto": "Update SmileyyHub automatically",
+        "set.hub_auto.hint": "Install verified updates and restart when no module is being installed",
         "set.auto": "Update modules automatically",
         "set.auto.hint": "New versions install when the module is closed",
         "set.notify": "Notifications",
@@ -221,6 +223,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "detail.github": "Zobacz na GitHubie",
         "set.login": "Uruchamiaj przy logowaniu",
         "set.login.hint": "SmileyyHub startuje po cichu w tle",
+        "set.hub_auto": "Aktualizuj SmileyyHub automatycznie",
+        "set.hub_auto.hint": "Instaluj zweryfikowane wersje i uruchamiaj Hub ponownie poza instalacją modułów",
         "set.auto": "Aktualizuj moduły automatycznie",
         "set.auto.hint": "Nowe wersje instalują się, gdy moduł jest zamknięty",
         "set.notify": "Powiadomienia",

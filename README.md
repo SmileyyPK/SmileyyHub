@@ -133,8 +133,10 @@ internet” flag.
 3. Click a **module name** to see its page: the shortcut, screenshots, how to use it and what it needs.
 4. Click **⚙** for the module's sheet: **Start with SmileyyHub**, **Automatic updates**, **Open full settings** and **Uninstall module**.
 5. When a module has a new version, **Updates** shows a red badge. Click **Update**, or let automatic updates do it.
-6. When SmileyyHub itself has a new version, a red card appears in the sidebar. Click **Update now**: the hub
-   downloads it, checks the checksum, replaces itself and opens again. Running modules keep running.
+6. **Update SmileyyHub automatically** installs checksum-verified updates and restarts the hub when no module
+   installation is active. It initially follows your existing module update preference. You can turn it off
+   separately in Settings. **Check for updates** refreshes the catalog and shows an **Update now** card
+   when a newer hub is available. Running modules keep running.
 
 <p align="center">
   <img src="docs/sheet.jpg" alt="The module sheet with its own settings" width="640">

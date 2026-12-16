@@ -30,6 +30,7 @@ class Settings:
     launch_at_login: bool = False
     auto_update: bool = True
     notifications: bool = True
+    auto_update_hub: bool = True
     modules: dict[str, ModulePrefs] = field(default_factory=dict)
 
     def prefs(self, module_id: str) -> ModulePrefs:
@@ -47,9 +48,11 @@ class Settings:
         result = cls()
         if data.get("language") in i18n.LANGUAGES:
             result.language = data["language"]
-        for name in ("launch_at_login", "auto_update", "notifications"):
+        for name in ("launch_at_login", "auto_update", "auto_update_hub", "notifications"):
             if isinstance(data.get(name), bool):
                 setattr(result, name, data[name])
+        if "auto_update_hub" not in data:
+            result.auto_update_hub = result.auto_update
         modules = data.get("modules")
         if isinstance(modules, dict):
             for module_id, prefs in modules.items():

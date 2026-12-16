@@ -10,7 +10,7 @@ import sys
 import time
 from typing import Optional
 
-from PySide6.QtCore import QEasingCurve, QEvent, QTimer, QUrl, QVariantAnimation, Qt
+from PySide6.QtCore import QEasingCurve, QEvent, Signal, QTimer, QUrl, QVariantAnimation, Qt
 from PySide6.QtGui import QColor, QDesktopServices, QKeySequence, QPainter, QShortcut
 from PySide6.QtWidgets import (QApplication, QHBoxLayout, QLabel, QMessageBox, QStackedWidget, QSystemTrayIcon, QVBoxLayout,
                                QWidget)
@@ -71,6 +71,8 @@ class Toast(GlassPanel):
 
 
 class MainWindow(QWidget):
+    hub_checked = Signal(object, object, bool)
+
     def __init__(self, settings: Settings, manager: Optional[Manager] = None) -> None:
         super().__init__()
         self.settings = settings
@@ -151,6 +153,7 @@ class MainWindow(QWidget):
 
         self._poll = QTimer(self, interval=POLL_MS, timeout=self._poll_running)
         self._last_release_check = 0.0
+        self.hub_checked.connect(self._on_hub_update, Qt.ConnectionType.QueuedConnection)
         self._hub_notified = ""
         self._hub_release = None
         self._hub_busy = False
@@ -163,7 +166,7 @@ class MainWindow(QWidget):
         self.show_section("library")
         if updates.auto_check_allowed():
             updates.check_in_background(REPO, APP_NAME, __version__,
-                                        lambda r, e: QTimer.singleShot(0, lambda: self._on_hub_update(r, e, False)),
+                                        lambda r, e: self.hub_checked.emit(r, e, False),
                                         delay=4)
 
     # ---------- data ----------
@@ -484,15 +487,21 @@ class MainWindow(QWidget):
 
     def check_hub_update(self, manual: bool = False) -> None:
         if manual:
+            self.tasks.load_catalog()
             self.toast.show_message(t("update.checking"), seconds=10)
         updates.check_in_background(REPO, APP_NAME, __version__,
-                                    lambda r, e: QTimer.singleShot(0, lambda: self._on_hub_update(r, e, manual)))
+                                    lambda r, e: self.hub_checked.emit(r, e, manual))
 
     def _on_hub_update(self, release, error, manual: bool) -> None:
         if release:
             self._hub_release = release
             if not self._hub_busy:
                 self.sidebar.hub_update.show_version(release.version)  # stays until the hub is updated
+            if (not manual and self.settings.auto_update_hub and not self._hub_busy and not self.progress
+                    and release.sha256 and release.download_url.endswith((".zip", ".exe"))
+                    and selfupdate.target() is not None):
+                self.install_hub_update()
+                return
             if manual or release.version != self._hub_notified:
                 self._hub_notified = release.version  # the background check tells about one version only once
                 self.toast.show_message(t("update.banner", version=release.version), t("update.install"),
@@ -521,6 +530,11 @@ class MainWindow(QWidget):
             self._hub_busy = False
             self.sidebar.hub_update.set_busy("")
             self.toast.show_message(t("update.failed", error=error or t("err.unpack")), seconds=8)
+            return
+        if self.progress:
+            # A module install started while the hub was downloading. Retry on the next check.
+            self._hub_busy = False
+            self.sidebar.hub_update.set_busy("")
             return
         self.sidebar.hub_update.set_busy(t("update.restarting"))
         try:
