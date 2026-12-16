@@ -310,18 +310,18 @@ MODULES = [
     },
     {
         "id": "retrohubby", "name": "RetroHubby", "repo": "RetroHubby", "asset": "RetroHubby", "hue": "#ff2a3d",
-        "tagline": tx("Party games on the big screen with phones as the controllers: Reflex Rush, Ballpark and Who Said It?. Friends scan a QR code and play in the browser, no app needed.",
-                      "Gry imprezowe na dużym ekranie, a telefony są kontrolerami: Reflex Rush, Ballpark i Who Said It?. Znajomi skanują kod QR i grają w przeglądarce, bez instalowania aplikacji."),
+        "tagline": tx("Party games on the big screen with phones as the controllers: Reflex Rush, Ballpark, Who Said It?, PanicRoom and Sketch Relay. Friends scan a QR code and play in the browser, no app needed.",
+                      "Gry imprezowe na dużym ekranie, a telefony są kontrolerami: Reflex Rush, Ballpark, Who Said It?, PanicRoom i Sketch Relay. Znajomi skanują kod QR i grają w przeglądarce, bez instalowania aplikacji."),
         "no_shortcut": tx("Everything happens on the big screen and the phones.", "Wszystko dzieje się na dużym ekranie i na telefonach."),
         "steps": tx([
             "Start RetroHubby on the computer connected to the TV. The host screen opens in the browser; press Full screen.",
             "Everyone joins the same Wi-Fi and scans the QR code: nickname, a quick avatar doodle, Join, then I'm ready.",
-            "Pick a game and press Start game once enough players are ready (2, or 3 for Who Said It?; up to 8). Watch the big screen, answer on your phone.",
+            "Pick a game and press Start game once enough players are ready (2, or 3 for Who Said It? and Sketch Relay; up to 8). Watch the big screen, answer on your phone.",
             "After the podium, players press Play again on their phones. Tonight's totals keep counting across games.",
         ], [
             "Uruchom RetroHubby na komputerze podłączonym do telewizora. Ekran hosta otworzy się w przeglądarce; kliknij Pełny ekran.",
             "Wszyscy łączą się z tą samą siecią Wi-Fi i skanują kod QR: nick, szybki rysunek awatara, Dołącz, potem Jestem gotowy.",
-            "Wybierz grę i kliknij Zacznij grę, gdy gotowych jest dość graczy (2, a w Who Said It? 3; do 8). Patrzcie na duży ekran, odpowiadajcie na telefonie.",
+            "Wybierz grę i kliknij Zacznij grę, gdy gotowych jest dość graczy (2, a w Who Said It? i Sketch Relay 3; do 8). Patrzcie na duży ekran, odpowiadajcie na telefonie.",
             "Po podium gracze wybierają na telefonach Zagraj jeszcze raz. Wyniki wieczoru sumują się przez wszystkie gry.",
         ]),
         "internet": NOT_NEEDED,
@@ -335,8 +335,8 @@ MORE_SHOTS = {
     "retrohubby": [
         ("retrohubby-1.jpg", "Lobby on the big screen: QR code, players and the game picker", "Lobby na dużym ekranie: kod QR, gracze i wybór gry"),
         ("retrohubby-2.jpg", "Ballpark: bet on the closest guess", "Ballpark: zakład na najbliższą odpowiedź"),
-        ("retrohubby-3.jpg", "Who Said It?: the author is revealed", "Who Said It?: odsłonięcie autora"),
-        ("retrohubby-4.jpg", "The phone: joining, ready, GO and your result", "Telefon: dołączanie, gotowość, GO i własny wynik"),
+        ("retrohubby-3.jpg", "PanicRoom: the lock panel, with the rules split across the phones", "PanicRoom: panel zamka, a zasady są rozdzielone między telefony"),
+        ("retrohubby-4.jpg", "Sketch Relay: a draw-and-guess chain replayed", "Sketch Relay: odtworzenie łańcucha rysunków i odpowiedzi"),
     ],
     "pocketdeck": [
         ("pocketdeck-1.jpg", "Presentation controls and a live stopwatch", "Sterowanie prezentacją i działający stoper"),
