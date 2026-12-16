@@ -4,6 +4,8 @@ import sys
 
 if os.environ.get("SMOKE_TEST"):  # CI: does the packaged app have its modules, assets, fonts and certificates?
     os.environ["QT_QPA_PLATFORM"] = "offscreen"
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
     import certifi
     import psutil
     from PySide6.QtNetwork import QLocalServer  # noqa: F401
@@ -18,7 +20,10 @@ if os.environ.get("SMOKE_TEST"):  # CI: does the packaged app have its modules, 
         sys.exit("certifi certificates missing")
     modules = catalog.load_bundled()
     missing = [m.id for m in modules if not m.icon_path.exists()]
-    if len(modules) != 13 or missing:
+    deck = next((m for m in modules if m.id == "pocketdeck"), None)
+    if not deck or len(deck.screenshots) != 2 or not all(deck.screenshot_path(s).is_file() for s in deck.screenshots):
+        sys.exit("PocketDeck screenshots missing")
+    if len(modules) != 14 or missing:
         sys.exit(f"catalog incomplete: {len(modules)} modules, missing icons {missing}")
     app = QApplication([])
     theme.apply(app)
@@ -27,8 +32,9 @@ if os.environ.get("SMOKE_TEST"):  # CI: does the packaged app have its modules, 
     icon = SvgIcon(modules[0].icon_path, 64)
     if icon.grab().isNull():
         sys.exit("SVG rendering missing")
-    Manager().cleanup()
-    print("SmileyyHub", __version__, len(modules), "modules,", len(list(psutil.process_iter())), "processes, OK")
+    with TemporaryDirectory() as tmp:
+        Manager(Path(tmp)).cleanup()
+    print("SmileyyHub", __version__, len(modules), "modules,", psutil.Process().pid, "PID, OK")
     sys.exit(0)
 
 from smileyyhub.__main__ import main  # noqa: E402
