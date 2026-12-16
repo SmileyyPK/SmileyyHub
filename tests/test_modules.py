@@ -49,6 +49,9 @@ def make_release(module, tmp_path, version="1.4.0", good_hash=True):
 
 def test_versions():
     assert is_newer("1.10.0", "1.9.9") and is_newer("v2", "1.9") and not is_newer("1.4.0", "1.4")
+    assert is_newer("2.0.0", "2.0.0-rc.1")
+    assert is_newer("2.0.0-rc.2", "2.0.0-rc.1")
+    assert not is_newer("2.0.0-rc.1", "2.0.0")
     assert not is_newer("", "1.0") and not is_newer("1.0", "abc")
 
 
@@ -161,7 +164,8 @@ def test_pre_rename_folders_move_to_the_new_ids(tmp_path, clipzy):
     assert manager.folder(repopolis) == root / "repopolis"
 
 
-def test_cleanup_moves_pre_rename_folders(tmp_path, clipzy):
+def test_cleanup_moves_pre_rename_folders(tmp_path, clipzy, monkeypatch):
+    monkeypatch.setattr("smileyyhub.legacy._running_exes", list)
     root = tmp_path / "Modules"
     (root / "schowek").mkdir(parents=True)
     Manager(root, process_lister=list).cleanup()

@@ -73,11 +73,20 @@ def parse_version(text: str) -> tuple[int, ...]:
 
 
 def is_newer(latest: str, current: str) -> bool:
-    new, old = parse_version(latest), parse_version(current)
+    new, old = parse_version(latest.lower().partition("-rc.")[0]), parse_version(current.lower().partition("-rc.")[0])
     if not new or not old:
         return False
     width = max(len(new), len(old))
-    return new + (0,) * (width - len(new)) > old + (0,) * (width - len(old))
+    new += (0,) * (width - len(new))
+    old += (0,) * (width - len(old))
+    if new != old:
+        return new > old
+
+    def stage(version):
+        _, marker, number = version.lower().partition("-rc.")
+        return (0, int(number)) if marker and number.isdigit() else (1, 0)
+
+    return stage(latest) > stage(current)
 
 
 def folder_size(path: Path) -> int:
