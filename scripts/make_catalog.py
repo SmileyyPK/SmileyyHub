@@ -310,18 +310,18 @@ MODULES = [
     },
     {
         "id": "retrohubby", "name": "RetroHubby", "repo": "RetroHubby", "asset": "RetroHubby", "hue": "#ff2a3d",
-        "tagline": tx("Party games on the big screen with phones as the controllers. Friends scan a QR code and play in the browser, no app needed.",
-                      "Gry imprezowe na dużym ekranie, a telefony są kontrolerami. Znajomi skanują kod QR i grają w przeglądarce, bez instalowania aplikacji."),
+        "tagline": tx("Party games on the big screen with phones as the controllers: Reflex Rush, Ballpark and Who Said It?. Friends scan a QR code and play in the browser, no app needed.",
+                      "Gry imprezowe na dużym ekranie, a telefony są kontrolerami: Reflex Rush, Ballpark i Who Said It?. Znajomi skanują kod QR i grają w przeglądarce, bez instalowania aplikacji."),
         "no_shortcut": tx("Everything happens on the big screen and the phones.", "Wszystko dzieje się na dużym ekranie i na telefonach."),
         "steps": tx([
             "Start RetroHubby on the computer connected to the TV. The host screen opens in the browser; press Full screen.",
             "Everyone joins the same Wi-Fi and scans the QR code: nickname, a quick avatar doodle, Join, then I'm ready.",
-            "Press Start game once at least 2 players are ready (up to 8). Watch the big screen, tap on your phone.",
+            "Pick a game and press Start game once enough players are ready (2, or 3 for Who Said It?; up to 8). Watch the big screen, answer on your phone.",
             "After the podium, players press Play again on their phones. Tonight's totals keep counting across games.",
         ], [
             "Uruchom RetroHubby na komputerze podłączonym do telewizora. Ekran hosta otworzy się w przeglądarce; kliknij Pełny ekran.",
             "Wszyscy łączą się z tą samą siecią Wi-Fi i skanują kod QR: nick, szybki rysunek awatara, Dołącz, potem Jestem gotowy.",
-            "Kliknij Zacznij grę, gdy gotowych jest co najmniej 2 graczy (do 8). Patrzcie na duży ekran, stukajcie w telefon.",
+            "Wybierz grę i kliknij Zacznij grę, gdy gotowych jest dość graczy (2, a w Who Said It? 3; do 8). Patrzcie na duży ekran, odpowiadajcie na telefonie.",
             "Po podium gracze wybierają na telefonach Zagraj jeszcze raz. Wyniki wieczoru sumują się przez wszystkie gry.",
         ]),
         "internet": NOT_NEEDED,
@@ -333,9 +333,9 @@ MODULES = [
 # Screenshots added for modules (file, alt EN, alt PL), after the ones defined above.
 MORE_SHOTS = {
     "retrohubby": [
-        ("retrohubby-1.jpg", "Lobby on the big screen: QR code, room code and players", "Lobby na dużym ekranie: kod QR, kod pokoju i gracze"),
-        ("retrohubby-2.jpg", "Round results in Reflex Rush", "Wyniki rundy w Reflex Rush"),
-        ("retrohubby-3.jpg", "Podium and tonight's totals", "Podium i wyniki wieczoru"),
+        ("retrohubby-1.jpg", "Lobby on the big screen: QR code, players and the game picker", "Lobby na dużym ekranie: kod QR, gracze i wybór gry"),
+        ("retrohubby-2.jpg", "Ballpark: bet on the closest guess", "Ballpark: zakład na najbliższą odpowiedź"),
+        ("retrohubby-3.jpg", "Who Said It?: the author is revealed", "Who Said It?: odsłonięcie autora"),
         ("retrohubby-4.jpg", "The phone: joining, ready, GO and your result", "Telefon: dołączanie, gotowość, GO i własny wynik"),
     ],
     "pocketdeck": [
