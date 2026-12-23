@@ -1113,6 +1113,194 @@
    "icon": "retrohubby.svg"
   },
   {
+   "id": "windowhop",
+   "name": "WindowHop",
+   "repo": "WindowHop",
+   "asset": "WindowHop",
+   "hue": "#ff2a3d",
+   "tagline": {
+    "en": "Save your window layouts as workspaces and hop between them with one shortcut. Every window returns to its place and size, and one key undoes the switch.",
+    "pl": "Zapisz układy okien jako przestrzenie robocze i przeskakuj między nimi jednym skrótem. Każde okno wraca na swoje miejsce i do swojego rozmiaru, a jeden klawisz cofa zmianę."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌃⌥D",
+     "win": "Ctrl+Alt+D",
+     "what": {
+      "en": "Open the map of workspaces",
+      "pl": "Otwórz mapę przestrzeni"
+     }
+    },
+    {
+     "mac": "↵",
+     "win": "Enter",
+     "what": {
+      "en": "Switch to the selected workspace",
+      "pl": "Przejdź do wybranej przestrzeni"
+     }
+    },
+    {
+     "mac": "⌘N",
+     "win": "Ctrl+N",
+     "what": {
+      "en": "Save this desktop as a workspace",
+      "pl": "Zapisz ten pulpit jako przestrzeń"
+     }
+    },
+    {
+     "mac": "⌘Z",
+     "win": "Ctrl+Z",
+     "what": {
+      "en": "Undo the last switch",
+      "pl": "Cofnij ostatnią zmianę"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "On a Mac, allow Accessibility when WindowHop asks: macOS lets an app move other windows only with it. After an update it asks again.",
+     "Arrange your windows, press ⌃⌥D or Ctrl+Alt+D and choose Save this desktop.",
+     "Next time press the shortcut, pick a workspace with the arrows or type its name, and press Enter.",
+     "Windows from outside the workspace are minimized; nothing is closed. You can turn this off in the settings."
+    ],
+    "pl": [
+     "Na Macu zezwól na Dostępność, gdy WindowHop o to poprosi: tylko tak macOS pozwala przesuwać okna innych aplikacji. Po aktualizacji zapyta ponownie.",
+     "Ułóż okna, wciśnij ⌃⌥D albo Ctrl+Alt+D i wybierz Zapisz ten pulpit.",
+     "Następnym razem wciśnij skrót, wybierz przestrzeń strzałkami albo wpisz jej nazwę i wciśnij Enter.",
+     "Okna spoza przestrzeni zostaną zminimalizowane, nic się nie zamyka. Możesz to wyłączyć w ustawieniach."
+    ]
+   },
+   "internet": {
+    "en": "Not needed",
+    "pl": "Niepotrzebny"
+   },
+   "extra": {
+    "label": {
+     "en": "Requires",
+     "pl": "Wymaga"
+    },
+    "value": {
+     "en": "Accessibility permission (Mac)",
+     "pl": "Uprawnienia Dostępność (Mac)"
+    }
+   },
+   "contract_since": "1.0.0",
+   "screenshots": [
+    {
+     "file": "windowhop-1.jpg",
+     "alt": {
+      "en": "The map: every workspace with a miniature of its layout",
+      "pl": "Mapa: każda przestrzeń z miniaturą układu okien"
+     }
+    },
+    {
+     "file": "windowhop-2.jpg",
+     "alt": {
+      "en": "The same workspaces as a list",
+      "pl": "Te same przestrzenie jako lista"
+     }
+    },
+    {
+     "file": "windowhop-3.jpg",
+     "alt": {
+      "en": "Saving the current desktop as a workspace",
+      "pl": "Zapisywanie pulpitu jako przestrzeni"
+     }
+    }
+   ],
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "windowhop.svg"
+  },
+  {
+   "id": "stickyy",
+   "name": "Stickyy",
+   "repo": "Stickyy",
+   "asset": "Stickyy",
+   "hue": "#facc15",
+   "tagline": {
+    "en": "Sticky notes that stay on top of every window, in yellow, orange and pink, with handwriting. At the time you set, a big exclamation mark covers the note until you click it.",
+    "pl": "Karteczki, które są zawsze nad wszystkimi oknami: żółte, pomarańczowe i różowe, z odręcznym pismem. O ustawionej godzinie karteczkę zakrywa duży wykrzyknik, dopóki jej nie klikniesz."
+   },
+   "shortcuts": [
+    {
+     "mac": "⌃⌥K",
+     "win": "Ctrl+Alt+K",
+     "what": {
+      "en": "New note",
+      "pl": "Nowa karteczka"
+     }
+    },
+    {
+     "mac": "⌃⌥H",
+     "win": "Ctrl+Alt+H",
+     "what": {
+      "en": "Hide or show all notes",
+      "pl": "Ukryj albo pokaż karteczki"
+     }
+    }
+   ],
+   "steps": {
+    "en": [
+     "Press ⌃⌥K or Ctrl+Alt+K and write.",
+     "Drag the note by its top edge, also to another monitor. Pull the folded corner to resize it.",
+     "Point at the note to see its buttons: three colours, the clock, a new note and delete.",
+     "Click the clock and type a time. When it comes, an exclamation mark appears; click the note to clear it."
+    ],
+    "pl": [
+     "Wciśnij ⌃⌥K albo Ctrl+Alt+K i pisz.",
+     "Przeciągaj karteczkę za górny brzeg, także na inny monitor. Pociągnij za zagięty róg, żeby zmienić rozmiar.",
+     "Najedź na karteczkę, a pokażą się przyciski: trzy kolory, zegar, nowa karteczka i usuwanie.",
+     "Kliknij zegar i wpisz godzinę. Gdy nadejdzie, pojawi się wykrzyknik; zniknie po kliknięciu karteczki."
+    ]
+   },
+   "internet": {
+    "en": "Not needed",
+    "pl": "Niepotrzebny"
+   },
+   "extra": {
+    "label": {
+     "en": "Lives in",
+     "pl": "Mieszka w"
+    },
+    "value": {
+     "en": "menu bar (Mac) · tray (Windows)",
+     "pl": "pasku menu (Mac) · zasobniku (Windows)"
+    }
+   },
+   "contract_since": "1.0.0",
+   "screenshots": [
+    {
+     "file": "stickyy-1.jpg",
+     "alt": {
+      "en": "Notes in three colours above another window",
+      "pl": "Karteczki w trzech kolorach nad innym oknem"
+     }
+    },
+    {
+     "file": "stickyy-2.jpg",
+     "alt": {
+      "en": "A reminder with the big exclamation mark, and setting the time",
+      "pl": "Przypomnienie z dużym wykrzyknikiem i ustawianie godziny"
+     }
+    },
+    {
+     "file": "stickyy-3.jpg",
+     "alt": {
+      "en": "Settings",
+      "pl": "Ustawienia"
+     }
+    }
+   ],
+   "mac_universal": false,
+   "settings_args": [
+    "--settings"
+   ],
+   "icon": "stickyy.svg"
+  },
+  {
    "id": "pocketdeck",
    "name": "PocketDeck",
    "repo": "PocketDeck",

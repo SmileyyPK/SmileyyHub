@@ -14,7 +14,7 @@ def modules():
 def test_bundled_catalog_has_all_apps(modules):
     expected = ["downloadly", "seethemusic", "repopolis", "macfriend", "usefulbar", "fastqr",
                                        "clipzy", "translateit", "classping", "sweepit", "whatsrunning",
-                "netlens", "retrohubby"]
+                "netlens", "retrohubby", "windowhop", "stickyy"]
     if all((catalog.ASSETS / "shots" / f"pocketdeck-{i}.jpg").is_file() for i in [1,2]):
         expected.append("pocketdeck")
     assert [m.id for m in modules] == expected

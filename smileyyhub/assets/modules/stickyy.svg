@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1f"/><stop offset="1" stop-color="#060607"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a68"/><stop offset="1" stop-color="#d10022"/></linearGradient>
+<linearGradient id="y" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fff59a"/><stop offset="1" stop-color="#fde045"/></linearGradient>
+<linearGradient id="o" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffc987"/><stop offset="1" stop-color="#ffa63d"/></linearGradient>
+<linearGradient id="p" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffb9d5"/><stop offset="1" stop-color="#ff85b4"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.3" r="0.75"><stop offset="0" stop-color="#ff2a3d" stop-opacity=".30"/><stop offset="1" stop-color="#ff2a3d" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="50" y="50" width="412" height="412" rx="92" fill="url(#bg)"/>
+<rect x="50" y="50" width="412" height="412" rx="92" fill="url(#glow)"/>
+<rect x="51.5" y="51.5" width="409" height="409" rx="90.5" fill="none" stroke="#ff2a3d" stroke-opacity=".5" stroke-width="3"/>
+<rect x="150" y="142" width="200" height="200" fill="url(#p)" transform="rotate(-14 250 242)"/>
+<rect x="164" y="148" width="200" height="200" fill="url(#o)" transform="rotate(9 264 248)"/>
+<g transform="rotate(-3 256 262)">
+<path d="M152,158 H360 V330 Q344,354 322,366 H152 Z" fill="url(#y)"/>
+<rect x="152" y="158" width="208" height="30" fill="#f3d43c" opacity=".8"/>
+<path d="M360,330 Q344,354 322,366 Q330,344 326,326 Q344,334 360,330 Z" fill="#fffbd0"/>
+<path d="M238,206 Q256,196 274,206 L265,288 Q256,295 247,288 Z" fill="url(#red)"/>
+<circle cx="256" cy="318" r="15" fill="url(#red)"/>
+</g>
+</svg>

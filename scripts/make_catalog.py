@@ -327,11 +327,67 @@ MODULES = [
         "internet": NOT_NEEDED,
         "extra": {"label": tx("Requires", "Wymaga"), "value": tx("Phones on the same Wi-Fi", "Telefonów w tej samej sieci Wi-Fi")},
     },
+    {
+        "id": "windowhop", "name": "WindowHop", "repo": "WindowHop", "asset": "WindowHop", "hue": "#ff2a3d",
+        "tagline": tx("Save your window layouts as workspaces and hop between them with one shortcut. Every window returns to its place and size, and one key undoes the switch.",
+                      "Zapisz układy okien jako przestrzenie robocze i przeskakuj między nimi jednym skrótem. Każde okno wraca na swoje miejsce i do swojego rozmiaru, a jeden klawisz cofa zmianę."),
+        "shortcuts": [
+            key("⌃⌥D", "Ctrl+Alt+D", "Open the map of workspaces", "Otwórz mapę przestrzeni"),
+            key("↵", "Enter", "Switch to the selected workspace", "Przejdź do wybranej przestrzeni"),
+            key("⌘N", "Ctrl+N", "Save this desktop as a workspace", "Zapisz ten pulpit jako przestrzeń"),
+            key("⌘Z", "Ctrl+Z", "Undo the last switch", "Cofnij ostatnią zmianę"),
+        ],
+        "steps": tx([
+            "On a Mac, allow Accessibility when WindowHop asks: macOS lets an app move other windows only with it. After an update it asks again.",
+            "Arrange your windows, press ⌃⌥D or Ctrl+Alt+D and choose Save this desktop.",
+            "Next time press the shortcut, pick a workspace with the arrows or type its name, and press Enter.",
+            "Windows from outside the workspace are minimized; nothing is closed. You can turn this off in the settings.",
+        ], [
+            "Na Macu zezwól na Dostępność, gdy WindowHop o to poprosi: tylko tak macOS pozwala przesuwać okna innych aplikacji. Po aktualizacji zapyta ponownie.",
+            "Ułóż okna, wciśnij ⌃⌥D albo Ctrl+Alt+D i wybierz Zapisz ten pulpit.",
+            "Następnym razem wciśnij skrót, wybierz przestrzeń strzałkami albo wpisz jej nazwę i wciśnij Enter.",
+            "Okna spoza przestrzeni zostaną zminimalizowane, nic się nie zamyka. Możesz to wyłączyć w ustawieniach.",
+        ]),
+        "internet": NOT_NEEDED,
+        "extra": {"label": tx("Requires", "Wymaga"), "value": tx("Accessibility permission (Mac)", "Uprawnienia Dostępność (Mac)")},
+    },
+    {
+        "id": "stickyy", "name": "Stickyy", "repo": "Stickyy", "asset": "Stickyy", "hue": "#facc15",
+        "tagline": tx("Sticky notes that stay on top of every window, in yellow, orange and pink, with handwriting. At the time you set, a big exclamation mark covers the note until you click it.",
+                      "Karteczki, które są zawsze nad wszystkimi oknami: żółte, pomarańczowe i różowe, z odręcznym pismem. O ustawionej godzinie karteczkę zakrywa duży wykrzyknik, dopóki jej nie klikniesz."),
+        "shortcuts": [
+            key("⌃⌥K", "Ctrl+Alt+K", "New note", "Nowa karteczka"),
+            key("⌃⌥H", "Ctrl+Alt+H", "Hide or show all notes", "Ukryj albo pokaż karteczki"),
+        ],
+        "steps": tx([
+            "Press ⌃⌥K or Ctrl+Alt+K and write.",
+            "Drag the note by its top edge, also to another monitor. Pull the folded corner to resize it.",
+            "Point at the note to see its buttons: three colours, the clock, a new note and delete.",
+            "Click the clock and type a time. When it comes, an exclamation mark appears; click the note to clear it.",
+        ], [
+            "Wciśnij ⌃⌥K albo Ctrl+Alt+K i pisz.",
+            "Przeciągaj karteczkę za górny brzeg, także na inny monitor. Pociągnij za zagięty róg, żeby zmienić rozmiar.",
+            "Najedź na karteczkę, a pokażą się przyciski: trzy kolory, zegar, nowa karteczka i usuwanie.",
+            "Kliknij zegar i wpisz godzinę. Gdy nadejdzie, pojawi się wykrzyknik; zniknie po kliknięciu karteczki.",
+        ]),
+        "internet": NOT_NEEDED,
+        "extra": {"label": tx("Lives in", "Mieszka w"), "value": tx("menu bar (Mac) · tray (Windows)", "pasku menu (Mac) · zasobniku (Windows)")},
+    },
 ]
 
 
 # Screenshots added for modules (file, alt EN, alt PL), after the ones defined above.
 MORE_SHOTS = {
+    "windowhop": [
+        ("windowhop-1.jpg", "The map: every workspace with a miniature of its layout", "Mapa: każda przestrzeń z miniaturą układu okien"),
+        ("windowhop-2.jpg", "The same workspaces as a list", "Te same przestrzenie jako lista"),
+        ("windowhop-3.jpg", "Saving the current desktop as a workspace", "Zapisywanie pulpitu jako przestrzeni"),
+    ],
+    "stickyy": [
+        ("stickyy-1.jpg", "Notes in three colours above another window", "Karteczki w trzech kolorach nad innym oknem"),
+        ("stickyy-2.jpg", "A reminder with the big exclamation mark, and setting the time", "Przypomnienie z dużym wykrzyknikiem i ustawianie godziny"),
+        ("stickyy-3.jpg", "Settings", "Ustawienia"),
+    ],
     "retrohubby": [
         ("retrohubby-1.jpg", "Lobby on the big screen: QR code, players and the game picker", "Lobby na dużym ekranie: kod QR, gracze i wybór gry"),
         ("retrohubby-2.jpg", "Retrollion: the rarer the right answer, the deeper the dive", "Retrollion: im rzadsza poprawna odpowiedź, tym głębsze nurkowanie"),
@@ -412,7 +468,7 @@ CONTRACT_SINCE = {
     "downloadly": "1.4.0", "seethemusic": "1.4.0", "repopolis": "1.4.0", "macfriend": "1.6.0",
     "usefulbar": "1.6.0", "fastqr": "1.4.0", "clipzy": "1.5.0", "translateit": "1.5.0",
     "classping": "1.4.0", "sweepit": "1.5.0", "whatsrunning": "1.0.0", "netlens": "1.0.0",
-    "retrohubby": "0.1.0",
+    "retrohubby": "0.1.0", "windowhop": "1.0.0", "stickyy": "1.0.0",
 }
 
 for module in MODULES:
