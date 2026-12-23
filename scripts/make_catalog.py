@@ -310,8 +310,8 @@ MODULES = [
     },
     {
         "id": "retrohubby", "name": "RetroHubby", "repo": "RetroHubby", "asset": "RetroHubby", "hue": "#ff2a3d",
-        "tagline": tx("Nine party games on the big screen with phones as the controllers, from Reflex Rush to Retrollion, for up to 16 players, plus a marathon of the games you pick and awards at the end. Friends scan a QR code and play in the browser, no app needed.",
-                      "Dziewięć gier imprezowych na dużym ekranie, a telefony są kontrolerami: od Reflex Rush po Retrollion, do 16 graczy, plus maraton wybranych gier i wyróżnienia na koniec. Znajomi skanują kod QR i grają w przeglądarce, bez instalowania aplikacji."),
+        "tagline": tx("Thirteen party games on the big screen with phones as the controllers, from Reflex Rush to Tilt Racer and Pin Drop, for up to 16 players, plus a marathon of the games you pick and awards at the end. Friends scan a QR code and play in the browser, no app needed.",
+                      "Trzynaście gier imprezowych na dużym ekranie, a telefony są kontrolerami: od Reflex Rush po Tilt Racer i Pin Drop, do 16 graczy, plus maraton wybranych gier i wyróżnienia na koniec. Znajomi skanują kod QR i grają w przeglądarce, bez instalowania aplikacji."),
         "no_shortcut": tx("Everything happens on the big screen and the phones.", "Wszystko dzieje się na dużym ekranie i na telefonach."),
         "steps": tx([
             "Start RetroHubby on the computer connected to the TV. The host screen opens in the browser; press Full screen.",
@@ -335,8 +335,8 @@ MORE_SHOTS = {
     "retrohubby": [
         ("retrohubby-1.jpg", "Lobby on the big screen: QR code, players and the game picker", "Lobby na dużym ekranie: kod QR, gracze i wybór gry"),
         ("retrohubby-2.jpg", "Retrollion: the rarer the right answer, the deeper the dive", "Retrollion: im rzadsza poprawna odpowiedź, tym głębsze nurkowanie"),
-        ("retrohubby-3.jpg", "Junk Auction: live bidding on junk only the appraiser can value", "Junk Auction: licytacja gratów, których wartość zna tylko rzeczoznawca"),
-        ("retrohubby-4.jpg", "Marathon: every game in a row, results only at the end", "Maraton: wszystkie gry po kolei, wyniki dopiero na końcu"),
+        ("retrohubby-5.jpg", "Tilt Racer: the race on the big screen, the phone is the steering wheel", "Tilt Racer: wyścig na dużym ekranie, telefon jest kierownicą"),
+        ("retrohubby-6.jpg", "Pin Drop: every pin on the map and its distance", "Pin Drop: wszystkie pinezki na mapie i ich odległość"),
     ],
     "pocketdeck": [
         ("pocketdeck-1.jpg", "Presentation controls and a live stopwatch", "Sterowanie prezentacją i działający stoper"),

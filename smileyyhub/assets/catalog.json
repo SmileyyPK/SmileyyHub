@@ -1040,8 +1040,8 @@
    "asset": "RetroHubby",
    "hue": "#ff2a3d",
    "tagline": {
-    "en": "Nine party games on the big screen with phones as the controllers, from Reflex Rush to Retrollion, for up to 16 players, plus a marathon of the games you pick and awards at the end. Friends scan a QR code and play in the browser, no app needed.",
-    "pl": "Dziewięć gier imprezowych na dużym ekranie, a telefony są kontrolerami: od Reflex Rush po Retrollion, do 16 graczy, plus maraton wybranych gier i wyróżnienia na koniec. Znajomi skanują kod QR i grają w przeglądarce, bez instalowania aplikacji."
+    "en": "Thirteen party games on the big screen with phones as the controllers, from Reflex Rush to Tilt Racer and Pin Drop, for up to 16 players, plus a marathon of the games you pick and awards at the end. Friends scan a QR code and play in the browser, no app needed.",
+    "pl": "Trzynaście gier imprezowych na dużym ekranie, a telefony są kontrolerami: od Reflex Rush po Tilt Racer i Pin Drop, do 16 graczy, plus maraton wybranych gier i wyróżnienia na koniec. Znajomi skanują kod QR i grają w przeglądarce, bez instalowania aplikacji."
    },
    "no_shortcut": {
     "en": "Everything happens on the big screen and the phones.",
@@ -1092,17 +1092,17 @@
      }
     },
     {
-     "file": "retrohubby-3.jpg",
+     "file": "retrohubby-5.jpg",
      "alt": {
-      "en": "Junk Auction: live bidding on junk only the appraiser can value",
-      "pl": "Junk Auction: licytacja gratów, których wartość zna tylko rzeczoznawca"
+      "en": "Tilt Racer: the race on the big screen, the phone is the steering wheel",
+      "pl": "Tilt Racer: wyścig na dużym ekranie, telefon jest kierownicą"
      }
     },
     {
-     "file": "retrohubby-4.jpg",
+     "file": "retrohubby-6.jpg",
      "alt": {
-      "en": "Marathon: every game in a row, results only at the end",
-      "pl": "Maraton: wszystkie gry po kolei, wyniki dopiero na końcu"
+      "en": "Pin Drop: every pin on the map and its distance",
+      "pl": "Pin Drop: wszystkie pinezki na mapie i ich odległość"
      }
     }
    ],
