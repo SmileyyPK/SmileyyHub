@@ -23,8 +23,9 @@ if os.environ.get("SMOKE_TEST"):  # CI: does the packaged app have its modules, 
     deck = next((m for m in modules if m.id == "pocketdeck"), None)
     if not deck or len(deck.screenshots) != 2 or not all(deck.screenshot_path(s).is_file() for s in deck.screenshots):
         sys.exit("PocketDeck screenshots missing")
-    if len(modules) != 14 or missing:
-        sys.exit(f"catalog incomplete: {len(modules)} modules, missing icons {missing}")
+    missing += [s["file"] for m in modules for s in m.screenshots if not m.screenshot_path(s).is_file()]
+    if len(modules) < 16 or missing:
+        sys.exit(f"catalog incomplete: {len(modules)} modules, missing pictures {missing}")
     app = QApplication([])
     theme.apply(app)
     if theme.FONT_SANS != "Space Grotesk":
